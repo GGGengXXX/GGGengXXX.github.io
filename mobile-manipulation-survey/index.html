@@ -64,31 +64,19 @@
           <span class="cover-display-sub" data-i18n="coverTitleSub">A Survey from a Coordination Perspective</span>
         </h1>
 
-        <!-- Dignified Academic Author & Affiliation Block -->
         <div class="cover-byline">
-          <div class="byline-authors">
-            <span class="byline-name">Author One<sup>1*</sup></span>
-            <span class="byline-sep">·</span>
-            <span class="byline-name">Author Two<sup>1*</sup></span>
-            <span class="byline-sep">·</span>
-            <span class="byline-name">Author Three<sup>1</sup></span>
-            <span class="byline-sep">·</span>
-            <span class="byline-name">Author Four<sup>1†</sup></span>
-          </div>
           <div class="byline-affil">
-            <span><sup>1</sup><span data-i18n="coverAffil">Vision and Learning Laboratory</span></span>
-            <span class="byline-dot">/</span>
-            <span data-i18n="coverFootInline">*Equal contribution · †Project lead</span>
+            <span data-i18n="coverAffil">Vision and Learning Laboratory</span>
           </div>
         </div>
 
         <!-- Precision Hardware-Inspired Action Bar -->
         <div class="cover-actions">
-          <a href="#cite" class="action-btn solid">
+          <a href="#abstract" class="action-btn solid">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            <span data-i18n="btnArxiv">Paper / arXiv</span>
+            <span data-i18n="btnAbstract">Abstract</span>
           </a>
-          <a href="#cite" class="action-btn">
+          <a href="https://github.com/GGGengXXX/GGGengXXX.github.io/tree/main/mobile-manipulation-survey" class="action-btn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
             <span data-i18n="btnCode">GitHub</span>
           </a>
@@ -119,7 +107,8 @@
       <!-- Sticky Left Table of Contents -->
       <aside class="toc-aside" aria-label="Table of contents">
         <ul class="toc-list" id="tocList">
-          <li><a href="#perspective" class="active" data-i18n="tocPerspective">Why Coordination</a></li>
+          <li><a href="#abstract" class="active" data-i18n="btnAbstract">Abstract</a></li>
+          <li><a href="#perspective" data-i18n="tocPerspective">Why Coordination</a></li>
           <li><a href="#framework" data-i18n="tocFramework">System Framework</a></li>
           <li><a href="#framework-timeline" class="toc-sub" data-i18n="tocTimeline">Evolution Timeline</a></li>
           <li><a href="#framework-mechanisms" class="toc-sub" data-i18n="s2Mechanisms">Coordination Mechanisms</a></li>
@@ -128,6 +117,7 @@
           <li><a href="#datasets" class="toc-sub" data-i18n="tocDatasets">Public Datasets</a></li>
           <li><a href="#evaluation" data-i18n="tocEval">Benchmarks &amp; Progress</a></li>
           <li><a href="#frontiers" data-i18n="tocFrontiers">Shifts &amp; Bottlenecks</a></li>
+          <li><a href="#conclusion" data-i18n="conclusionTitle">Conclusion</a></li>
           <li><a href="#cite" data-i18n="tocCite">Citation</a></li>
         </ul>
         <div class="toc-progress-track"><div class="toc-progress-bar" id="tocProgressBar"></div></div>
@@ -135,6 +125,11 @@
 
       <!-- Main Editorial Narrative Column -->
       <main class="article-main">
+
+        <section class="article-section" id="abstract">
+          <h2 data-i18n="btnAbstract">Abstract</h2>
+          <p class="prose" data-i18n="abstractBody">When robots move beyond fixed workspaces, their position and body configuration shape what they can see, reach, and manipulate, while contact and geometry constrain how they can move. This survey organizes that coordination into three functional layers: task planning (S2), action generation (S1), and feedback control (S0). It compares how systems share these responsibilities, how representations and training data support coordination and transfer across embodiments, and what benchmarks and real deployments reveal about the gap between demonstrated skills and sustained operation.</p>
+        </section>
 
         <!-- ===== §1 PERSPECTIVE ===== -->
         <section class="article-section" id="perspective">
@@ -252,8 +247,8 @@
           </p>
 
           <figure class="clean-figure">
-            <div class="clean-figure-frame" data-lightbox="assets/figs/timeline.webp?v=20261202" data-caption="Figure 2: Chronological map of representative mobile manipulation methods grouped by primary coordination layer (S2 Task Planning, S1 Action Generation, S0 Feedback Control).">
-              <img src="assets/figs/timeline.webp?v=20261202" alt="Timeline of representative mobile manipulation methods by S2, S1, and S0" loading="lazy" />
+            <div class="clean-figure-frame" data-lightbox="assets/figs/timeline.webp?v=20261202-overleaf" data-caption="Figure 2: Timeline of representative mobile manipulation methods by coordination layer.">
+              <img src="assets/figs/timeline.webp?v=20261202-overleaf" alt="Timeline of representative mobile manipulation methods by S2, S1, and S0" loading="lazy" />
             </div>
             <figcaption>
               <strong data-i18n="fig2Lbl">Fig. 2.</strong>
@@ -284,10 +279,10 @@
           </p>
 
           <figure class="clean-figure" id="boundary-squeeze">
-            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/fig_33_boundary_squeeze.webp?v=20261202" aria-labelledby="boundary-squeeze-caption">
-              <img src="assets/figs/fig_33_boundary_squeeze.webp?v=20261202" alt="The two-sided squeeze on S1 between agentic S2 and whole-body S0" loading="lazy" />
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/fig_33_boundary_squeeze.webp?v=20261202-overleaf" aria-labelledby="boundary-squeeze-caption">
+              <img src="assets/figs/fig_33_boundary_squeeze.webp?v=20261202-overleaf" alt="Direct S2 to S0, S1 under S2, and standalone S1 coordination routes" loading="lazy" />
             </button>
-            <figcaption id="boundary-squeeze-caption"><strong data-i18n="fig4Lbl">Fig. 4.</strong> <span data-i18n="fig4Cap">The two-sided squeeze on S1. When a task can pause, S2 can drive S0 through an action interface or a code interpreter (left). S2 decision latency, fixed interfaces, and limited scene perception at S0 leave fast visual and contact coordination to S1 (center). The three directions for S1 are a decoupled S1–S0 interface, steerable and correctable skills, and training beyond imitation (right).</span></figcaption>
+            <figcaption id="boundary-squeeze-caption"><strong data-i18n="fig4Lbl">Fig. 4.</strong> <span data-i18n="fig4Cap">Three routes for coordination: direct S2 → S0 when a task can pause, S1 under S2 when long-horizon planning meets continuous visual and contact control, and standalone S1 when planning is light.</span></figcaption>
           </figure>
 
           <div class="pill-selector" id="stackTabs" role="tablist"></div>
@@ -397,10 +392,10 @@
           <div class="tab-panel" id="tab-pipeline">
             <div class="dual-fig">
               <figure class="clean-figure" style="margin:12px 0;">
-                <div class="clean-figure-frame" data-lightbox="assets/figs/data-processing.webp" data-caption="Figure 9: Data processing and curation pipeline—note retaining failure + recovery trajectories.">
-                  <img src="assets/figs/data-processing.webp" alt="Data processing pipeline" loading="lazy" />
+                <div class="clean-figure-frame" data-lightbox="assets/figs/data-processing.webp?v=20261202-overleaf" data-caption="Figure 9: Processing mobile manipulation data, from reconstruction and alignment to retargeting, annotation, and curation.">
+                  <img src="assets/figs/data-processing.webp?v=20261202-overleaf" alt="Spatial reconstruction, temporal alignment, action retargeting, coordination annotation, and data curation" loading="lazy" />
                 </div>
-                <figcaption><strong>Fig. 9.</strong> Motion recovery, alignment, retargeting &amp; curation.</figcaption>
+                <figcaption><strong>Fig. 9.</strong> <span data-i18n="fig9Cap">Processing mobile manipulation data, from motion reconstruction and sensor alignment to action retargeting, task annotation, and data curation.</span></figcaption>
               </figure>
               <figure class="clean-figure" style="margin:12px 0;">
                 <div class="clean-figure-frame" data-lightbox="assets/figs/data-integration.webp" data-caption="Figure 10: Multi-source co-training, cross-embodiment stems, and heterogeneous supervision.">
@@ -451,7 +446,7 @@
               <div style="font-size:12px;color:var(--muted);display:flex;gap:12px;align-items:center;">
                 <span><span class="cov-dot cov-full"></span> <span data-i18n="legExplicit">Explicit</span></span>
                 <span><span class="cov-dot cov-part"></span> <span data-i18n="legPartial">Partial</span></span>
-                <span><span class="cov-dot cov-none"></span> <span data-i18n="legNone">Not covered</span></span>
+                <span><span class="cov-dot cov-none"></span> <span data-i18n="legNone">Not reported</span></span>
               </div>
             </div>
 
@@ -476,7 +471,7 @@
               </table>
             </div>
             <p class="table-note" data-i18n-html="benchNote">
-              <strong>Observation:</strong> Almost every benchmark reports binary task completion, yet few quantify efficiency, safety, or <em>cross-layer target feasibility</em>—the fraction of high-level commands that downstream control can physically realize. *Only mobile-manipulation-relevant tasks of HumanoidBench are considered; ManipArena is restricted to its mobile manipulation subset.
+              <strong>How to read this table:</strong> The ratings describe reported evaluation coverage. Three measurements still lack common standards: whether planning goals can become executable actions, how reliably low-level control executes them, and what benefit base–arm coordination provides. *HumanoidBench and ManipArena are shown only for their mobile manipulation tasks.
             </p>
           </div>
 
@@ -485,7 +480,7 @@
               <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/application.webp?v=20261202" aria-labelledby="application-domains-caption">
                 <img src="assets/figs/application.webp?v=20261202" alt="Representative mobile manipulation demonstrations across everyday services, dynamic and open scenes, and professional work" loading="lazy" />
               </button>
-              <figcaption id="application-domains-caption"><strong data-i18n="fig11Lbl">Fig. 11.</strong> <span data-i18n="fig11Cap">Representative mobile manipulation demonstrations across Everyday Services, Professional Work, and Dynamic &amp; Open Scenes.</span></figcaption>
+              <figcaption id="application-domains-caption"><strong data-i18n="fig11Lbl">Fig. 11.</strong> <span data-i18n="fig11Cap">Representative mobile manipulation applications across everyday services, professional operations, and public and recreational applications.</span></figcaption>
             </figure>
 
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -506,6 +501,13 @@
                 <tbody id="industryTbody"></tbody>
               </table>
             </div>
+            <p class="table-note" data-i18n="industryEvidenceNote">Demo denotes a controlled or research demonstration, Trial an on-site pilot, and Deployed operational use.</p>
+            <h3 data-i18n="applicationRequirementsTitle">Emerging Application Requirements</h3>
+            <div class="hairline-3col">
+              <div><h4 data-i18n="requirementWorkflowTitle">Integrated workflows</h4><p data-i18n="requirementWorkflowBody">Maintain a work objective as objects, resources, and workspaces change. Laundry management, for example, depends on which garments need processing and which appliances are available.</p></div>
+              <div><h4 data-i18n="requirementContactTitle">Context-dependent interaction</h4><p data-i18n="requirementContactBody">Adjust the base, body, or hand as contact and geometry change. In surface finishing, tool contact must follow the shape and extent of the work surface.</p></div>
+              <div><h4 data-i18n="requirementOperationTitle">Sustained operation</h4><p data-i18n="requirementOperationBody">Assess throughput, safety, recovery from interruptions, and how often people must intervene during ongoing work.</p></div>
+            </div>
           </div>
         </section>
 
@@ -522,18 +524,21 @@
           <div class="accordion-list" id="challengesAccordion"></div>
         </section>
 
-        <!-- ===== §6 CITATION ===== -->
+        <section class="article-section" id="conclusion">
+          <h2 data-i18n="conclusionTitle">Conclusion</h2>
+          <p class="prose" data-i18n="conclusionBody">Effective coordination depends on how task planning, action generation, and feedback control handle the dependencies between moving and manipulating. The right configuration varies with the task, the robot, and the available control interfaces. To move from isolated skills to sustained operation, the survey identifies four priorities: coordination across layers, knowledge transfer across data sources and robot embodiments, consistent spatial and temporal representations, and evaluation that measures the contribution of coordination beyond overall task success.</p>
+        </section>
+
         <section class="article-section" id="cite">
           <div class="cite-head">
             <h2 style="margin:0;" data-i18n="citeTitle">Citation</h2>
             <button type="button" class="quiet-btn" id="btnCopySurveyBib" data-i18n="copyBib">Copy BibTeX</button>
           </div>
-          <pre class="cite-pre" id="surveyBibtex">@article{coordination2026mobilemanip,
+          <p class="table-note" data-i18n="citationDraftNote">Draft citation. The author list and publication identifier are pending.</p>
+          <pre class="cite-pre" id="surveyBibtex">@misc{coordination2026mobilemanip,
   title   = {Mobile Manipulation: A Survey from a Coordination Perspective},
-  author  = {Author Names},
-  journal = {arXiv preprint arXiv:26XX.XXXXX},
   year    = {2026},
-  note    = {Vision and Learning Laboratory}
+  note    = {Unpublished manuscript, Vision and Learning Laboratory}
 }</pre>
         </section>
 
@@ -614,6 +619,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261202-morphi-positions"></script>
+  <script src="app.js?v=20261202-overleaf"></script>
 </body>
 </html>

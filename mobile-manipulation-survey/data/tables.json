@@ -426,8 +426,8 @@
       "application": "Household services",
       "system": "Helix 02",
       "citeId": "figure2026helix02",
-      "embodiment": "Bipedal",
-      "task": "Cross-room dish handling and kitchen tidying",
+      "embodiment": "Bipedal humanoid",
+      "task": "Kitchen cleanup and dish handling",
       "evidence": "Demo"
     },
     {
@@ -436,7 +436,7 @@
       "system": "ACT-1",
       "citeId": "sunday2025act1",
       "embodiment": "Wheeled dual-arm",
-      "task": "Table clearing and dishwasher loading in unfamiliar homes",
+      "task": "Table clearing and dishwasher loading",
       "evidence": "Demo"
     },
     {
@@ -445,7 +445,7 @@
       "system": "π0.5",
       "citeId": "pi2025pi05",
       "embodiment": "Mobile dual-arm",
-      "task": "Multi-step household tasks in unseen homes",
+      "task": "Household tasks in unseen homes",
       "evidence": "Demo"
     },
     {
@@ -453,8 +453,8 @@
       "application": "Household services",
       "system": "Helix 2.5",
       "citeId": "figure2026helix25",
-      "embodiment": "Bipedal",
-      "task": "Tidying, towel folding, and bed-making across homes",
+      "embodiment": "Bipedal humanoid",
+      "task": "Tidying, folding, and bed-making",
       "evidence": "Demo"
     },
     {
@@ -463,7 +463,7 @@
       "system": "Dyna-2.1",
       "citeId": "dyna2026dyna21",
       "embodiment": "Wheeled dual-arm",
-      "task": "End-to-end laundry workflow across appliances",
+      "task": "Multi-station laundry workflow",
       "evidence": "Demo"
     },
     {
@@ -480,8 +480,8 @@
       "application": "Household services",
       "system": "Redwood",
       "citeId": "onex2025redwood",
-      "embodiment": "Bipedal",
-      "task": "Retrieval with body repositioning and bracing",
+      "embodiment": "Bipedal humanoid",
+      "task": "Object retrieval with repositioning and bracing",
       "evidence": "Demo"
     },
     {
@@ -489,45 +489,45 @@
       "application": "Household services",
       "system": "Light-O1",
       "citeId": "lightorigins2026lighto1",
-      "embodiment": "Bipedal",
-      "task": "Cross-area litter collection and surface cleaning",
+      "embodiment": "Bipedal humanoid",
+      "task": "Litter collection and cleaning",
       "evidence": "Demo"
     },
     {
       "sector": "Everyday Services",
-      "application": "Retail and convenience",
+      "application": "Retail and convenience stores",
       "system": "Galaxea G0.5",
       "citeId": "galaxeaG05fulfillment",
       "embodiment": "Mobile dual-arm",
-      "task": "Order-driven shelf picking, bagging, and delivery",
+      "task": "Shelf picking, bagging, and delivery",
       "evidence": "Demo"
     },
     {
       "sector": "Everyday Services",
-      "application": "Retail and convenience",
-      "system": "Sanctuary AI",
+      "application": "Retail and convenience stores",
+      "system": "Sanctuary AI system",
       "citeId": "sanctuary2023marks",
       "embodiment": "Wheeled humanoid",
-      "task": "Store-level merchandise handling and packing",
-      "evidence": "Site pilot"
+      "task": "Merchandise handling and packing",
+      "evidence": "Trial"
     },
     {
       "sector": "Everyday Services",
-      "application": "Retail and convenience",
+      "application": "Retail and convenience stores",
       "system": "Genie G2",
       "citeId": "agibot2026genieg2store",
       "embodiment": "Wheeled dual-arm",
-      "task": "Multi-robot replenishment and store operations",
-      "evidence": "Site trial"
+      "task": "Replenishment and store operations",
+      "evidence": "Trial"
     },
     {
       "sector": "Everyday Services",
-      "application": "Food",
+      "application": "Food and beverage",
       "system": "Genie G2",
       "citeId": "agibot2026genieg2store",
       "embodiment": "Wheeled dual-arm",
-      "task": "Coffee preparation at a service station",
-      "evidence": "Site trial"
+      "task": "Coffee preparation",
+      "evidence": "Trial"
     },
     {
       "sector": "Professional Operations",
@@ -553,7 +553,7 @@
       "system": "Autopicker",
       "citeId": "brightpickAutopicker",
       "embodiment": "Wheeled manipulator",
-      "task": "In-aisle order picking at storage racks",
+      "task": "In-aisle order picking",
       "evidence": "Deployed"
     },
     {
@@ -561,8 +561,8 @@
       "application": "Warehousing and logistics",
       "system": "Digit",
       "citeId": "agilityDigitNextSteps",
-      "embodiment": "Bipedal",
-      "task": "Tote transfer between mobile and fixed equipment",
+      "embodiment": "Bipedal humanoid",
+      "task": "Tote transfer between equipment",
       "evidence": "Deployed"
     },
     {
@@ -572,15 +572,15 @@
       "citeId": "humanoid2026siemens",
       "embodiment": "Wheeled humanoid",
       "task": "Tote transfer from stacks to conveyor",
-      "evidence": "PoC"
+      "evidence": "Demo"
     },
     {
       "sector": "Professional Operations",
       "application": "Warehousing and logistics",
       "system": "CL-1",
       "citeId": "limx2024cl1",
-      "embodiment": "Bipedal",
-      "task": "Load-carrying and warehouse navigation",
+      "embodiment": "Bipedal humanoid",
+      "task": "Load carrying and navigation",
       "evidence": "Demo"
     },
     {
@@ -589,48 +589,48 @@
       "system": "Mind-0",
       "citeId": "mindon2026mind0",
       "embodiment": "Mixed platforms",
-      "task": "Mobile transport with stationary sorting and packing",
+      "task": "Mobile transport and stationary sorting",
       "evidence": "Demo"
     },
     {
       "sector": "Professional Operations",
-      "application": "Manufacturing and equipment",
+      "application": "Industrial manufacturing",
       "system": "Figure 03",
       "citeId": "figure2026bmw",
-      "embodiment": "Bipedal",
-      "task": "Cart handling and automotive part placement",
-      "evidence": "Site trial"
+      "embodiment": "Bipedal humanoid",
+      "task": "Cart handling and part placement",
+      "evidence": "Trial"
     },
     {
       "sector": "Professional Operations",
-      "application": "Manufacturing and equipment",
+      "application": "Industrial manufacturing",
       "system": "Atlas",
       "citeId": "bostondynamicsAtlasSequencing",
-      "embodiment": "Bipedal",
-      "task": "Part sequencing and fixture-relative manipulation",
+      "embodiment": "Bipedal humanoid",
+      "task": "Part sequencing and fixture interaction",
       "evidence": "Demo"
     },
     {
       "sector": "Professional Operations",
-      "application": "Manufacturing and equipment",
+      "application": "Industrial manufacturing",
       "system": "Walker S1",
       "citeId": "ubtech2025walker",
-      "embodiment": "Bipedal",
-      "task": "In-plant material handling and assembly trials",
-      "evidence": "Site trial"
+      "embodiment": "Bipedal humanoid",
+      "task": "Material handling and assembly trials",
+      "evidence": "Trial"
     },
     {
       "sector": "Professional Operations",
-      "application": "Manufacturing and equipment",
+      "application": "Industrial manufacturing",
       "system": "AEON",
       "citeId": "hexagon2026aeon",
       "embodiment": "Wheeled humanoid",
       "task": "Multi-station part handling and inspection",
-      "evidence": "Site trial"
+      "evidence": "Trial"
     },
     {
       "sector": "Professional Operations",
-      "application": "Manufacturing and equipment",
+      "application": "Infrastructure and equipment maintenance",
       "system": "Spot Arm",
       "citeId": "bostondynamicsSpotArm",
       "embodiment": "Quadruped + arm",
@@ -639,11 +639,29 @@
     },
     {
       "sector": "Professional Operations",
+      "application": "Infrastructure and equipment maintenance",
+      "system": "Stanford–Amazon system",
+      "citeId": "stanfordFiberOpticReplacement",
+      "embodiment": "Mobile manipulator",
+      "task": "Teleoperated optical module replacement",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Infrastructure and equipment maintenance",
+      "system": "Agile Robots system",
+      "citeId": "agileRobots2025ServerMaintenance",
+      "embodiment": "Mobile dual-arm",
+      "task": "Server hard-drive replacement",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Professional Operations",
       "application": "Healthcare and clinical assistance",
       "system": "Moxi",
       "citeId": "diligentMoxi",
       "embodiment": "Wheeled single-arm",
-      "task": "Cross-floor hospital supplies and facility access",
+      "task": "Hospital supplies and facility access",
       "evidence": "Deployed"
     },
     {
@@ -653,7 +671,7 @@
       "citeId": "nambiappan2022mina",
       "embodiment": "Mobile manipulator",
       "task": "Medical supply retrieval and delivery",
-      "evidence": "Prototype"
+      "evidence": "Demo"
     },
     {
       "sector": "Professional Operations",
@@ -661,8 +679,8 @@
       "system": "ORB",
       "citeId": "qiu2025orb",
       "embodiment": "Mobile manipulator",
-      "task": "Operating-room supply retrieval and restocking",
-      "evidence": "Prototype"
+      "task": "Operating-room supply management",
+      "evidence": "Demo"
     },
     {
       "sector": "Professional Operations",
@@ -670,8 +688,8 @@
       "system": "AURORA",
       "citeId": "bernhard2026rcn",
       "embodiment": "Mobile manipulator",
-      "task": "Sterile supply retrieval, opening, and handoff",
-      "evidence": "Prototype"
+      "task": "Sterile supply opening and handoff",
+      "evidence": "Demo"
     },
     {
       "sector": "Professional Operations",
@@ -679,12 +697,12 @@
       "system": "TRINA",
       "citeId": "li2017trina",
       "embodiment": "Mobile dual-arm",
-      "task": "Teleoperated nursing assistance in isolation settings",
-      "evidence": "Prototype"
+      "task": "Teleoperated nursing assistance",
+      "evidence": "Demo"
     },
     {
       "sector": "Professional Operations",
-      "application": "Construction and fieldwork",
+      "application": "Construction and field operations",
       "system": "Shimizu robots",
       "citeId": "hachijo2024construction",
       "embodiment": "Mobile manipulators",
@@ -693,7 +711,7 @@
     },
     {
       "sector": "Professional Operations",
-      "application": "Construction and fieldwork",
+      "application": "Construction and field operations",
       "system": "Okibo",
       "citeId": "okiboConstruction",
       "embodiment": "Mobile manipulator",
@@ -702,7 +720,7 @@
     },
     {
       "sector": "Professional Operations",
-      "application": "Construction and fieldwork",
+      "application": "Construction and field operations",
       "system": "GR-100",
       "citeId": "fourgrowersGR100",
       "embodiment": "Wheeled manipulator",
@@ -710,25 +728,25 @@
       "evidence": "Demo"
     },
     {
-      "sector": "Dynamic and Open Environments",
+      "sector": "Public and Recreational Applications",
       "application": "Sports and dynamic interaction",
       "system": "AGIBOT A3",
       "citeId": "agibot2026a3tabletennis",
-      "embodiment": "Bipedal",
-      "task": "Footwork and racket control for table tennis",
+      "embodiment": "Bipedal humanoid",
+      "task": "Footwork and racket control",
       "evidence": "Demo"
     },
     {
-      "sector": "Dynamic and Open Environments",
+      "sector": "Public and Recreational Applications",
       "application": "Sports and dynamic interaction",
       "system": "SMASH",
       "citeId": "kinetix2026smash",
-      "embodiment": "Bipedal",
+      "embodiment": "Bipedal humanoid",
       "task": "Ball interception and whole-body striking",
       "evidence": "Demo"
     },
     {
-      "sector": "Dynamic and Open Environments",
+      "sector": "Public and Recreational Applications",
       "application": "Sports and dynamic interaction",
       "system": "AstraTennis",
       "citeId": "galbot2026astratennis",
@@ -737,21 +755,21 @@
       "evidence": "Demo"
     },
     {
-      "sector": "Dynamic and Open Environments",
-      "application": "Cross-area services",
+      "sector": "Public and Recreational Applications",
+      "application": "Public-space services",
       "system": "Reflect v1.0",
       "citeId": "flexion2026reflect",
-      "embodiment": "Bipedal",
-      "task": "Multi-floor parcel retrieval via stairs and elevator",
+      "embodiment": "Bipedal humanoid",
+      "task": "Multi-floor parcel retrieval",
       "evidence": "Demo"
     },
     {
-      "sector": "Dynamic and Open Environments",
-      "application": "Cross-area services",
+      "sector": "Public and Recreational Applications",
+      "application": "Public-space services",
       "system": "FlashBot Arm",
       "citeId": "pudu2025flashbotarm",
       "embodiment": "Wheeled manipulator",
-      "task": "Door and elevator interaction for building delivery",
+      "task": "Elevator and access-control interaction",
       "evidence": "Demo"
     }
   ]

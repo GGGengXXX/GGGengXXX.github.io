@@ -1,6 +1,6 @@
 {
   "meta": {
-    "total": 265,
+    "total": 266,
     "feishuEnriched": 68,
     "yearCounts": {
       "1994": 1,
@@ -20,16 +20,16 @@
       "2023": 16,
       "2024": 25,
       "2025": 54,
-      "2026": 133,
+      "2026": 134,
       "N/A": 12
     },
     "layerCounts": {
       "Data": 100,
       "Representation": 29,
-      "S1": 43,
+      "S1": 44,
       "Application": 53,
       "Benchmark": 15,
-      "S2": 36,
+      "S2": 37,
       "S0": 31
     },
     "sectionCounts": {
@@ -39,7 +39,7 @@
       "§4 Representations": 29,
       "§7 Applications": 53,
       "§6 Benchmarks": 15,
-      "§3 Coordination": 58
+      "§3 Coordination": 59
     }
   },
   "papers": [
@@ -210,7 +210,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Dyna-2.1 and 4NE1 Wheels demonstrate multi-station laundry routines, whereas π0 and ACT-2 explore garment retrieval, folding, and transfer across settings.",
+      "summaryEn": "Laundry provides another representative workflow, in which garment handling is interleaved with appliance access and transfers between work areas, as explored by Dyna-2.1, 4NE1 Wheels, π0, and ACT-2.",
       "summaryZh": "",
       "bibtex": "@misc{sunday2026act2,\n  title={Act-2 preview: Generalizing reliability},\n  author={{Sunday Robotics}},\n  year={2026},\n  howpublished={\\url{https://www.sunday.ai/blog/act-2-preview}}\n}"
     },
@@ -314,7 +314,7 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes"
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid"
@@ -322,7 +322,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "AGIBOT's A3 and the SMASH system demonstrate ball prediction, footwork adjustment, and racket control in table tennis; AstraTennis has been presented as a tennis-oriented demonstration combining court movement and ball interaction.",
+      "summaryEn": "AGIBOT's A3 and SMASH demonstrate ball prediction, footwork adjustment, and racket control in table tennis, while AstraTennis explores court movement and ball interaction in tennis.",
       "summaryZh": "",
       "bibtex": "@misc{agibot2026a3tabletennis,\n  title={Behind the gold medals: The a3 humanoid},\n  author={{AGIBOT}},\n  year={2026},\n  howpublished={\\url{https://www.agibot.com.cn/article/315/detail/245.html}},\n  note={In Chinese}\n}"
     },
@@ -496,7 +496,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Related cross-area tasks have also been demonstrated with ACT-1, COSA 0.5, and Gemini Robotics 2.",
+      "summaryEn": "Related household activities have been demonstrated with ACT-1, COSA 0.5, and Gemini Robotics 2, while π0.5 and Helix 2.5 explore task execution in previously unseen homes.",
       "summaryZh": "",
       "bibtex": "@misc{limx2026cosa05,\n  title={Introducing cosa 0.5: A whole-body capability upgrade for the humanoid vla $V^3$-0},\n  author={{LimX Dynamics}},\n  year={2026},\n  howpublished={\\url{https://www.limxdynamics.com/cosa05v3/}}\n}"
     },
@@ -563,7 +563,7 @@
         "任务·长时程规划、记忆与恢复"
       ],
       "paradigmZh": "①串行：导航→操作",
-      "summaryEn": "\\item \\textbfCode as Policy ($\\textS2 \\rightarrow \\textcode interpreter \\rightarrow \\textS0$).",
+      "summaryEn": "Code as Policy (S2 → code interpreter → S0).",
       "summaryZh": "VLM 把指令编译为带前后置条件的任务程序，结合 RGB-D 几何核查与失败重规划；执行层切换步态 RL 技能和上肢操作控制。",
       "bibtex": "@article{cybowaiter2026,\n  title={{Cybo-Waiter}: A Physical Agentic Framework for Humanoid Whole-Body Locomotion-Manipulation},\n  author={Peng Ren and Haoyang Ge and Chuan Qi and Cong Huang and Hong Li and Jiang Zhao and Pei Chi and Kai Chen},\n  journal={arXiv preprint arXiv:2603.10675},\n  year={2026},\n  url={https://arxiv.org/abs/2603.10675}\n}"
     },
@@ -731,7 +731,7 @@
       ],
       "subsections": [
         "Data Integration",
-        "Dynamic and Open Scenes",
+        "Emerging Application Requirements",
         "Everyday Services",
         "How Should System 1 Evolve?"
       ],
@@ -749,7 +749,7 @@
         "任务·长时程规划、记忆与恢复"
       ],
       "paradigmZh": "③移动操作并行",
-      "summaryEn": "Decoupled interfaces also unlock scalable robot-free training data—including egocentric human video (EMMA, Dyna-2.1), counterfactual video augmentation (PRISM), and contact-preserving simulation rollouts (OmniRetarget, Weave)—which we examine in detail in Section \\refsec:data.",
+      "summaryEn": "Decoupled interfaces also unlock scalable robot-free data—including egocentric human video (EMMA, Dyna-2.1), counterfactual video augmentation (PRISM), and contact-preserving simulation or world-model generation (OmniRetarget, Weave, GRAIL, VLK)—detailed in Section \\refsec:data.",
       "summaryZh": "策略出 URR（腕/肘/胸/底盘）目标，RL 控制器执行",
       "bibtex": "@misc{dyna2026dyna21,\n  title={Dyna-2.1: A physical agent for end-to-end workflows},\n  author={{Dyna Robotics}},\n  year={2026},\n  howpublished={\\url{https://www.dyna.co/dyna-2.1}}\n}"
     },
@@ -908,8 +908,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work"
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bimanual",
@@ -922,7 +922,7 @@
         "执行·动态平衡与接触力控"
       ],
       "paradigmZh": "③移动操作并行",
-      "summaryEn": "Figure 03 demonstrates cart repositioning and bimanual component placement at BMW, while Atlas demonstrations involve automotive part sequencing, adaptation to fixture displacement, and recovery from manipulation errors.",
+      "summaryEn": "Figure 03 demonstrates cart repositioning and bimanual component placement at BMW, while Atlas demonstrations involve automotive part sequencing, adaptation to fixture displacement, and manipulation recovery.",
       "summaryZh": "Helix 02 驱动 Figure 03 在 BMW 产线做零件排序，边挪步边双手取放，并拉重型脚轮料车",
       "bibtex": "@misc{figure2026bmw,\n  title={F.03 arrives at bmw},\n  author={{Figure AI}},\n  year={2026},\n  howpublished={\\url{https://www.figure.ai/news/f-03-at-bmw}}\n}"
     },
@@ -1005,15 +1005,16 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes"
+        "Public and Recreational Applications"
       ],
       "embodiments": [
-        "Bipedal / Humanoid"
+        "Bipedal / Humanoid",
+        "Wheeled"
       ],
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Flexion Reflect v1.0 demonstrates a multi-floor parcel mission involving stairs, elevator interaction, and object retrieval.",
+      "summaryEn": "Flexion Reflect v1.0 demonstrates a multi-floor parcel mission involving stairs, elevator interaction, and object retrieval, while PUDU FlashBot Arm explores robotic interaction with elevators and access controls in building delivery.",
       "summaryZh": "",
       "bibtex": "@misc{flexion2026reflect,\n  title={Flexion reflect v1.0: The path towards long-horizon autonomous humanoid work},\n  author={{Flexion}},\n  year={2026},\n  howpublished={\\url{https://flexion.ai/news/flexion-reflect-v1.0}}\n}"
     },
@@ -1187,12 +1188,12 @@
         "Everyday Services"
       ],
       "embodiments": [
-        "General / Multi"
+        "Bipedal / Humanoid"
       ],
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Related cross-area tasks have also been demonstrated with ACT-1, COSA 0.5, and Gemini Robotics 2.",
+      "summaryEn": "Related household activities have been demonstrated with ACT-1, COSA 0.5, and Gemini Robotics 2, while π0.5 and Helix 2.5 explore task execution in previously unseen homes.",
       "summaryZh": "",
       "bibtex": "@misc{deepmind2026geminirobotics2,\n  title={Gemini robotics 2 brings whole-body intelligence to robots},\n  author={{Google DeepMind}},\n  year={2026},\n  howpublished={\\url{https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/}}\n}"
     },
@@ -1212,16 +1213,17 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Everyday Services"
+        "Everyday Services",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
+        "Bipedal / Humanoid",
         "Wheeled"
       ],
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Sanctuary AI tested a range of merchandise-handling tasks in a retail setting, while AGIBOT's Genie G2 demonstrations assign robots to replenishment, item handling, and cleaning, with Genie Master exploring execution feedback and recovery within these workflows.",
+      "summaryEn": "Galaxea G0.5 and Galbot G1 demonstrate order-driven product handling workflows, while Sanctuary AI and AGIBOT's Genie G2 explore merchandise handling, replenishment, and other store activities.",
       "summaryZh": "",
       "bibtex": "@misc{agibot2026genieg2store,\n  title={Genie g2 in a 24-hour convenience store trial},\n  author={{AGIBOT}},\n  year={2026},\n  howpublished={\\url{https://www.agibot.com.cn/article/315/detail/265.html}},\n  note={In Chinese}\n}"
     },
@@ -1256,7 +1258,7 @@
         "数据·跨本体与能力复用"
       ],
       "paradigmZh": "③移动操作并行",
-      "summaryEn": "Current systems follow two patterns: explicit task-space hand and gaze trajectories executed by each platform's own S0 (UMI-on-Legs, HoMMI), or sparse body poses and whole-body latent tokens decoded by a matched tracker (SP-HLM, Workhorse, GR00T 2).",
+      "summaryEn": "Instead, S1 should output intermediate motion targets and leave balance and kinematics to S0, either as explicit task-space hand and gaze trajectories (UMI-on-Legs, HoMMI) or as sparse body poses and whole-body latent tokens decoded by a ma…",
       "summaryZh": "联合预测未来视频与动作的 WAM；Turbo 通过潜在全身命令调用 SONIC，支持人形工具使用与长程清理。",
       "bibtex": "@misc{ch3v2ref171,\n  author={{NVIDIA}},\n  title={{GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation.}},\n  year={2026},\n  url={https://research.nvidia.com/labs/gear/gr00t-2/},\n  howpublished={NVIDIA Technical Whitepaper}\n}"
     },
@@ -1284,7 +1286,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Redwood, GR00T N1.6, and Archon WBI illustrate the use of whole-body motion to extend manipulation reach, while Light-O1 and MindOn apply related capabilities to litter collection and household cleaning.",
+      "summaryEn": "Redwood, GR00T N1.6, and Archon WBI explore whole-body behaviors that extend manipulation reach through changes in body configuration.",
       "summaryZh": "",
       "bibtex": "@misc{nvidia2026gr00tn16,\n  title={Building generalist humanoid capabilities with nvidia isaac gr00t n1.6 using a sim-to-real workflow},\n  author={{NVIDIA}},\n  year={2026},\n  howpublished={\\url{https://developer.nvidia.com/blog/building-generalist-humanoid-capabilities-with-nvidia-isaac-gr00t-n1-6-using-a-sim-to-real-workflow}}\n}"
     },
@@ -1317,7 +1319,7 @@
         "协同·全身冗余分配与耦合控制"
       ],
       "paradigmZh": "",
-      "summaryEn": "\\item \\textbfDirect Control ($\\textS2 \\rightarrow \\textaction interface \\rightarrow \\textS0$).",
+      "summaryEn": "Direct Control (S2 → action interface → S0).",
       "summaryZh": "紧凑任务空间接口连接 VLM agent 与蒸馏得到的全身控制器；控制器整合跟踪、行走和跌倒恢复能力。",
       "bibtex": "@misc{ch3v2ref184,\n  author={Lizhi Yang and others},\n  title={{HANDOFF: Humanoid Agentic Task-Space Whole-Body Control via Distilled Complementary Teachers.}},\n  year={2026},\n  url={https://arxiv.org/abs/2606.06493},\n  howpublished={arXiv preprint arXiv:2606.06493}\n}"
     },
@@ -1338,9 +1340,9 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
+        "Emerging Application Requirements",
         "Everyday Services",
-        "Task Gaps and Emerging Application Requirements"
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid"
@@ -1348,7 +1350,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Figure's Helix 02 demonstrates such continuous behavior in kitchen cleanup and extends it to living-room tidying and collaborative bed-making by two humanoids.",
+      "summaryEn": "Figure's Helix 02 demonstrates kitchen cleanup, living-room tidying, and collaborative bed-making.",
       "summaryZh": "",
       "bibtex": "@misc{figure2026helix02,\n  title={Introducing helix 02: Full-body autonomy},\n  author={{Figure AI}},\n  year={2026},\n  howpublished={\\url{https://www.figure.ai/news/helix-02}}\n}"
     },
@@ -1381,7 +1383,7 @@
         "协同·阶段割裂与交接失配"
       ],
       "paradigmZh": "③移动操作并行",
-      "summaryEn": "Figure's Helix 02 demonstrates such continuous behavior in kitchen cleanup and extends it to living-room tidying and collaborative bed-making by two humanoids.",
+      "summaryEn": "Figure's Helix 02 demonstrates kitchen cleanup, living-room tidying, and collaborative bed-making.",
       "summaryZh": "两台 Helix 02 人形用同一 VLA、无通信无中央规划，协作在 2 分钟内整理卧室和铺床",
       "bibtex": "@misc{figure2026helix02bedroom,\n  title={Helix 02 bedroom tidy},\n  author={{Figure AI}},\n  year={2026},\n  howpublished={\\url{https://www.figure.ai/news/helix-02-bedroom-tidy}}\n}"
     },
@@ -1409,7 +1411,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Figure's Helix 02 demonstrates such continuous behavior in kitchen cleanup and extends it to living-room tidying and collaborative bed-making by two humanoids.",
+      "summaryEn": "Figure's Helix 02 demonstrates kitchen cleanup, living-room tidying, and collaborative bed-making.",
       "summaryZh": "",
       "bibtex": "@misc{figure2026helix02living,\n  title={Helix 02 living room tidy},\n  author={{Figure AI}},\n  year={2026},\n  howpublished={\\url{https://www.figure.ai/news/helix-02-living-room-tidy}}\n}"
     },
@@ -1430,8 +1432,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Everyday Services"
+        "Everyday Services",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid"
@@ -1443,7 +1445,7 @@
         "泛化·开放场景与物体"
       ],
       "paradigmZh": "③移动操作并行",
-      "summaryEn": "Beyond predefined layouts, π0.5 and Helix 2.5 evaluate household activities in previously unseen homes, examining the ability to execute tasks under changes in room configuration and object placement.",
+      "summaryEn": "Related household activities have been demonstrated with ACT-1, COSA 0.5, and Gemini Robotics 2, while π0.5 and Helix 2.5 explore task execution in previously unseen homes.",
       "summaryZh": "Index 人类行为视频预训练的全身基础模型，微调出三种行为，30 个未见家庭零样本执行",
       "bibtex": "@misc{figure2026helix25,\n  title={Helix 2.5: Zero-shot 30-home generalization},\n  author={{Figure AI}},\n  year={2026},\n  howpublished={\\url{https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization}}\n}"
     },
@@ -1463,8 +1465,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work"
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid"
@@ -1472,7 +1474,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Walker S1 and Hexagon AEON have also been evaluated in automotive or industrial settings involving material handling and multi-machine operations.",
+      "summaryEn": "Walker S1 and Hexagon AEON have also been evaluated in automotive or industrial settings involving material handling and operations across equipment.",
       "summaryZh": "",
       "bibtex": "@misc{hexagon2026aeon,\n  author={{Hexagon}},\n  title={Hexagon and Schaeffler to Deploy a Fleet of AEON Humanoids Across Global Factory Network},\n  howpublished={Hexagon industrial pilot announcement},\n  year={2026}\n}"
     },
@@ -1532,7 +1534,7 @@
         "数据·跨本体与能力复用"
       ],
       "paradigmZh": "③移动操作并行",
-      "summaryEn": "\\item \\textbfDirect Control ($\\textS2 \\rightarrow \\textaction interface \\rightarrow \\textS0$).",
+      "summaryEn": "Direct Control (S2 → action interface → S0).",
       "summaryZh": "VLM 选择图像点获得三维坐标，给骨盆、躯干、手、步行与视线下命令；harness 将命令转换为全身跟踪参考。",
       "bibtex": "@misc{ch3v2ref183,\n  author={Qingzhou Lu and others},\n  title={{HITCH: Teaching a Vision-Language Model to Operate a Humanoid through a Whole-Body Harness.}},\n  year={2026},\n  url={https://arxiv.org/abs/2611.08039},\n  howpublished={arXiv preprint arXiv:2611.08039}\n}"
     },
@@ -1614,7 +1616,7 @@
         "数据·全身示教获取难"
       ],
       "paradigmZh": "②操作条件化移动",
-      "summaryEn": "Current systems follow two patterns: explicit task-space hand and gaze trajectories executed by each platform's own S0 (UMI-on-Legs, HoMMI), or sparse body poses and whole-body latent tokens decoded by a matched tracker (SP-HLM, Workhorse, GR00T 2).",
+      "summaryEn": "Instead, S1 should output intermediate motion targets and leave balance and kinematics to S0, either as explicit task-space hand and gaze trajectories (UMI-on-Legs, HoMMI) or as sparse body poses and whole-body latent tokens decoded by a ma…",
       "summaryZh": "DiT 只出双手 EEF + 注视点轨迹，IK-QP WBC 推导底盘/躯干/臂，3D 表征跨具身",
       "bibtex": "@inproceedings{xu2026hommi,\n  title={Hommi: Learning whole-body mobile manipulation from human demonstrations},\n  author={Xu, Xiaomeng and Park, Jisang and Zhang, Han and Cousineau, Eric and Bhat, Aditya and Barreiros, Jose and Wang, Dian and Bohg, Jeannette and Song, Shuran},\n  booktitle={Proceedings of Robotics: Science and Systems},\n  year={2026}\n}"
     },
@@ -1634,8 +1636,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work"
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid"
@@ -1643,7 +1645,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Digit has operated in GXO facilities transferring totes between mobile transport robots and conveyors; HMND 01 and LimX CL-1 demonstrate tote transport and load-bearing mobile manipulation under different operational conditions.",
+      "summaryEn": "Digit has operated in GXO facilities transferring totes between mobile transport robots and conveyors, while HMND 01 and LimX CL-1 demonstrate tote transfer and load-bearing mobile manipulation.",
       "summaryZh": "",
       "bibtex": "@misc{humanoid2026siemens,\n  author={{Humanoid}},\n  title={Humanoid and Siemens Completed a Proof of Concept to Test Humanoid Robots in Industrial Logistics},\n  howpublished={Humanoid official project announcement},\n  year={2026}\n}"
     },
@@ -1763,7 +1765,7 @@
         "数据·全身示教获取难"
       ],
       "paradigmZh": "③移动操作并行",
-      "summaryEn": "Interactive correction frameworks such as I3L show that feeding whole-body takeover corrections back into S1 turns error recovery into a learned local capability rather than forcing a full task restart.",
+      "summaryEn": "Frameworks like I3L, RePO-VLA, and EqC further show that turning takeover corrections and failed rollouts into recovery training turns error recovery into a learned local skill rather than forcing a full restart.",
       "summaryZh": "JoyLo+ 主动跟随主手触控接管，全身纠正 + 多轮 HG-DAgger 迭代微调 π0.5",
       "bibtex": "@misc{ch3ref24,\n  title={I3L: Iterative Interactive Imitation Learning for Whole-Body Mobile Manipulation},\n  author={Ai, Wensi and Luey, Christopher and Dharmarajan, Karthik and Han, Evans and Jiang, Yunfan and Ren, Stef and Xie, Jianwen and Wu, Jiajun and Fei-Fei, Li and Zhang, Ruohan},\n  year={2026},\n  howpublished={\\url{https://arxiv.org/abs/2610.17748}}\n}"
     },
@@ -1827,7 +1829,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Sanctuary AI tested a range of merchandise-handling tasks in a retail setting, while AGIBOT's Genie G2 demonstrations assign robots to replenishment, item handling, and cleaning, with Genie Master exploring execution feedback and recovery w…",
+      "summaryEn": "Genie Master further explores execution feedback and recovery within store workflows.",
       "summaryZh": "",
       "bibtex": "@misc{agibot2026geniemaster,\n  title={Introducing the genie master embodied agent framework},\n  author={{AGIBOT}},\n  year={2026},\n  howpublished={\\url{https://www.agibot.com.cn/article/315/detail/257.html}},\n  note={In Chinese}\n}"
     },
@@ -1888,7 +1890,7 @@
         "任务·长时程规划、记忆与恢复"
       ],
       "paradigmZh": "①串行：导航→操作",
-      "summaryEn": "\\item \\textbfDirect Control ($\\textS2 \\rightarrow \\textaction interface \\rightarrow \\textS0$).",
+      "summaryEn": "Direct Control (S2 → action interface → S0).",
       "summaryZh": "VLM 从关键帧库逐个选全身/物体位姿关键帧，关键帧条件 RL 策略生成关节动作",
       "bibtex": "@misc{ch3ref05,\n  title={{KINO}: A Keyframe Interface for {VLM} Planning and Whole-Body Control in Humanoid Loco-Manipulation},\n  author={Chen, Sitong and Zargarbashi, Fatemeh and Cheng, Jin and An, Tianxu and Coros, Stelian},\n  year={2026},\n  howpublished={arXiv preprint arXiv:2609.18869},\n  url={https://arxiv.org/abs/2609.18869}\n}"
     },
@@ -1918,7 +1920,7 @@
         "执行·动态平衡与接触力控"
       ],
       "paradigmZh": "",
-      "summaryEn": "\\item \\textbfDirect Control ($\\textS2 \\rightarrow \\textaction interface \\rightarrow \\textS0$).",
+      "summaryEn": "Direct Control (S2 → action interface → S0).",
       "summaryZh": "VLM agent 同时生成参考轨迹和各方向的跟踪、顺应或力范围契约；接触内核根据反馈调整手臂参数，未修改的全身跟踪器控制腿与腰。",
       "bibtex": "@misc{ch3v2ref201,\n  author={Yikai Wang and others},\n  title={{KPI: A Promptable Kernel for Physical Interaction on Humanoids.}},\n  year={2026},\n  url={https://arxiv.org/abs/2609.36151},\n  howpublished={arXiv preprint arXiv:2609.36151}\n}"
     },
@@ -2064,16 +2066,16 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Everyday Services"
+        "Everyday Services",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
-        "Bipedal / Humanoid"
+        "General / Multi"
       ],
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Redwood, GR00T N1.6, and Archon WBI illustrate the use of whole-body motion to extend manipulation reach, while Light-O1 and MindOn apply related capabilities to litter collection and household cleaning.",
+      "summaryEn": "Light-O1 and MindOn demonstrate related capabilities in litter collection and household cleaning.",
       "summaryZh": "",
       "bibtex": "@misc{lightorigins2026lighto1,\n  title={Light-o1: Scaling whole-body intelligence through human motion pretraining},\n  author={{Light Origins}},\n  year={2026},\n  howpublished={\\url{https://lightorigins.cn/blog/light-o1}},\n  note={In Chinese}\n}"
     },
@@ -2175,6 +2177,34 @@
       "bibtex": "@article{sec5sun2026maniparena,\n  title={{ManipArena}: Comprehensive Real-world Evaluation of Reasoning-Oriented Generalist Robot Manipulation},\n  author={Sun, Yu and Cao, Meng and Yang, Ping and others},\n  journal={arXiv preprint arXiv:2603.28545}, year={2026},\n  url={https://arxiv.org/abs/2603.28545}\n}"
     },
     {
+      "id": "ch3v2ref194",
+      "short": "METATRON",
+      "title": "METATRON: A Promptable Whole-Body Execution Layer for Humanoids.",
+      "authors": "Chen Tessler et al.",
+      "year": 2026,
+      "venue": "arXiv",
+      "venueType": "preprint",
+      "url": "https://arxiv.org/abs/2610.38027",
+      "layers": [
+        "S2"
+      ],
+      "sections": [
+        "§3 Coordination"
+      ],
+      "subsections": [
+        "Will System 2 Swallow System 1?"
+      ],
+      "embodiments": [
+        "Bipedal / Humanoid"
+      ],
+      "methods": [],
+      "painPoints": [],
+      "paradigmZh": "",
+      "summaryEn": "Code as Policy (S2 → code interpreter → S0).",
+      "summaryZh": "",
+      "bibtex": "@misc{ch3v2ref194,\n  author={Chen Tessler and others},\n  title={{METATRON: A Promptable Whole-Body Execution Layer for Humanoids.}},\n  year={2026},\n  url={https://arxiv.org/abs/2610.38027},\n  howpublished={arXiv preprint arXiv:2610.38027}\n}"
+    },
+    {
       "id": "mindon2026mind0",
       "short": "Mind-0",
       "title": "Mind-0: One mind for multiple robots, learned from human data",
@@ -2190,17 +2220,16 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work"
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
-        "Bimanual",
         "Bipedal / Humanoid"
       ],
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "MenteeBot V3 illustrates concurrent box handling, whereas Mind-0 combines mobile humanoids for retrieval and transport with stationary dual-arm robots for sorting and packing.",
+      "summaryEn": "MenteeBot V3 illustrates parallel box handling, and Mind-0 explores functional division between mobile humanoids and stationary manipulators.",
       "summaryZh": "",
       "bibtex": "@misc{mindon2026mind0,\n  title={Mind-0: One mind for multiple robots, learned from human data},\n  author={{MindOn}},\n  year={2026},\n  howpublished={\\url{https://www.mindon.tech/blog/mind-0/}}\n}"
     },
@@ -2272,7 +2301,7 @@
         "协同·全身冗余分配与耦合控制"
       ],
       "paradigmZh": "②操作条件化移动",
-      "summaryEn": "Given a local subgoal from S2, S1 must keep hand and body motion tightly synchronized while the base moves, camera viewpoints shift, and occlusions occur—capabilities targeted by subsystem-aligned visual queries in MoPA and multi-frame action denoising in Mixture of Frames.",
+      "summaryEn": "Instead, it should narrow its focus to high-rate local visuo-motor and contact coordination under continuous body motion—keeping hand and body synchronized as the base moves and camera views shift (MoPA, Mixture of Frames), while fusing hig…",
       "summaryZh": "同一扩散状态在多个坐标系下由专属去噪器预测噪声并融合，适配手/底盘不同参考系",
       "bibtex": "@inproceedings{sec4wang2026mof,\n  title={Mixture of frames policy: Multi-frame action denoising for bimanual mobile manipulation},\n  author={Wang, Dian and Park, Jisang and Xu, Xiaomeng and Zhang, Han and Song, Shuran and Bohg, Jeannette},\n  booktitle={Proceedings of the Conference on Robot Learning},\n  year={2026}\n}"
     },
@@ -2665,8 +2694,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Everyday Services"
+        "Everyday Services",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Wheeled"
@@ -2674,7 +2703,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Dyna-2.1 and 4NE1 Wheels demonstrate multi-station laundry routines, whereas π0 and ACT-2 explore garment retrieval, folding, and transfer across settings.",
+      "summaryEn": "Laundry provides another representative workflow, in which garment handling is interleaved with appliance access and transfers between work areas, as explored by Dyna-2.1, 4NE1 Wheels, π0, and ACT-2.",
       "summaryZh": "",
       "bibtex": "@misc{neura2026wheels,\n  title={Nvidia gtc berlin 2026 recap: Robot autonomy demonstrated live},\n  author={{NEURA Robotics}},\n  year={2026},\n  howpublished={\\url{https://neura-robotics.com/nvidia-gtc-berlin-2026-recap/}}\n}"
     },
@@ -2840,12 +2869,12 @@
         "Sensorized Demonstrations"
       ],
       "embodiments": [
-        "Human / Cross-Emb."
+        "Wheeled"
       ],
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "When visual occlusion hides slip or deformation, S1 must also fuse high-frequency tactile and force feedback directly into the local skill loop to adjust grasp and body motion in real time—a capability explored in WT-UMI and PanTact.",
+      "summaryEn": "Instead, it should narrow its focus to high-rate local visuo-motor and contact coordination under continuous body motion—keeping hand and body synchronized as the base moves and camera views shift (MoPA, Mixture of Frames), while fusing hig…",
       "summaryZh": "",
       "bibtex": "@article{new25arxiv261012558,\n  title={{PanTact: Teaching Whole-Body Dexterity with a Wearable Contact Interface}},\n  author={Xiaomeng Xu and Han Zhang and Zhian Ruan and Xiaofeng Guo and Jinkun Cao and Ruihan Yang and Carmelo Sferrazza and Shuran Song and Guanya Shi},\n  journal={arXiv preprint arXiv:2610.12558},\n  year={2026},\n  url={https://arxiv.org/abs/2610.12558}\n}"
     },
@@ -2884,7 +2913,7 @@
         "评测·基准与平台缺失"
       ],
       "paradigmZh": "②操作条件化移动",
-      "summaryEn": "\\item Downward embodiment coupling. Outputting embodiment-specific base velocities and joint targets locks hardware dynamics directly into policy weights—exemplified by Mobile ALOHA's hardware-specific timing offset between base and arm com…",
+      "summaryEn": "Outputting robot-specific base velocities and joint commands locks hardware dynamics into policy weights—as seen in hardware-specific command offsets (Mobile ALOHA) and tightly co-designed stacks (Pixel)—blocking cross-platform transfer.",
       "summaryZh": "低成本轮式人形+共享 WBC；FlowDiTX 出头/双手 EEF 吸引子，Gemini 规划技能序列",
       "bibtex": "@article{ch3ref04,\n  title={Pixel: A co-designed full-stack robot system for learning general-purpose mobile manipulation},\n  author={Tao, Tony and Liu, Jason Jingzhou and Salakhutdinov, Ruslan and Pathak, Deepak},\n  journal={arXiv preprint arXiv:2611.03648},\n  year={2026}\n}"
     },
@@ -2956,7 +2985,7 @@
         "数据·全身示教获取难"
       ],
       "paradigmZh": "③移动操作并行",
-      "summaryEn": "Decoupled interfaces also unlock scalable robot-free training data—including egocentric human video (EMMA, Dyna-2.1), counterfactual video augmentation (PRISM), and contact-preserving simulation rollouts (OmniRetarget, Weave)—which we examine in detail in Section \\refsec:data.",
+      "summaryEn": "Decoupled interfaces also unlock scalable robot-free data—including egocentric human video (EMMA, Dyna-2.1), counterfactual video augmentation (PRISM), and contact-preserving simulation or world-model generation (OmniRetarget, Weave, GRAIL, VLK)—detailed in Section \\refsec:data.",
       "summaryZh": "少量真实视频经 V2V 生成反事实人-物交互视频，real-to-sim 重建重定向，RL 教师蒸馏深度策略",
       "bibtex": "@article{sec4wang2026prism,\n  title={Counterfactual video generation enables scalable humanoid loco-manipulation},\n  author={Wang, Zihan and Wu, Zhen and Abbeel, Pieter and Duan, Rocky and Malik, Jitendra and Sferrazza, Carmelo and Liu, C. Karen and Shi, Guanya and Kanazawa, Angjoo},\n  journal={arXiv preprint arXiv:2609.38172},\n  year={2026}\n}"
     },
@@ -3308,7 +3337,7 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes"
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid",
@@ -3317,7 +3346,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "AGIBOT's A3 and the SMASH system demonstrate ball prediction, footwork adjustment, and racket control in table tennis; AstraTennis has been presented as a tennis-oriented demonstration combining court movement and ball interaction.",
+      "summaryEn": "AGIBOT's A3 and SMASH demonstrate ball prediction, footwork adjustment, and racket control in table tennis, while AstraTennis explores court movement and ball interaction in tennis.",
       "summaryZh": "",
       "bibtex": "@misc{kinetix2026smash,\n  title={Smash: Mastering scalable whole-body skills for humanoid ping-pong with egocentric vision},\n  author={{SMASH Project Team}},\n  year={2026},\n  howpublished={\\url{https://mmlab.hk/Smash/}}\n}"
     },
@@ -3379,7 +3408,7 @@
         "协同·全身冗余分配与耦合控制"
       ],
       "paradigmZh": "③移动操作并行",
-      "summaryEn": "Current systems follow two patterns: explicit task-space hand and gaze trajectories executed by each platform's own S0 (UMI-on-Legs, HoMMI), or sparse body poses and whole-body latent tokens decoded by a matched tracker (SP-HLM, Workhorse, GR00T 2).",
+      "summaryEn": "Instead, S1 should output intermediate motion targets and leave balance and kinematics to S0, either as explicit task-space hand and gaze trajectories (UMI-on-Legs, HoMMI) or as sparse body poses and whole-body latent tokens decoded by a ma…",
       "summaryZh": "SP-VLA 预测五个关键身体位姿和手指目标，SP-MGM 补全全身运动，SP-GMT 联合显式目标与隐式运动先验执行。",
       "bibtex": "@misc{ch3v2ref170,\n  author={Z. Yang and others},\n  title={{SP-HLM: Sparse-Pose-Driven Motion Generation and Whole-Body Control for Humanoid Loco-Manipulation.}},\n  year={2026},\n  url={https://arxiv.org/abs/2610.30044},\n  howpublished={arXiv preprint arXiv:2610.30044}\n}"
     },
@@ -3551,8 +3580,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work"
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Wheeled"
@@ -3560,7 +3589,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Purpose-built systems address recurring transfer processes: Stretch and Pickle Robot progressively access boxes in trailers or containers and transfer them to conveyors, while Brightpick Autopicker performs picking directly within warehouse aisles.",
+      "summaryEn": "Purpose-built systems such as Stretch and Pickle Robot unload boxes from trailers or containers and transfer them to conveyors, while Brightpick Autopicker performs picking within warehouse aisles.",
       "summaryZh": "",
       "bibtex": "@misc{pickle2026technology,\n  author={{Pickle Robot}},\n  title={The Technology Behind Pickle Robot},\n  howpublished={Pickle Robot official technical webpage},\n  note={Page undated}\n}"
     },
@@ -3770,7 +3799,7 @@
         "协同·全身冗余分配与耦合控制"
       ],
       "paradigmZh": "③移动操作并行",
-      "summaryEn": "Decoupled interfaces also unlock scalable robot-free training data—including egocentric human video (EMMA, Dyna-2.1), counterfactual video augmentation (PRISM), and contact-preserving simulation rollouts (OmniRetarget, Weave)—which we examine in detail in Section \\refsec:data.",
+      "summaryEn": "Decoupled interfaces also unlock scalable robot-free data—including egocentric human video (EMMA, Dyna-2.1), counterfactual video augmentation (PRISM), and contact-preserving simulation or world-model generation (OmniRetarget, Weave, GRAIL, VLK)—detailed in Section \\refsec:data.",
       "summaryZh": "接触与几何感知策略联合控制 29 个身体关节和 12 个驱动手指关节，执行全身灵巧物体交互参考。",
       "bibtex": "@misc{ch3v2ref198,\n  author={Liu Cao and others},\n  title={{Weave: Learning Whole-Body Dexterous Loco-Manipulation from Human-Object Interactions.}},\n  year={2026},\n  url={https://arxiv.org/abs/2609.16683},\n  howpublished={arXiv preprint arXiv:2609.16683}\n}"
     },
@@ -3844,7 +3873,7 @@
         "数据·全身示教获取难"
       ],
       "paradigmZh": "③移动操作并行",
-      "summaryEn": "Current systems follow two patterns: explicit task-space hand and gaze trajectories executed by each platform's own S0 (UMI-on-Legs, HoMMI), or sparse body poses and whole-body latent tokens decoded by a matched tracker (SP-HLM, Workhorse, GR00T 2).",
+      "summaryEn": "Instead, S1 should output intermediate motion targets and leave balance and kinematics to S0, either as explicit task-space hand and gaze trajectories (UMI-on-Legs, HoMMI) or as sparse body poses and whole-body latent tokens decoded by a ma…",
       "summaryZh": "视觉规划器预测躯干、双腕、双脚五个目标，由跟踪器执行接触丰富的搬箱、接箱等全身操作。",
       "bibtex": "@misc{ch3v2ref178,\n  author={S. Hu and others},\n  title={{Workhorse: Learning Robust Whole-Body Humanoid Loco-Manipulation from Human Data.}},\n  year={2026},\n  url={https://arxiv.org/abs/2610.09117},\n  howpublished={arXiv preprint arXiv:2610.09117}\n}"
     },
@@ -3864,7 +3893,7 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes"
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid"
@@ -3872,7 +3901,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "AGIBOT's A3 and the SMASH system demonstrate ball prediction, footwork adjustment, and racket control in table tennis; AstraTennis has been presented as a tennis-oriented demonstration combining court movement and ball interaction.",
+      "summaryEn": "AGIBOT's A3 and SMASH demonstrate ball prediction, footwork adjustment, and racket control in table tennis, while AstraTennis explores court movement and ball interaction in tennis.",
       "summaryZh": "",
       "bibtex": "@misc{galbot2026astratennis,\n  title={World's first autonomous humanoid tennis match: Galbot robots complete 100+ consecutive rallies},\n  author={{Galbot}},\n  year={2026},\n  howpublished={\\url{https://www.prnewswire.com/news-releases/worlds-first-autonomous-humanoid-tennis-match-galbot-robots-complete-100-consecutive-rallies-302857810.html}}\n}"
     },
@@ -3924,12 +3953,13 @@
         "Sensorized Demonstrations"
       ],
       "embodiments": [
-        "Human / Cross-Emb."
+        "Human / Cross-Emb.",
+        "Wheeled"
       ],
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "When visual occlusion hides slip or deformation, S1 must also fuse high-frequency tactile and force feedback directly into the local skill loop to adjust grasp and body motion in real time—a capability explored in WT-UMI and PanTact.",
+      "summaryEn": "Instead, it should narrow its focus to high-rate local visuo-motor and contact coordination under continuous body motion—keeping hand and body synchronized as the base moves and camera views shift (MoPA, Mixture of Frames), while fusing hig…",
       "summaryZh": "",
       "bibtex": "@inproceedings{sec4jang2026wtumi,\n  title={Wt-umi: Tactile-based whole-body manipulation via force-supervised contact-aware planning},\n  author={Jang, Jaehwi and Gu, Zhaoyuan and Cueva, Alfred and Chai, Zimeng and Sheng, Junjie and Nguyen, Thong and Galundia, Himank and Wu, Yifan and Xue, Huishu and Legene, Isaac and Mediratta, Ojas and Doan, Davin and Collins, Andrew and Sadegh, Sarah and Kim, KyoungMok and Dhalbisoi, Rishita and Chen, Zun and Zhao, Ye},\n  booktitle={Proceedings of the Conference on Robot Learning},\n  year={2026}\n}"
     },
@@ -4148,7 +4178,7 @@
         "协同·阶段割裂与交接失配"
       ],
       "paradigmZh": "③移动操作并行",
-      "summaryEn": "To overcome compounding errors, recent S1 models add future-state prediction through world–action models (MobileWAM, DreamTrajectory, ω-0) alongside reinforcement-learning post-training and web multimodal co-training to preserve semantic grounding.",
+      "summaryEn": "Recent S1 models overcome compounding errors by adding future-state prediction through world–action models (MobileWAM, DreamTrajectory, ω-0, VPP2) alongside RL post-training (VLA-RL, πRL).",
       "summaryZh": "预测未来观测嵌入而非视频的隐式 WAM，扩散生成全身动作 latent 交 SONIC 执行，边走边操作",
       "bibtex": "@article{sec4li2026omega0,\n  title={\\ensuremath{\\omega}-0: A latent predictive world action model for concurrent humanoid loco-manipulation},\n  author={Li, Zhe and Zhang, Zhenzhe and Wei, Yangyang and Zhang, Wenjie and Yuan, Xichen and Zhi, Peiyuan and Li, Gen and Guo, Xinying and Gao, Fengjie and Yang, Jianfei and Zhang, Shanghang},\n  journal={arXiv preprint arXiv:2608.06375},\n  year={2026}\n}"
     },
@@ -4202,16 +4232,16 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Everyday Services"
+        "Everyday Services",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
-        "General / Multi"
+        "Bipedal / Humanoid"
       ],
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Related cross-area tasks have also been demonstrated with ACT-1, COSA 0.5, and Gemini Robotics 2.",
+      "summaryEn": "Related household activities have been demonstrated with ACT-1, COSA 0.5, and Gemini Robotics 2, while π0.5 and Helix 2.5 explore task execution in previously unseen homes.",
       "summaryZh": "",
       "bibtex": "@misc{sunday2025act1,\n  title={Act-1: A robot foundation model trained on zero robot data},\n  author={{Sunday Robotics}},\n  year={2025},\n  howpublished={\\url{https://www.sunday.ai/blog/no-robot-data}}\n}"
     },
@@ -4315,9 +4345,9 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work",
-        "Task Gaps and Emerging Application Requirements"
+        "Emerging Application Requirements",
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Wheeled"
@@ -4325,7 +4355,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Purpose-built systems address recurring transfer processes: Stretch and Pickle Robot progressively access boxes in trailers or containers and transfer them to conveyors, while Brightpick Autopicker performs picking directly within warehouse aisles.",
+      "summaryEn": "Purpose-built systems such as Stretch and Pickle Robot unload boxes from trailers or containers and transfer them to conveyors, while Brightpick Autopicker performs picking within warehouse aisles.",
       "summaryZh": "",
       "bibtex": "@misc{stretch2025dhl,\n  author={{DHL Group}},\n  title={DHL Group Signs MOU with Boston Dynamics for Additional 1,000-Robot Deployment and Accelerates Cross-Business Automation Strategy},\n  howpublished={DHL Group corporate announcement},\n  year={2025}\n}"
     },
@@ -4392,7 +4422,7 @@
         "数据·全身示教获取难"
       ],
       "paradigmZh": "①串行：导航→操作",
-      "summaryEn": "Decoupled interfaces also unlock scalable robot-free training data—including egocentric human video (EMMA, Dyna-2.1), counterfactual video augmentation (PRISM), and contact-preserving simulation rollouts (OmniRetarget, Weave)—which we examine in detail in Section \\refsec:data.",
+      "summaryEn": "Decoupled interfaces also unlock scalable robot-free data—including egocentric human video (EMMA, Dyna-2.1), counterfactual video augmentation (PRISM), and contact-preserving simulation or world-model generation (OmniRetarget, Weave, GRAIL, VLK)—detailed in Section \\refsec:data.",
       "summaryZh": "人类移动+操作示教映射到机器人，再与臂数据混训",
       "bibtex": "@article{ch3ref18,\n  title={EMMA: Scaling mobile manipulation via egocentric human data},\n  author={Zhu, Lawrence Y. and Kuppili, Pranav and Punamiya, Ryan and Aphiwetsa, Patcharapong and Patel, Dhruv and Kareer, Simar and Ha, Sehoon and Xu, Danfei},\n  journal={arXiv preprint arXiv:2509.04443},\n  year={2025}\n}"
     },
@@ -5030,7 +5060,7 @@
         "数据·全身示教获取难"
       ],
       "paradigmZh": "N/A",
-      "summaryEn": "Decoupled interfaces also unlock scalable robot-free training data—including egocentric human video (EMMA, Dyna-2.1), counterfactual video augmentation (PRISM), and contact-preserving simulation rollouts (OmniRetarget, Weave)—which we examine in detail in Section \\refsec:data.",
+      "summaryEn": "Decoupled interfaces also unlock scalable robot-free data—including egocentric human video (EMMA, Dyna-2.1), counterfactual video augmentation (PRISM), and contact-preserving simulation or world-model generation (OmniRetarget, Weave, GRAIL, VLK)—detailed in Section \\refsec:data.",
       "summaryZh": "用交互网格及拉普拉斯形变优化保留人体、地形和物体之间的空间与接触关系，并满足机器人运动学约束。",
       "bibtex": "@article{new25arxiv250926633,\n  title={{OmniRetarget: Interaction-Preserving Data Generation for Humanoid Whole-Body Loco-Manipulation and Scene Interaction}},\n  author={Lujie Yang and Xiaoyu Huang and Zhen Wu and Angjoo Kanazawa and Pieter Abbeel and Carmelo Sferrazza and C. Karen Liu and Rocky Duan and Guanya Shi},\n  journal={arXiv preprint arXiv:2509.26633},\n  year={2025},\n  url={https://arxiv.org/abs/2509.26633}\n}"
     },
@@ -5050,9 +5080,9 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work",
-        "Task Gaps and Emerging Application Requirements"
+        "Emerging Application Requirements",
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "General / Multi"
@@ -5060,7 +5090,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "MINA, ORB, and the robotic circulating nurse prototype investigate medical-supply retrieval, operating-room inventory tasks, and the collection, opening, and handover of sterilely packaged materials, respectively.",
+      "summaryEn": "MINA, ORB, and the robotic circulating nurse prototype investigate medical-supply retrieval, operating-room inventory management, and sterile supply handling, respectively.",
       "summaryZh": "",
       "bibtex": "@inproceedings{qiu2025orb,\n  author={Qiu, Jinkai and Kim, Yungjun and Sethia, Gaurav and Agarwal, Tanmay and Ghodasara, Siddharth and Erickson, Zackory and Ichnowski, Jeffrey},\n  title={ORB: Operating Room Bot, Automating Operating Room Logistics through Mobile Manipulation},\n  year={2025},\n  booktitle={Proceedings of the IEEE International Conference on Automation Science and Engineering (CASE)}\n}"
     },
@@ -5114,15 +5144,17 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Professional Work"
+        "Emerging Application Requirements",
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
-        "Bimanual"
+        "General / Multi"
       ],
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Agile Robots has demonstrated a mobile dual-arm system for simulated server hard-drive replacement.",
+      "summaryEn": "A platform developed by Stanford Robotics Lab and Amazon investigates optical module replacement through torque-controlled manipulation and haptic teleoperation, while Agile Robots demonstrates server hard-drive replacement in a simulated maintenance setting.",
       "summaryZh": "",
       "bibtex": "@misc{agileRobots2025ServerMaintenance,\n  title={Physical AI at Automatica 2025: AI-Driven Server Maintenance},\n  author={{Agile Robots}},\n  year={2025},\n  howpublished={\\url{https://www.youtube.com/watch?v=s0az7igNUso}}\n}"
     },
@@ -5142,7 +5174,7 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes"
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid",
@@ -5151,7 +5183,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "PUDU FlashBot Arm has likewise demonstrated the use of robotic arms for elevator and access-control interaction in building delivery workflows.",
+      "summaryEn": "Flexion Reflect v1.0 demonstrates a multi-floor parcel mission involving stairs, elevator interaction, and object retrieval, while PUDU FlashBot Arm explores robotic interaction with elevators and access controls in building delivery.",
       "summaryZh": "",
       "bibtex": "@misc{pudu2025flashbotarm,\n  author={{Pudu Robotics}},\n  title={Pudu Robotics Unveils FlashBot Arm: A Semi-Humanoid Embodied AI Service Robot for Commercial Applications},\n  howpublished={Pudu Robotics official technical announcement},\n  year={2025}\n}"
     },
@@ -5171,8 +5203,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Everyday Services"
+        "Everyday Services",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid"
@@ -5180,7 +5212,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Redwood, GR00T N1.6, and Archon WBI illustrate the use of whole-body motion to extend manipulation reach, while Light-O1 and MindOn apply related capabilities to litter collection and household cleaning.",
+      "summaryEn": "Redwood, GR00T N1.6, and Archon WBI explore whole-body behaviors that extend manipulation reach through changes in body configuration.",
       "summaryZh": "",
       "bibtex": "@misc{onex2025redwood,\n  title={Redwood ai},\n  author={{1X Technologies}},\n  year={2025},\n  howpublished={\\url{https://www.1x.tech/discover/redwood-ai}}\n}"
     },
@@ -5368,12 +5400,14 @@
       "venueType": "preprint",
       "url": "https://arxiv.org/abs/2511.07820",
       "layers": [
+        "S1",
         "S2"
       ],
       "sections": [
         "§3 Coordination"
       ],
       "subsections": [
+        "How Should System 1 Evolve?",
         "Will System 2 Swallow System 1?"
       ],
       "embodiments": [
@@ -5430,9 +5464,9 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work",
-        "Task Gaps and Emerging Application Requirements"
+        "Emerging Application Requirements",
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "General / Multi"
@@ -5440,7 +5474,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "MINA, ORB, and the robotic circulating nurse prototype investigate medical-supply retrieval, operating-room inventory tasks, and the collection, opening, and handover of sterilely packaged materials, respectively.",
+      "summaryEn": "MINA, ORB, and the robotic circulating nurse prototype investigate medical-supply retrieval, operating-room inventory management, and sterile supply handling, respectively.",
       "summaryZh": "",
       "bibtex": "@article{bernhard2026rcn,\n  author={Bernhard, Lukas and Baumann, Oskar and Scheppach, Carl and Schwingenschl{\\\"o}gl, Patrik and K{\\\"o}ssler, Clemens and Haag, Waldemar and M{\\\"u}ller, Carolin and Feussner, Hubertus and Knoll, Alois and Wilhelm, Dirk},\n  title={The Robotic Circulating Nurse},\n  year={2025},\n  note={First published online in 2025; highlighted by IEEE Robotics \\& Automation Magazine in June 2026},\n  journal={IEEE Robotics \\& Automation Magazine}\n}"
     },
@@ -5468,7 +5502,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Redwood, GR00T N1.6, and Archon WBI illustrate the use of whole-body motion to extend manipulation reach, while Light-O1 and MindOn apply related capabilities to litter collection and household cleaning.",
+      "summaryEn": "Light-O1 and MindOn demonstrate related capabilities in litter collection and household cleaning.",
       "summaryZh": "",
       "bibtex": "@misc{mindon2025household,\n  title={Toward household autonomy for humanoid robots},\n  author={{MindOn}},\n  year={2025},\n  howpublished={\\url{https://www.mindon.tech/blog/humanoid-mobility/index.html}}\n}"
     },
@@ -5488,16 +5522,15 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Professional Work"
+        "Professional Operations"
       ],
       "embodiments": [
-        "Bimanual",
         "Bipedal / Humanoid"
       ],
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "MenteeBot V3 illustrates concurrent box handling, whereas Mind-0 combines mobile humanoids for retrieval and transport with stationary dual-arm robots for sorting and packing.",
+      "summaryEn": "MenteeBot V3 illustrates parallel box handling, and Mind-0 explores functional division between mobile humanoids and stationary manipulators.",
       "summaryZh": "",
       "bibtex": "@misc{mentee2025warehouse,\n  title={Two menteebots working together in an autonomous warehouse task},\n  author={{Mentee Robotics}},\n  year={2025},\n  howpublished={\\url{https://menteebot.com/blog/menteebot-warehouse-task/}}\n}"
     },
@@ -5542,7 +5575,7 @@
         "数据·全身示教获取难"
       ],
       "paradigmZh": "②操作条件化移动",
-      "summaryEn": "Current systems follow two patterns: explicit task-space hand and gaze trajectories executed by each platform's own S0 (UMI-on-Legs, HoMMI), or sparse body poses and whole-body latent tokens decoded by a matched tracker (SP-HLM, Workhorse, GR00T 2).",
+      "summaryEn": "Instead, S1 should output intermediate motion targets and leave balance and kinematics to S0, either as explicit task-space hand and gaze trajectories (UMI-on-Legs, HoMMI) or as sparse body poses and whole-body latent tokens decoded by a ma…",
       "summaryZh": "操作 policy 出末端轨迹，全身控制器跟踪执行",
       "bibtex": "@inproceedings{ha2025umionlegs,\n  title={{UMI-on-Legs}: Making manipulation policies mobile with manipulation-centric whole-body controllers},\n  author={Ha, Huy and Gao, Yihuai and Fu, Zipeng and Tan, Jie and Song, Shuran},\n  booktitle={Proceedings of the Conference on Robot Learning},\n  volume={270},\n  pages={5254--5270},\n  year={2025}\n}"
     },
@@ -5675,8 +5708,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work"
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid"
@@ -5684,7 +5717,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Walker S1 and Hexagon AEON have also been evaluated in automotive or industrial settings involving material handling and multi-machine operations.",
+      "summaryEn": "Walker S1 and Hexagon AEON have also been evaluated in automotive or industrial settings involving material handling and operations across equipment.",
       "summaryZh": "",
       "bibtex": "@misc{ubtech2025walker,\n  author={{UBTECH Robotics}},\n  title={Walker S1},\n  howpublished={Official Walker S1 industrial robot product and application page},\n  note={Official webpage confirms automotive factory trials; publication date not stated}\n}"
     },
@@ -5764,10 +5797,10 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
         "Everyday Services",
         "Functional Layers of Mobile Manipulation Systems",
-        "How Should System 1 Evolve?"
+        "How Should System 1 Evolve?",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "General / Multi"
@@ -5851,8 +5884,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work"
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid"
@@ -5860,7 +5893,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Digit has operated in GXO facilities transferring totes between mobile transport robots and conveyors; HMND 01 and LimX CL-1 demonstrate tote transport and load-bearing mobile manipulation under different operational conditions.",
+      "summaryEn": "Digit has operated in GXO facilities transferring totes between mobile transport robots and conveyors, while HMND 01 and LimX CL-1 demonstrate tote transfer and load-bearing mobile manipulation.",
       "summaryZh": "",
       "bibtex": "@misc{limx2024cl1,\n  title={Cl-1: Continuous heavy-load handling in a single take},\n  author={{LimX Dynamics}},\n  year={2024},\n  howpublished={\\url{https://www.limxdynamics.com/zh/news/BK000013}},\n  note={In Chinese}\n}"
     },
@@ -5880,9 +5913,9 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work",
-        "Task Gaps and Emerging Application Requirements"
+        "Emerging Application Requirements",
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "General / Multi"
@@ -5890,7 +5923,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Mobile construction robots developed by Shimizu combine material delivery with ceiling-board and raised-floor installation, while Okibo systems employ mobile manipulators for wall and ceiling finishing.",
+      "summaryEn": "Mobile construction robots developed by Shimizu explore ceiling-board and raised-floor installation, while Okibo systems perform wall and ceiling finishing.",
       "summaryZh": "",
       "bibtex": "@inproceedings{hachijo2024construction,\n  author={Hachijo, Takayoshi and Igarashi, Shunsuke and Tani, Taku and Indo, Masahiro},\n  title={Development of Autonomous Robots for Construction},\n  year={2024},\n  booktitle={Proceedings of the 41st International Symposium on Automation and Robotics in Construction (ISARC)},\n  pages={199--205}\n}"
     },
@@ -6115,7 +6148,7 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Professional Work"
+        "Professional Operations"
       ],
       "embodiments": [
         "Wheeled"
@@ -6123,7 +6156,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Moxi demonstrates the integration of these capabilities into routine hospital supply workflows.",
+      "summaryEn": "In hospital delivery, mobility connects departments and floors, while manipulation enables interaction with doors, elevators, and transported items, as illustrated by Moxi.",
       "summaryZh": "",
       "bibtex": "@misc{diligent2024moxielevators,\n  title={Moxi reaches milestone of 100,000 autonomous elevator rides in hospitals},\n  author={{Diligent Robotics}},\n  year={2024},\n  howpublished={\\url{https://www.diligentrobots.com/press/moxi-reaches-milestone-of-100000-autonomous-elevator-rides-in-hospitals}}\n}"
     },
@@ -6502,7 +6535,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Dyna-2.1 and 4NE1 Wheels demonstrate multi-station laundry routines, whereas π0 and ACT-2 explore garment retrieval, folding, and transfer across settings.",
+      "summaryEn": "Laundry provides another representative workflow, in which garment handling is interleaved with appliance access and transfers between work areas, as explored by Dyna-2.1, 4NE1 Wheels, π0, and ACT-2.",
       "summaryZh": "",
       "bibtex": "@misc{pi2024pi0,\n  title={$\\pi_0$: Our first generalist policy},\n  author={{Physical Intelligence}},\n  year={2024},\n  howpublished={\\url{https://www.pi.website/blog/pi0}}\n}"
     },
@@ -6901,8 +6934,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Everyday Services"
+        "Everyday Services",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid",
@@ -6911,7 +6944,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Sanctuary AI tested a range of merchandise-handling tasks in a retail setting, while AGIBOT's Genie G2 demonstrations assign robots to replenishment, item handling, and cleaning, with Genie Master exploring execution feedback and recovery within these workflows.",
+      "summaryEn": "Galaxea G0.5 and Galbot G1 demonstrate order-driven product handling workflows, while Sanctuary AI and AGIBOT's Genie G2 explore merchandise handling, replenishment, and other store activities.",
       "summaryZh": "",
       "bibtex": "@misc{sanctuary2023marks,\n  title={Sanctuary AI Deploys First Humanoid General-Purpose Robot Commercially},\n  author={{Sanctuary AI}},\n  howpublished={Corporate announcement distributed by PR Newswire},\n  year={2023}\n}"
     },
@@ -7099,8 +7132,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work"
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Wheeled"
@@ -7108,7 +7141,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "MINA, ORB, and the robotic circulating nurse prototype investigate medical-supply retrieval, operating-room inventory tasks, and the collection, opening, and handover of sterilely packaged materials, respectively.",
+      "summaryEn": "MINA, ORB, and the robotic circulating nurse prototype investigate medical-supply retrieval, operating-room inventory management, and sterile supply handling, respectively.",
       "summaryZh": "",
       "bibtex": "@article{nambiappan2022mina,\n  author={Nambiappan, Harish Ram and Arboleda, Stephanie Arevalo and Lundberg, Cody Lee and Kyrarini, Maria and Makedon, Fillia and Gans, Nicholas},\n  title={MINA: A Robotic Assistant for Hospital Fetching Tasks},\n  year={2022},\n  journal={Technologies},\n  volume={10},\n  number={2},\n  pages={41}\n}"
     },
@@ -7390,8 +7423,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Professional Work",
-        "Task Gaps and Emerging Application Requirements"
+        "Emerging Application Requirements",
+        "Professional Operations"
       ],
       "embodiments": [
         "General / Multi"
@@ -7399,7 +7432,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "TRINA and a robotic bedside-assistance system extend physical interaction toward tele-nursing and assistance near a patient's bed, where robot positioning must account for the person, bed, and surrounding equipment.",
+      "summaryEn": "In contrast to facility-level transport, tele-nursing with TRINA and robotic bedside assistance involve interactions near patients.",
       "summaryZh": "",
       "bibtex": "@article{kapusta2019bedside,\n  author={Kapusta, Ariel S. and Grice, Phillip M. and Clever, Henry M. and Chitalia, Yash and Park, Daehyung and Kemp, Charles C.},\n  title={A System for Bedside Assistance That Integrates a Robotic Bed and a Mobile Manipulator},\n  year={2019},\n  journal={PLOS ONE},\n  volume={14},\n  number={10},\n  pages={e0221854}\n}"
     },
@@ -7419,9 +7452,9 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work",
-        "Task Gaps and Emerging Application Requirements"
+        "Emerging Application Requirements",
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "General / Multi"
@@ -7429,7 +7462,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "TRINA and a robotic bedside-assistance system extend physical interaction toward tele-nursing and assistance near a patient's bed, where robot positioning must account for the person, bed, and surrounding equipment.",
+      "summaryEn": "In contrast to facility-level transport, tele-nursing with TRINA and robotic bedside assistance involve interactions near patients.",
       "summaryZh": "",
       "bibtex": "@inproceedings{li2017trina,\n  author={Li, Zhi and Moran, Peter and Dong, Qingyuan and Shaw, Ryan J. and Hauser, Kris},\n  title={Development of a Tele-Nursing Mobile Manipulator for Remote Care-Giving in Quarantine Areas},\n  year={2017},\n  booktitle={Proceedings of the IEEE International Conference on Robotics and Automation (ICRA)},\n  pages={3581--3586}\n}"
     },
@@ -7706,7 +7739,7 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Professional Work"
+        "Professional Operations"
       ],
       "embodiments": [
         "Bimanual",
@@ -7715,7 +7748,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Figure 03 demonstrates cart repositioning and bimanual component placement at BMW, while Atlas demonstrations involve automotive part sequencing, adaptation to fixture displacement, and recovery from manipulation errors.",
+      "summaryEn": "Figure 03 demonstrates cart repositioning and bimanual component placement at BMW, while Atlas demonstrations involve automotive part sequencing, adaptation to fixture displacement, and manipulation recovery.",
       "summaryZh": "",
       "bibtex": "@misc{bostondynamicsAtlasPerception,\n  title={Making atlas see the world},\n  author={{Boston Dynamics}},\n  howpublished={\\url{https://bostondynamics.com/blog/making-atlas-see-the-world}}\n}"
     },
@@ -7735,8 +7768,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work"
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Wheeled"
@@ -7744,7 +7777,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Purpose-built systems address recurring transfer processes: Stretch and Pickle Robot progressively access boxes in trailers or containers and transfer them to conveyors, while Brightpick Autopicker performs picking directly within warehouse aisles.",
+      "summaryEn": "Purpose-built systems such as Stretch and Pickle Robot unload boxes from trailers or containers and transfer them to conveyors, while Brightpick Autopicker performs picking within warehouse aisles.",
       "summaryZh": "",
       "bibtex": "@misc{brightpickAutopicker,\n  author={{Brightpick}},\n  title={Autopicker: Fully Automated Order Fulfillment},\n  howpublished={Brightpick official product and workflow documentation},\n  note={Page undated}\n}"
     },
@@ -7764,9 +7797,9 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work",
-        "Task Gaps and Emerging Application Requirements"
+        "Emerging Application Requirements",
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "General / Multi"
@@ -7774,7 +7807,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Mobile construction robots developed by Shimizu combine material delivery with ceiling-board and raised-floor installation, while Okibo systems employ mobile manipulators for wall and ceiling finishing.",
+      "summaryEn": "Mobile construction robots developed by Shimizu explore ceiling-board and raised-floor installation, while Okibo systems perform wall and ceiling finishing.",
       "summaryZh": "",
       "bibtex": "@misc{okiboConstruction,\n  author={{Okibo}},\n  title={Construction Robots for Interior Finishing},\n  howpublished={Okibo official application and technical page},\n  note={Page undated}\n}"
     },
@@ -7794,9 +7827,9 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work",
-        "Task Gaps and Emerging Application Requirements"
+        "Emerging Application Requirements",
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid"
@@ -7804,7 +7837,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Digit has operated in GXO facilities transferring totes between mobile transport robots and conveyors; HMND 01 and LimX CL-1 demonstrate tote transport and load-bearing mobile manipulation under different operational conditions.",
+      "summaryEn": "Digit has operated in GXO facilities transferring totes between mobile transport robots and conveyors, while HMND 01 and LimX CL-1 demonstrate tote transfer and load-bearing mobile manipulation.",
       "summaryZh": "",
       "bibtex": "@misc{agilityDigitNextSteps,\n  title={Digit's next steps},\n  author={{Agility Robotics}},\n  howpublished={\\url{https://www.agilityrobotics.com/content/digits-next-steps}}\n}"
     },
@@ -7824,8 +7857,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Everyday Services"
+        "Everyday Services",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bipedal / Humanoid",
@@ -7834,7 +7867,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Galaxea G0.5 and Galbot G1 demonstrate workflows that connect order-driven product identification with picking and delivery.",
+      "summaryEn": "Galaxea G0.5 and Galbot G1 demonstrate order-driven product handling workflows, while Sanctuary AI and AGIBOT's Genie G2 explore merchandise handling, replenishment, and other store activities.",
       "summaryZh": "",
       "bibtex": "@misc{galaxeaG05fulfillment,\n  title={End-to-end robotic order fulfillment in a micro-fulfillment warehouse},\n  author={{Galaxea AI}},\n  howpublished={\\url{https://www.galaxea-ai.com/zh/productivitydetail.html}},\n  note={In Chinese}\n}"
     },
@@ -7854,7 +7887,9 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Professional Work"
+        "Emerging Application Requirements",
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "General / Multi"
@@ -7862,7 +7897,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "A mobile manipulation platform developed by Stanford Robotics Lab and Amazon explores optical module replacement through torque-controlled manipulation and haptic teleoperation.",
+      "summaryEn": "A platform developed by Stanford Robotics Lab and Amazon investigates optical module replacement through torque-controlled manipulation and haptic teleoperation, while Agile Robots demonstrates server hard-drive replacement in a simulated maintenance setting.",
       "summaryZh": "",
       "bibtex": "@misc{stanfordFiberOpticReplacement,\n  title={Fiber Optic Module Replacement},\n  author={{Stanford Robotics Center}},\n  howpublished={\\url{https://src.stanford.edu/demo/fiber-optic-module-replacement}}\n}"
     },
@@ -7891,7 +7926,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Galaxea G0.5 and Galbot G1 demonstrate workflows that connect order-driven product identification with picking and delivery.",
+      "summaryEn": "Galaxea G0.5 and Galbot G1 demonstrate order-driven product handling workflows, while Sanctuary AI and AGIBOT's Genie G2 explore merchandise handling, replenishment, and other store activities.",
       "summaryZh": "",
       "bibtex": "@misc{galbotG1,\n  title={Galbot g1},\n  author={{Galbot}},\n  howpublished={\\url{https://www.galbot.com/g1/}},\n  note={In Chinese}\n}"
     },
@@ -7911,8 +7946,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work"
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Bimanual",
@@ -7921,7 +7956,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Figure 03 demonstrates cart repositioning and bimanual component placement at BMW, while Atlas demonstrations involve automotive part sequencing, adaptation to fixture displacement, and recovery from manipulation errors.",
+      "summaryEn": "Figure 03 demonstrates cart repositioning and bimanual component placement at BMW, while Atlas demonstrations involve automotive part sequencing, adaptation to fixture displacement, and manipulation recovery.",
       "summaryZh": "",
       "bibtex": "@misc{bostondynamicsAtlasSequencing,\n  title={Getting real with humanoids},\n  author={{Boston Dynamics}},\n  howpublished={\\url{https://bostondynamics.com/blog/getting-real-with-humanoids}}\n}"
     },
@@ -7941,9 +7976,9 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work",
-        "Task Gaps and Emerging Application Requirements"
+        "Emerging Application Requirements",
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Wheeled"
@@ -7951,7 +7986,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Moxi demonstrates the integration of these capabilities into routine hospital supply workflows.",
+      "summaryEn": "In hospital delivery, mobility connects departments and floors, while manipulation enables interaction with doors, elevators, and transported items, as illustrated by Moxi.",
       "summaryZh": "",
       "bibtex": "@misc{diligentMoxi,\n  title={Moxi, the hospital robot created by diligent robotics},\n  author={{Diligent Robotics}},\n  howpublished={\\url{https://www.diligentrobots.com/moxi/}}\n}"
     },
@@ -7971,8 +8006,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work"
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "General / Multi"
@@ -7980,7 +8015,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "A similar coverage requirement occurs in agricultural harvesting, where the Four Growers GR-100 combines greenhouse mobility with vision-guided tomato picking.",
+      "summaryEn": "Four Growers' GR-100 similarly combines greenhouse mobility with vision-guided tomato harvesting.",
       "summaryZh": "",
       "bibtex": "@misc{fourgrowersGR100,\n  author={{Four Growers}},\n  title={Robotics and Technology: Meet the GR-100},\n  howpublished={Four Growers official product and technical page},\n  note={Page undated}\n}"
     },
@@ -8000,8 +8035,8 @@
         "§7 Applications"
       ],
       "subsections": [
-        "Dynamic and Open Scenes",
-        "Professional Work"
+        "Professional Operations",
+        "Public and Recreational Applications"
       ],
       "embodiments": [
         "Quadruped"
@@ -8009,7 +8044,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Spot Arm illustrates how locomotion and arm motion jointly enable interaction with doors, switches, and industrial equipment.",
+      "summaryEn": "Spot Arm illustrates the combination of locomotion and arm motion for interaction with doors, switches, and industrial equipment.",
       "summaryZh": "",
       "bibtex": "@misc{bostondynamicsSpotArm,\n  title={Spot arm},\n  author={{Boston Dynamics}},\n  howpublished={\\url{https://bostondynamics.com/products/spot/arm/}}\n}"
     },
@@ -8037,7 +8072,7 @@
       "methods": [],
       "painPoints": [],
       "paradigmZh": "",
-      "summaryEn": "Redwood, GR00T N1.6, and Archon WBI illustrate the use of whole-body motion to extend manipulation reach, while Light-O1 and MindOn apply related capabilities to litter collection and household cleaning.",
+      "summaryEn": "Redwood, GR00T N1.6, and Archon WBI explore whole-body behaviors that extend manipulation reach through changes in body configuration.",
       "summaryZh": "",
       "bibtex": "@misc{archonWbiDemos,\n  title={Whole-body intelligence demonstrations},\n  author={{Archon Robotics}},\n  howpublished={\\url{https://www.yuance.ai/}}\n}"
     }

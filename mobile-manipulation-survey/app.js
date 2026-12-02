@@ -31,8 +31,8 @@ const I18N = {
     coverTitleMain: 'Mobile Manipulation',
     coverTitleSub: 'A Survey from a Coordination Perspective',
     coverAffil: 'Vision and Learning Laboratory',
-    coverFootInline: '*Equal contribution · †Project lead',
-    btnArxiv: 'Paper / arXiv',
+    btnAbstract: 'Abstract',
+    abstractBody: 'When robots move beyond fixed workspaces, their position and body configuration shape what they can see, reach, and manipulate, while contact and geometry constrain how they can move. This survey organizes that coordination into three functional layers: task planning (S2), action generation (S1), and feedback control (S0). It compares how systems share these responsibilities, how representations and training data support coordination and transfer across embodiments, and what benchmarks and real deployments reveal about the gap between demonstrated skills and sustained operation.',
     btnCode: 'GitHub',
     plateHint: 'Click figure to inspect full resolution',
     modeFixed: 'Fixed-Base',
@@ -70,7 +70,7 @@ const I18N = {
     fig3Lbl: 'Fig. 3.',
     fig3Cap: 'Three rows pair each coordination decision with methods that implement it. S2 can send a subtask to S1 or an action directly to S0. S1 can send S0 a motion reference.',
     fig4Lbl: 'Fig. 4.',
-    fig4Cap: 'The two-sided squeeze on S1. When a task can pause, S2 can drive S0 through an action interface or a code interpreter (left). S2 decision latency, fixed interfaces, and limited scene perception at S0 leave fast visual and contact coordination to S1 (center). The three directions for S1 are a decoupled S1–S0 interface, steerable and correctable skills, and training beyond imitation (right).',
+    fig4Cap: 'Three routes for coordination: direct S2 → S0 when a task can pause, S1 under S2 when long-horizon planning meets continuous visual and contact control, and standalone S1 when planning is light.',
     s3Title: 'Representations and Data Foundations',
     s3Lead: 'When the robot base moves, onboard camera views shift, reference frames rotate, and fixed-arm datasets lose alignment. Explore the four core design layers that make coordinated learning physically consistent.',
     tabRepr: 'Obs & Action Interfaces',
@@ -115,7 +115,7 @@ const I18N = {
     tabIndustry: 'Real-World & Industry Progress',
     legExplicit: 'Explicit',
     legPartial: 'Partial',
-    legNone: 'Not covered',
+    legNone: 'Not reported',
     thEmb: 'Embodiment',
     thBench: 'Benchmark',
     thBenchTasks: 'Tasks',
@@ -124,9 +124,21 @@ const I18N = {
     thEff: 'Efficiency',
     thSafe: 'Safety',
     thMetrics: 'Metrics',
-    benchNote: '<strong>Observation:</strong> Almost every benchmark reports binary task completion, yet few quantify efficiency, safety, or <em>cross-layer target feasibility</em>—the fraction of high-level commands that downstream control can physically realize. *Only mobile-manipulation-relevant tasks of HumanoidBench are considered; ManipArena is restricted to its mobile manipulation subset.',
+    benchNote: '<strong>How to read this table:</strong> The ratings describe reported evaluation coverage. Three measurements still lack common standards: whether planning goals can become executable actions, how reliably low-level control executes them, and what benefit base–arm coordination provides. *HumanoidBench and ManipArena are shown only for their mobile manipulation tasks.',
+    fig9Cap: 'Processing mobile manipulation data, from motion reconstruction and sensor alignment to action retargeting, task annotation, and data curation.',
     fig11Lbl: 'Fig. 11.',
-    fig11Cap: 'Representative mobile manipulation demonstrations across Everyday Services, Professional Work, and Dynamic & Open Scenes.',
+    fig11Cap: 'Representative mobile manipulation applications across everyday services, professional operations, and public and recreational applications.',
+    industryEvidenceNote: 'Demo denotes a controlled or research demonstration, Trial an on-site pilot, and Deployed operational use.',
+    applicationRequirementsTitle: 'Emerging Application Requirements',
+    requirementWorkflowTitle: 'Integrated workflows',
+    requirementWorkflowBody: 'Maintain a work objective as objects, resources, and workspaces change. Laundry management, for example, depends on which garments need processing and which appliances are available.',
+    requirementContactTitle: 'Context-dependent interaction',
+    requirementContactBody: 'Adjust the base, body, or hand as contact and geometry change. In surface finishing, tool contact must follow the shape and extent of the work surface.',
+    requirementOperationTitle: 'Sustained operation',
+    requirementOperationBody: 'Assess throughput, safety, recovery from interruptions, and how often people must intervene during ongoing work.',
+    conclusionTitle: 'Conclusion',
+    conclusionBody: 'Effective coordination depends on how task planning, action generation, and feedback control handle the dependencies between moving and manipulating. The right configuration varies with the task, the robot, and the available control interfaces. To move from isolated skills to sustained operation, the survey identifies four priorities: coordination across layers, knowledge transfer across data sources and robot embodiments, consistent spatial and temporal representations, and evaluation that measures the contribution of coordination beyond overall task success.',
+    citationDraftNote: 'Draft citation. The author list and publication identifier are pending.',
     thDomain: 'Domain',
     thSystem: 'System',
     thDemoTask: 'Demonstrated / Deployed Task',
@@ -152,8 +164,8 @@ const I18N = {
     coverTitleMain: '移动操作综述',
     coverTitleSub: '从“协调视角”统一任务规划、动作生成与全身控制',
     coverAffil: 'Vision and Learning Laboratory',
-    coverFootInline: '*同等贡献 · †项目负责人',
-    btnArxiv: '论文 / arXiv',
+    btnAbstract: '摘要',
+    abstractBody: '机器人走出固定工位后，位置与身体构型会改变视野、可达范围和操作条件；接触与几何约束又会反过来限制移动方式。本文从任务规划（S2）、动作生成（S1）和反馈控制（S0）三个功能层梳理这种协调，比较不同系统如何分配协调职责、表征与数据如何支持学习及跨本体迁移，以及评测与真实部署揭示了单项能力演示距离持续运行还有多远。',
     btnCode: 'GitHub',
     plateHint: '点击插图全屏缩放查看',
     modeFixed: '固定基座',
@@ -191,7 +203,7 @@ const I18N = {
     fig3Lbl: '图 3.',
     fig3Cap: '图中三行分别列出各层的协调决策与代表方法。S2 可将子任务交给 S1，也可直接向 S0 下发动作。S1 则可向 S0 提供运动参考。',
     fig4Lbl: '图 4.',
-    fig4Cap: 'S1 面临的双向挤压。当任务允许在决策间隙暂停时，S2 可经由动作接口或代码解释器直接驱动 S0（左）；S2 决策延迟、固定接口局限与 S0 缺乏场景感知，将高频视觉与接触协调留给了 S1（中）；右侧给出 S1 的三个演进方向：解耦 S1–S0 接口、可引导与可纠错的技能，以及超越纯模仿学习的训练范式（右）。',
+    fig4Cap: '三种协调路径：任务可以暂停时由 S2 直连 S0；长程规划与连续视觉、接触控制并存时让 S1 在 S2 引导下执行；规划较简单时则由 S1 独立运行。',
     s3Title: '表征与数据基座',
     s3Lead: '一旦机器人开始移动，机载视角漂移、参考系旋转、固定臂示教无法直接复用。切换下方标签，依次查看支撑协调学习的四个关键设计层。',
     tabRepr: '观测与动作接口',
@@ -245,9 +257,21 @@ const I18N = {
     thEff: '效率',
     thSafe: '安全',
     thMetrics: '主要指标',
-    benchNote: '<strong>核心观察：</strong>几乎所有基准都汇报了二值任务完成率，但极少定量评测执行效率、物理安全，或<em>跨层目标可行性</em>——即高层下发的目标中究竟有多少能被底层控制器物理执行。*HumanoidBench 仅统计移动操作相关任务，ManipArena 仅统计其移动操作子集。',
+    benchNote: '<strong>表格说明：</strong>表中的等级表示基准已报告的评测覆盖范围。三项指标仍缺少统一标准：规划目标能否转化为可执行动作、底层控制能否稳定执行，以及车臂协调带来多少收益。*HumanoidBench 和 ManipArena 仅列出与移动操作相关的任务。',
+    fig9Cap: '移动操作数据的处理流程，从运动重建、传感器对齐，到动作重定向、任务标注和数据筛选。',
     fig11Lbl: '图 11.',
-    fig11Cap: '移动操作在日常生活服务、专业作业以及动态开放场景中的代表性真实世界演示。',
+    fig11Cap: '移动操作在日常服务、专业作业及公共与休闲场景中的代表性应用。',
+    industryEvidenceNote: 'Demo 指受控或研究演示，Trial 指现场试点，Deployed 指已投入实际运行。',
+    applicationRequirementsTitle: '新兴应用需求',
+    requirementWorkflowTitle: '组织完整工作流程',
+    requirementWorkflowBody: '当物品、资源和工作空间变化时，机器人要持续围绕工作目标调整任务。以洗衣为例，它需要判断哪些衣物待处理、哪些设备可用。',
+    requirementContactTitle: '适应具体场景的物理交互',
+    requirementContactBody: '随着接触和几何条件变化，机器人需要调整底盘、机身或末端动作。例如做表面加工时，工具要沿着工件表面的形状与范围保持可行接触。',
+    requirementOperationTitle: '维持连续运行',
+    requirementOperationBody: '评估应覆盖持续作业的吞吐量、安全性、中断后的恢复能力，以及需要人工干预的频率。',
+    conclusionTitle: '结论',
+    conclusionBody: '有效协调取决于任务规划、动作生成和反馈控制分别如何处理移动与操作之间的依赖。合适的系统组成随任务、机器人本体和控制接口而变。为了从单项技能走向持续作业，综述提出四项重点：跨层协调、跨数据源与本体的知识迁移、一致的时空表征，以及能够衡量协调具体贡献的评测。',
+    citationDraftNote: '以下为草稿引用，作者名单和正式发表编号待补。',
     thDomain: '应用领域',
     thSystem: '系统 / 模型',
     thDemoTask: '演示或部署任务',
@@ -415,9 +439,9 @@ const BOUNDARY_TRENDS = [
       {
         tagEn: 'Direct S2 → S0 · Action Interface & Code as Policy',
         tagZh: '直连路径 S2 → S0 · 动作接口与代码即策略',
-        bodyEn: 'Direct Control populates compact S0 interfaces—motion-library keyframes, pelvis/torso/hand/gaze targets, or trajectory-plus-compliance contracts (90.7% insertion across 15 connectors in Contact Harness). Code as Policy compiles tasks into verifiable programs with RGB-D checks and replanning.',
-        bodyZh: 'Direct Control 由 VLM 直接填充紧凑的 S0 指令接口（运动库关键帧、骨盆/躯干/手部/视线目标，或轨迹+柔顺交互契约，如 Contact Harness 在 15 种真实接插件上达到 90.7% 插合率）；Code as Policy 则将任务编译为带感知校验与重规划的可执行程序。',
-        papers: ['ch3ref05', 'ch3v2ref183', 'ch3v2ref184', 'ch3v2ref201', 'contactharness2026', 'ch3ref08', 'cybowaiter2026']
+        bodyEn: 'Direct control fills a compact S0 interface with motion keyframes, body targets, or compliant trajectories. Code-as-policy systems turn tasks into programs that call perception checks and control primitives. METATRON illustrates how an agent can write and revise control code over S0.',
+        bodyZh: '直接控制通过运动关键帧、身体目标或柔顺轨迹向 S0 下发指令。代码即策略把任务编译成可调用感知检查与控制原语的程序。以 METATRON 为例，智能体可以在 S0 之上编写并修订控制代码。',
+        papers: ['ch3ref05', 'ch3v2ref183', 'ch3v2ref184', 'ch3v2ref201', 'contactharness2026', 'ch3ref08', 'cybowaiter2026', 'ch3v2ref194']
       },
       {
         tagEn: 'Ceiling 1 · S2 is too slow for real-time body–hand coupling',
@@ -447,10 +471,10 @@ const BOUNDARY_TRENDS = [
     tabEn: '3.3.2 How Should System 1 Evolve?',
     tabZh: '3.3.2 S1 应该如何演进？',
     nodes: ['S2', 'S1', 'S0'],
-    headingEn: 'A narrower S1 focused on local, high-rate visuo-motor and contact coordination',
-    headingZh: '收窄职责：聚焦连续机身运动下的高频局部视觉–运动与接触协调',
-    leadEn: 'With global stance selection delegated to S2 and balance enforcement delegated to S0, S1 should stop trying to absorb hardware dynamics and long-horizon planning simultaneously, and instead keep hand and body tightly synchronized under base motion, view shifts, and tactile/force feedback.',
-    leadZh: '将全局站位规划交给 S2、将平衡与动力学约束交给 S0 后，S1 不必再以单体模型硬扛全部职责，而是专精于在底盘持续移动、视角变化与遮挡条件下融合视觉、触觉与力反馈，完成高频局部手身协同。',
+    headingEn: 'Two paths for S1: under an external planner or in a standalone loop',
+    headingZh: 'S1 的两条路径：由外部规划引导，或独立闭环',
+    leadEn: 'Under S2, S1 focuses on fast local hand–body coordination while S0 handles whole-body control. When planning is lightweight, S1 can incorporate subtask breakdown and memory into its own fast loop and drive S0 directly.',
+    leadZh: '在 S2 引导下，S1 专注于快速的局部手身协同，S0 负责全身控制。规划较轻时，S1 可以把子任务拆解和记忆纳入自身的快速闭环，直接驱动 S0。',
     calloutLabelEn: 'Where monolithic end-to-end S1 falls short',
     calloutLabelZh: '现有单体端到端 S1 的两端瓶颈',
     calloutItems: [
@@ -497,6 +521,13 @@ const BOUNDARY_TRENDS = [
         bodyEn: 'Overcome behavior-cloning compounding errors via world–action future prediction, RL post-training, and web co-training, while decoupled interfaces unlock egocentric human video, counterfactual augmentation, and contact-preserving simulation rollouts.',
         bodyZh: '结合世界动作模型的未来状态预测、强化学习后训练与网络多模态联合训练突破离线模仿上限；解耦接口进一步释放第一人称人类视频、反事实视频增强与保接触仿真等无真机数据。',
         papers: ['fan2026mobilewam', 'ch3ref21', 'sec4li2026omega0', 'ch3ref18', 'dyna2026dyna21', 'sec4wang2026prism', 'new25arxiv250926633', 'ch3v2ref198']
+      },
+      {
+        tagEn: 'Standalone S1 → S0 · Lightweight planning and memory',
+        tagZh: '独立 S1 → S0 · 轻量规划与记忆',
+        bodyEn: 'Keeping subtask breakdown and execution in one fast loop reduces planner–skill handoffs. Optional S2 support remains useful for open-ended reasoning, search across unfamiliar rooms, or recovery from unexpected logical failures.',
+        bodyZh: '把子任务拆解与执行放进同一个快速闭环，可以减少规划与技能之间的交接。面对开放式推理、陌生房间间的搜索，或意外逻辑错误后的恢复，仍可按需调用 S2。',
+        papers: ['pi2025pi05', 'ch3v2ref171', 'ch3v15source2']
       }
     ]
   }
@@ -953,7 +984,8 @@ function renderDatasetsTable() {
 }
 
 function covDot(val) {
-  const m = { full: ['cov-full', 'Explicit'], part: ['cov-part', 'Partial'], none: ['cov-none', 'Not covered'] };
+  const { legExplicit, legPartial, legNone } = I18N[CURRENT_LANG];
+  const m = { full: ['cov-full', legExplicit], part: ['cov-part', legPartial], none: ['cov-none', legNone] };
   const [cls, t] = m[val] || m.none;
   return `<span class="cov-dot ${cls}" title="${t}"></span>`;
 }
@@ -1010,13 +1042,14 @@ function renderIndustryTable() {
     renderIndustryTable();
   }));
 
+  const reportedStages = new Set(TABLES.industry.map(x => x.evidence));
   const evs = [
     { k: 'ALL', l: isZh ? '全部阶段' : 'All Stages' },
     { k: 'Deployed', l: 'Deployed' },
     { k: 'Trial', l: 'Site Trial' },
     { k: 'Demo', l: 'Demo' },
     { k: 'Proto', l: 'Prototype' }
-  ];
+  ].filter(stage => stage.k === 'ALL' || reportedStages.has(stage.k));
   const ep = document.getElementById('indEvidencePills');
   ep.innerHTML = evs.map(g =>
     `<button type="button" class="sel-btn ${state.indEvFilter === g.k ? 'active' : ''}" data-ev="${g.k}">${g.l}</button>`
