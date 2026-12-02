@@ -25,7 +25,9 @@ const state = {
 const I18N = {
   en: {
     brandTitle: 'Mobile Manipulation Survey',
-    greetMorphi: 'Double-click here or on the page to greet Morphi',
+    greetMorphi: 'Click to turn the Morphi cursor on or off. Double-click or press Shift+Enter to greet Morphi.',
+    greetMorphiTouch: 'Tap to change expression. Double-tap to greet Morphi.',
+    morphiExpressions: ['Smiling', 'Winking', 'Starry-eyed', 'Surprised', 'Shy', 'Curious', 'Grumpy', 'Teary', 'Sleepy'],
     dossierLeft: 'SURVEY MONOGRAPH · 2026',
     dossierRight: 'MOBILITY × MANIPULATION',
     coverTitleMain: 'Mobile Manipulation',
@@ -159,7 +161,9 @@ const I18N = {
   },
   zh: {
     brandTitle: '移动操作综述',
-    greetMorphi: '双击头像、正文或空白处，和墨奇打招呼',
+    greetMorphi: '单击开启或关闭墨奇光标。双击或按 Shift+Enter 和墨奇打招呼。',
+    greetMorphiTouch: '轻触换表情。双击和墨奇打招呼。',
+    morphiExpressions: ['笑眯眯', '眨眼', '星星眼', '惊讶', '害羞', '好奇', '气鼓鼓', '泪汪汪', '打哈欠'],
     dossierLeft: '领域综述 · 2026',
     dossierRight: '移动 × 物理操作协调',
     coverTitleMain: '移动操作综述',
@@ -1286,6 +1290,58 @@ window.openPaperModal = function(id) {
   document.getElementById('paperModal').classList.add('open');
 };
 
+/* ---------- Morphi Avatar ---------- */
+const morphiCursorMedia = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
+
+function initMorphiHint(button) {
+  const hint = button.querySelector('.morphi-hint');
+  const firstDelay = 6000;
+  const visibleDuration = 3000;
+  const pauseDuration = 14000;
+  let timer = null;
+
+  function scheduleHint(delay) {
+    window.clearTimeout(timer);
+    hint.hidden = true;
+    if (document.hidden) return;
+
+    timer = window.setTimeout(() => {
+      if (document.hidden) return;
+      hint.hidden = false;
+      timer = window.setTimeout(() => scheduleHint(pauseDuration), visibleDuration);
+    }, delay);
+  }
+
+  button.addEventListener('click', () => {
+    if (!hint.hidden) scheduleHint(pauseDuration);
+  });
+  document.addEventListener('visibilitychange', () => scheduleHint(firstDelay));
+  scheduleHint(firstDelay);
+}
+
+function updateMorphiLabel() {
+  const button = document.getElementById('greetMorphi');
+  const dict = I18N[CURRENT_LANG];
+  const expression = dict.morphiExpressions[Number(button.dataset.expression)];
+  const instruction = morphiCursorMedia.matches ? dict.greetMorphi : dict.greetMorphiTouch;
+  button.title = instruction;
+  button.setAttribute('aria-label', `${expression} · ${instruction}`);
+}
+
+function drawMorphiCursor(sheet, index) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 44;
+  canvas.height = 32;
+  const context = canvas.getContext('2d');
+  if (!context) return '';
+
+  const cellWidth = sheet.naturalWidth / 3;
+  const cellHeight = sheet.naturalHeight / 3;
+  context.drawImage(sheet, (index % 3) * cellWidth, Math.floor(index / 3) * cellHeight,
+    cellWidth, cellHeight, 0, 0, canvas.width, canvas.height);
+  return `url("${canvas.toDataURL('image/png')}") ${canvas.width / 2} ${canvas.height / 2}`;
+}
+
 /* ---------- Bilingual & Theme Switching ---------- */
 function applyLanguage(lang) {
   CURRENT_LANG = lang;
@@ -1294,7 +1350,7 @@ function applyLanguage(lang) {
   document.querySelectorAll('#langPill button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
 
   const dict = I18N[lang];
-  document.getElementById('greetMorphi').title = dict.greetMorphi;
+  updateMorphiLabel();
   document.querySelectorAll('[data-i18n]').forEach(el => {
     if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
   });
@@ -1345,11 +1401,99 @@ document.addEventListener('DOMContentLoaded', () => {
   initDatasetCards();
   const mascot = document.querySelector('.morphi-peek');
   const greetButton = document.getElementById('greetMorphi');
+  initMorphiHint(greetButton);
   const otherControls = 'a, button, input, select, textarea, label, summary, [contenteditable], [data-lightbox], #door-demo, .modal-backdrop, .drawer-backdrop';
   const entrances = ['left', 'right', 'bottom'];
   const lastPositions = new Map();
+  const cursorSheet = new Image();
+  const faceCursors = [];
+  const clickWindow = 400;
   let entranceIndex = 0;
+  let faceIndex = 0;
+  let cursorEnabled = false;
+  let singleClickTimer = null;
+  let lastMorphiClick = null;
   let lastTap = null;
+
+  function updateMorphiCursor() {
+    const rootStyle = document.documentElement.style;
+    if (!cursorEnabled || !morphiCursorMedia.matches) {
+      rootStyle.removeProperty('--morphi-cursor-default');
+      rootStyle.removeProperty('--morphi-cursor-pointer');
+      return;
+    }
+    if (!cursorSheet.getAttribute('src')) cursorSheet.src = 'assets/morphi-expressions.webp';
+    if (!cursorSheet.naturalWidth) return;
+
+    const cursor = faceCursors[faceIndex] ||= drawMorphiCursor(cursorSheet, faceIndex);
+    if (!cursor) return;
+    rootStyle.setProperty('--morphi-cursor-default', `${cursor}, auto`);
+    rootStyle.setProperty('--morphi-cursor-pointer', `${cursor}, pointer`);
+  }
+
+  function syncCursorMode() {
+    if (morphiCursorMedia.matches) greetButton.setAttribute('aria-pressed', String(cursorEnabled));
+    else greetButton.removeAttribute('aria-pressed');
+    updateMorphiLabel();
+    updateMorphiCursor();
+  }
+
+  cursorSheet.addEventListener('load', updateMorphiCursor);
+  morphiCursorMedia.addEventListener('change', syncCursorMode);
+  syncCursorMode();
+
+  function showFace(index) {
+    faceIndex = index;
+    greetButton.dataset.expression = index;
+    greetButton.style.setProperty('--morphi-face-x', `${(index % 3) * 50}%`);
+    greetButton.style.setProperty('--morphi-face-y', `${Math.floor(index / 3) * 50}%`);
+    updateMorphiLabel();
+    updateMorphiCursor();
+  }
+
+  function handleSingleClick(onMascot) {
+    if (onMascot && morphiCursorMedia.matches) {
+      cursorEnabled = !cursorEnabled;
+      syncCursorMode();
+    } else if (onMascot || cursorEnabled) {
+      showFace((faceIndex + 1) % I18N[CURRENT_LANG].morphiExpressions.length);
+    }
+  }
+
+  function cancelSingleClick() {
+    window.clearTimeout(singleClickTimer);
+    singleClickTimer = null;
+  }
+
+  function finishSingleClick() {
+    cancelSingleClick();
+    handleSingleClick(lastMorphiClick.onMascot);
+  }
+
+  function playGreeting() {
+    const entrance = entrances[entranceIndex];
+    entranceIndex = (entranceIndex + 1) % entrances.length;
+    const previousPosition = lastPositions.get(entrance);
+    // Leave at least a fifth of the edge between visits to the same side.
+    const position = previousPosition === undefined
+      ? Math.random()
+      : (previousPosition + 0.2 + Math.random() * 0.6) % 1;
+    lastPositions.set(entrance, position);
+    mascot.dataset.entrance = entrance;
+    mascot.style.setProperty('--peek-position', position);
+    mascot.hidden = false;
+    for (const animation of mascot.getAnimations({ subtree: true })) {
+      animation.currentTime = 0;
+      animation.play();
+    }
+  }
+
+  greetButton.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.shiftKey) {
+      event.preventDefault();
+      if (!event.repeat) playGreeting();
+    }
+  });
   document.addEventListener('click', event => {
     const onMascot = greetButton.contains(event.target);
     if (!(event.target instanceof Element) || (!onMascot && event.target.closest(otherControls))) {
@@ -1357,30 +1501,45 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const touch = event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents;
+    const faceTarget = onMascot ? greetButton : event.target;
+    if (onMascot && !touch && event.detail === 0) {
+      cancelSingleClick();
+      lastMorphiClick = null;
+      lastTap = null;
+      handleSingleClick(true);
+      return;
+    }
+
     // Native desktop click counts respect the user's double-click speed.
     // Touch browsers may report both taps as single clicks.
-    const touch = event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents;
-    const doubleTap = touch && lastTap && event.timeStamp - lastTap.time < 400
+    const doubleTap = touch && lastTap && lastTap.onMascot === onMascot && event.timeStamp - lastTap.time < clickWindow
       && Math.hypot(event.pageX - lastTap.x, event.pageY - lastTap.y) <= 24;
-    if ((touch ? doubleTap : event.detail === 2) || (onMascot && event.detail === 0)) {
+    if (touch ? doubleTap : event.detail === 2) {
       lastTap = null;
-      const entrance = entrances[entranceIndex];
-      entranceIndex = (entranceIndex + 1) % entrances.length;
-      const previousPosition = lastPositions.get(entrance);
-      // Leave at least a fifth of the edge between visits to the same side.
-      const position = previousPosition === undefined
-        ? Math.random()
-        : (previousPosition + 0.2 + Math.random() * 0.6) % 1;
-      lastPositions.set(entrance, position);
-      mascot.dataset.entrance = entrance;
-      mascot.style.setProperty('--peek-position', position);
-      mascot.hidden = false;
-      for (const animation of mascot.getAnimations({ subtree: true })) {
-        animation.currentTime = 0;
-        animation.play();
+      if (lastMorphiClick?.target === faceTarget) {
+        cancelSingleClick();
+        // Roll back only the first click of this gesture, even if its timer already fired.
+        if (lastMorphiClick.previousEnabled !== cursorEnabled) {
+          cursorEnabled = lastMorphiClick.previousEnabled;
+          syncCursorMode();
+        }
+        if (lastMorphiClick.previousFace !== faceIndex) showFace(lastMorphiClick.previousFace);
+        lastMorphiClick = null;
       }
-    } else {
-      lastTap = touch ? { time: event.timeStamp, x: event.pageX, y: event.pageY } : null;
+      playGreeting();
+      return;
+    }
+
+    lastTap = touch ? { time: event.timeStamp, x: event.pageX, y: event.pageY, onMascot } : null;
+    const onReadingArea = cursorEnabled && !touch && morphiCursorMedia.matches && window.getSelection()?.isCollapsed !== false;
+    if ((onMascot || onReadingArea) && (touch || event.detail === 1)) {
+      if (singleClickTimer !== null) finishSingleClick();
+      lastMorphiClick = { target: faceTarget, onMascot, previousFace: faceIndex, previousEnabled: cursorEnabled };
+      singleClickTimer = window.setTimeout(finishSingleClick, clickWindow);
+    } else if (!touch && event.detail === 1) {
+      if (singleClickTimer !== null) finishSingleClick();
+      lastMorphiClick = null;
     }
   }, { capture: true });
   mascot.addEventListener('animationend', event => {

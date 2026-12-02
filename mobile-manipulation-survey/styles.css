@@ -138,6 +138,18 @@ body {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
+@media (any-hover: hover) and (any-pointer: fine) {
+  :root {
+    --site-pointer: var(--morphi-cursor-pointer, pointer);
+    cursor: var(--morphi-cursor-default, auto);
+  }
+  :where(a:any-link, button:enabled, summary) { cursor: var(--site-pointer); }
+  :where(textarea, input:not([type]), input[type="text"], input[type="search"], input[type="email"],
+    input[type="password"], input[type="url"], input[type="tel"], [contenteditable]:not([contenteditable="false"])) {
+    cursor: text;
+  }
+}
+
 ::selection {
   background: var(--accent-soft);
   color: var(--ink);
@@ -202,19 +214,69 @@ img {
 .brand-icon {
   display: block;
   flex: none;
-  object-fit: contain;
+  width: 34px;
+  height: 25px;
+  aspect-ratio: 34 / 25;
+  background: url("assets/morphi-expressions.webp") var(--morphi-face-x, 0%) var(--morphi-face-y, 0%) / 300% 300% no-repeat;
 }
 .brand a { color: inherit; }
 #greetMorphi {
+  position: relative;
   display: grid;
   place-items: center;
   min-height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
   touch-action: manipulation;
   user-select: none;
+}
+#greetMorphi:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #greetMorphi .brand-icon { transition: transform .15s ease; }
+  #greetMorphi:hover .brand-icon { transform: translateY(-2px) scale(1.06); }
+}
+
+.morphi-hint {
+  --hint-border: color-mix(in srgb, var(--accent) 24%, var(--line));
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-40%);
+  padding: 4px 8px;
+  border: 1px solid var(--hint-border);
+  border-radius: 8px;
+  color: var(--accent-ink);
+  background: var(--surface);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, .1);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.morphi-hint::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 40%;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--hint-border);
+  border-left: 1px solid var(--hint-border);
+  background: var(--surface);
+  transform: translateX(-50%) rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .morphi-hint:not([hidden]) { animation: morphi-hint-in .18s ease-out both; }
+}
+@keyframes morphi-hint-in {
+  from { opacity: 0; translate: 0 -3px; }
+  to { opacity: 1; }
 }
 
 .masthead-right {
@@ -244,7 +306,7 @@ img {
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
   border-radius: 999px;
   transition: color 0.16s ease;
 }
@@ -277,7 +339,7 @@ img {
   color: var(--ink);
   display: grid;
   place-items: center;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 .icon-circle-btn:hover {
@@ -579,7 +641,7 @@ html[lang="zh-CN"] .cover-display-sub {
   font-size: 13.5px;
   font-weight: 600;
   text-decoration: none !important;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
   transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 .action-btn:hover {
@@ -839,7 +901,7 @@ html[data-theme="dark"] .clean-figure-frame {
   font-size: 13.5px;
   font-weight: 600;
   color: var(--muted);
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
   transition: background 0.15s ease, color 0.15s ease;
 }
 .sel-btn:hover {
@@ -976,7 +1038,7 @@ html[data-theme="dark"] .clean-figure-frame {
   color: var(--accent-ink);
   font-size: 12.5px;
   font-weight: 600;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
   text-decoration: underline;
   text-decoration-color: rgba(59, 91, 219, 0.3);
   text-underline-offset: 3px;
@@ -1449,7 +1511,7 @@ html[data-theme="dark"] .clean-figure-frame {
   gap: 14px;
   align-items: center;
   text-align: left;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
   color: var(--ink);
   transition: background 0.14s ease;
 }
@@ -1548,7 +1610,7 @@ html[data-theme="dark"] .clean-figure-frame {
   border-radius: var(--radius-sm);
   font-size: 12.5px;
   font-weight: 600;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 .quiet-btn:hover {
@@ -1563,7 +1625,7 @@ html[data-theme="dark"] .clean-figure-frame {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--muted);
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
   text-decoration: none;
 }
 .text-act:hover {
@@ -1615,7 +1677,7 @@ html[data-theme="dark"] .clean-figure-frame {
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 600;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, border-color 0.15s ease;
@@ -1665,7 +1727,7 @@ html[data-theme="dark"] .clean-figure-frame {
   background: var(--surface);
   color: var(--muted);
   font-size: 18px;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
   display: grid;
   place-items: center;
 }
@@ -1716,7 +1778,7 @@ html[data-theme="dark"] .clean-figure-frame {
   border-radius: 6px;
   font-size: 12.5px;
   font-weight: 600;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
 }
 .lb-btn:hover { border-color: #3b5bdb; color: #294cc8; }
 .lb-viewport {
@@ -1813,7 +1875,7 @@ html[data-theme="dark"] .clean-figure-frame {
   font-size: 13px;
   font-weight: 600;
   text-decoration: none !important;
-  cursor: pointer;
+  cursor: var(--site-pointer, pointer);
 }
 .modal-action-btn.primary {
   background: var(--ink);
