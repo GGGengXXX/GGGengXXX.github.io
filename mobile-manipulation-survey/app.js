@@ -25,7 +25,7 @@ const state = {
 const I18N = {
   en: {
     brandTitle: 'Mobile Manipulation Survey',
-    greetMorphi: 'Double-click to greet Morphi',
+    greetMorphi: 'Double-click here or on the page to greet Morphi',
     dossierLeft: 'SURVEY MONOGRAPH · 2026',
     dossierRight: 'MOBILITY × MANIPULATION',
     coverTitleMain: 'Mobile Manipulation',
@@ -146,7 +146,7 @@ const I18N = {
   },
   zh: {
     brandTitle: '移动操作综述',
-    greetMorphi: '双击和墨奇打招呼',
+    greetMorphi: '双击头像、正文或空白处，和墨奇打招呼',
     dossierLeft: '领域综述 · 2026',
     dossierRight: '移动 × 物理操作协调',
     coverTitleMain: '移动操作综述',
@@ -1237,19 +1237,29 @@ async function init() {
 
 document.addEventListener('DOMContentLoaded', () => {
   const mascot = document.querySelector('.morphi-peek');
-  let lastTouch = -Infinity;
-  document.getElementById('greetMorphi').addEventListener('click', event => {
-    // Keyboard activation has detail 0. Some touch browsers count each tap as a single click.
+  const greetButton = document.getElementById('greetMorphi');
+  const otherControls = 'a, button, input, select, textarea, label, summary, [contenteditable], [data-lightbox], #door-demo, .modal-backdrop, .drawer-backdrop';
+  let lastTap = null;
+  document.addEventListener('click', event => {
+    const onMascot = greetButton.contains(event.target);
+    if (!(event.target instanceof Element) || (!onMascot && event.target.closest(otherControls))) {
+      lastTap = null;
+      return;
+    }
+
+    // Native desktop click counts respect the user's double-click speed.
+    // Touch browsers may report both taps as single clicks.
     const touch = event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents;
-    const doubleTap = touch && event.timeStamp - lastTouch < 400;
-    if (event.detail === 0 || event.detail === 2 || doubleTap) {
-      lastTouch = -Infinity;
+    const doubleTap = touch && lastTap && event.timeStamp - lastTap.time < 400
+      && Math.hypot(event.pageX - lastTap.x, event.pageY - lastTap.y) <= 24;
+    if ((touch ? doubleTap : event.detail === 2) || (onMascot && event.detail === 0)) {
+      lastTap = null;
       mascot.hidden = false;
       for (const animation of mascot.getAnimations({ subtree: true })) animation.currentTime = 0;
     } else {
-      lastTouch = touch ? event.timeStamp : -Infinity;
+      lastTap = touch ? { time: event.timeStamp, x: event.pageX, y: event.pageY } : null;
     }
-  });
+  }, { capture: true });
   mascot.addEventListener('animationend', event => {
     if (event.animationName === 'morphi-lean' || event.animationName === 'morphi-still') mascot.hidden = true;
   });
