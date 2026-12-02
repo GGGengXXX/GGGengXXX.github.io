@@ -1328,8 +1328,8 @@ function updateMorphiLabel() {
 
 function drawMorphiCursor(sheet, index) {
   const canvas = document.createElement('canvas');
-  canvas.width = 44;
-  canvas.height = 32;
+  canvas.width = 88;
+  canvas.height = 64;
   const context = canvas.getContext('2d');
   if (!context) return '';
 
