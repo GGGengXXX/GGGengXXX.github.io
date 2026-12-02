@@ -1,0 +1,758 @@
+{
+  "datasets": [
+    {
+      "source": "Human Videos",
+      "name": "EPIC-KITCHENS-100",
+      "url": "https://epic-kitchens.github.io/2026",
+      "embodiment": "ego",
+      "tasks": "Kitchen",
+      "signals": "RGB, audio, manual verb–noun labels",
+      "scale": "100 h · EK-100"
+    },
+    {
+      "source": "Human Videos",
+      "name": "Ego4D",
+      "url": "https://ego4d-data.org/docs/",
+      "embodiment": "mostly ego",
+      "tasks": "Daily living",
+      "signals": "Video, narration, hand–object labels",
+      "scale": ">3,600 h total · 243 h hand–object (v2)"
+    },
+    {
+      "source": "Human Videos",
+      "name": "Charades",
+      "url": "https://ai2-public-datasets.s3-us-west-2.amazonaws.com/charades/Charades_v1_480.zip",
+      "embodiment": "exo",
+      "tasks": "Household",
+      "signals": "RGB, manual segments/captions",
+      "scale": "9,848 videos · original release"
+    },
+    {
+      "source": "Human Videos",
+      "name": "Assembly101",
+      "url": "https://assembly-101.github.io/",
+      "embodiment": "ego+exo",
+      "tasks": "Toy assembly",
+      "signals": "Video, 3D hand tracks, manual segments",
+      "scale": "4,321 videos"
+    },
+    {
+      "source": "Human Videos",
+      "name": "Ego-Exo4D v2",
+      "url": "https://docs.ego-exo4d-data.org/",
+      "embodiment": "ego+exo",
+      "tasks": "Skilled tasks",
+      "signals": "Video, IMU, pose, action text",
+      "scale": "5,035 takes · v2, 1,286.30 cam-h (221.26 ego)"
+    },
+    {
+      "source": "Human Videos",
+      "name": "H2O",
+      "url": "https://h2odataset.ethz.ch/",
+      "embodiment": "ego+exo",
+      "tasks": "Bimanual",
+      "signals": "RGB-D, hand/object pose, action labels",
+      "scale": "571,645 frames · 5 views"
+    },
+    {
+      "source": "Human Videos",
+      "name": "HOI4D",
+      "url": "https://hoi4d.github.io/",
+      "embodiment": "ego",
+      "tasks": "Object use",
+      "signals": "RGB-D, pose, masks, segments",
+      "scale": "4,000 sequences · 2.4M frames"
+    },
+    {
+      "source": "Human Videos",
+      "name": "HOT3D",
+      "url": "https://facebookresearch.github.io/hot3d/",
+      "embodiment": "ego (multicam)",
+      "tasks": "Object handling",
+      "signals": "Video, mocap pose, meshes",
+      "scale": "833 min · full recordings"
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "name": "UMI",
+      "url": "https://umi-data.github.io/",
+      "embodiment": "Gripper",
+      "tasks": "Cup arrangement",
+      "signals": "Wrist RGB, aperture, est. pose",
+      "scale": "1,447 demos · Zarr train, 30 settings"
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "name": "Nymeria",
+      "url": "https://huggingface.co/datasets/projectaria/Nymeria",
+      "embodiment": "IMU suit + cams",
+      "tasks": "Daily living",
+      "signals": "Ego video, body mocap, head/wrist tracks, text",
+      "scale": ">300 h · 1,200 sequences"
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "name": "TouchScale",
+      "url": "https://huggingface.co/datasets/2077AIDataFoundation/TouchScale",
+      "embodiment": "Gloves + cams",
+      "tasks": "Tool use, packing",
+      "signals": "RGB-D, wrist video, tactile, lang.",
+      "scale": "15,324 demos · public subset, 100 h"
+    },
+    {
+      "source": "Robot Teleoperation",
+      "name": "Mobile ALOHA",
+      "url": "https://www.tensorflow.org/datasets/catalog/aloha_mobile",
+      "embodiment": "W2",
+      "tasks": "Household",
+      "signals": "RGB, arm/grip M+C, wheel odom., Base ✗",
+      "scale": "276 trajectories · TFDS v0.1.0, train"
+    },
+    {
+      "source": "Robot Teleoperation",
+      "name": "Galaxea Open-World",
+      "url": "https://huggingface.co/datasets/OpenGalaxea/Galaxea-Open-World-Dataset",
+      "embodiment": "W2 (R1-Lite)",
+      "tasks": "Home, retail, office",
+      "signals": "RGB, arm/base M+C, manual subtasks, Base ✓",
+      "scale": ">500 h · R1-Lite"
+    },
+    {
+      "source": "Robot Teleoperation",
+      "name": "RoboMIND 2.0",
+      "url": "https://modelscope.cn/datasets/X-Humanoid/RoboMIND2.0/",
+      "embodiment": "W2 (Tian Yi, AgileX, ARX)",
+      "tasks": "Shelf pick/place",
+      "signals": "Images, arm traj., lang., Base?",
+      "scale": "19,947 demo folders · 3 Mobile repos., successes"
+    },
+    {
+      "source": "Robot Teleoperation",
+      "name": "AgiBotWorld-Beta",
+      "url": "https://huggingface.co/datasets/BAAI-DataCube/AgiBotWorld-Beta_G1_task_446_Transport_the_workbench_with_another_robot",
+      "embodiment": "W2 (AgiBot G1)",
+      "tasks": "Co-transport",
+      "signals": "Images, base/arm/grip M+C, Base ✓",
+      "scale": "72 trajectories · DataCube, task 446"
+    },
+    {
+      "source": "Robot Teleoperation",
+      "name": "MM-30",
+      "url": "https://huggingface.co/datasets/Kivy/MM-30",
+      "embodiment": "W2 (PIPER)",
+      "tasks": "Transfer, sorting",
+      "signals": "RGB, proprio., a_t = s_t, Base ✗",
+      "scale": "2,443 demos · train, 68 tasks"
+    },
+    {
+      "source": "Robot Teleoperation",
+      "name": "Unitree G1 WBT-SMPL",
+      "url": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_SMPL_Brainco_Supermarket_Shelf_Organizing",
+      "embodiment": "G1 biped, BrainCo",
+      "tasks": "Shelf organizing",
+      "signals": "Video, root/joint M, pose targets, hand C",
+      "scale": "207 trajectories · shelf subset"
+    },
+    {
+      "source": "Robot Teleoperation",
+      "name": "Humanoid Everyday",
+      "url": "https://huggingface.co/datasets/USC-PSI-Lab/humanoid-everyday/tree/main/meta",
+      "embodiment": "G1 biped",
+      "tasks": "Carry, transfer",
+      "signals": "RGB-D, odom., proprio., act., lang.",
+      "scale": "879 trajectories · Locomanip, 47 tasks"
+    },
+    {
+      "source": "Robot Teleoperation",
+      "name": "OpenHLM",
+      "url": "https://huggingface.co/datasets/OpenHLM/OpenHLM-data/tree/main/g1_HLM-12_full_teleop",
+      "embodiment": "G1 biped",
+      "tasks": "Approach, handle, return",
+      "signals": "Video, whole-body M+C, lang.",
+      "scale": "480 demos · HLM-12 Full Teleop"
+    },
+    {
+      "source": "Robot Teleoperation",
+      "name": "HIW-500",
+      "url": "https://huggingface.co/datasets/BitRobot/HIW-500-LeRobot",
+      "embodiment": "G1 biped",
+      "tasks": "Household",
+      "signals": "Video, joint M, body/hand targets, lang.",
+      "scale": "23,743 demos · LeRobot, 11 tasks, incl. stationary"
+    },
+    {
+      "source": "Simulation Data",
+      "name": "BiGym 2.0",
+      "url": "https://huggingface.co/datasets/SWIRL-Lab/bigym-g1-native60",
+      "embodiment": "G1 biped",
+      "tasks": "Reach, dishwasher",
+      "signals": "Images, sim. state, VR cmd.",
+      "scale": "60 demos/task · G1 native60, 20 tasks"
+    },
+    {
+      "source": "Simulation Data",
+      "name": "MolmoBot-Data",
+      "url": "https://huggingface.co/datasets/allenai/molmobot-data",
+      "embodiment": "Mixed (incl. RBY1)",
+      "tasks": "Pick/place, doors",
+      "signals": "RGB, sim. state, planner act., visibility",
+      "scale": "≈1.7M trajectories · expert, incl. fixed-base"
+    },
+    {
+      "source": "Simulation Data",
+      "name": "BEHAVIOR 2026",
+      "url": "https://huggingface.co/datasets/behavior-1k/2026-challenge-demos",
+      "embodiment": "W2 (R1Pro)",
+      "tasks": "Household",
+      "signals": "RGB-D, sim. state, teleop. cmd., skill labels",
+      "scale": "20,000 demos · 2026 challenge, 100 tasks"
+    }
+  ],
+  "benchmarks": [
+    {
+      "embodiment": "Wheeled",
+      "name": "BEHAVIOR-1K",
+      "citeId": "sec4li2023behavior1k",
+      "tasks": "1,000",
+      "scenes": "50",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "none",
+      "planning": "none",
+      "policy": "part",
+      "control": "none",
+      "metrics": "SR, D_nav, T_sim"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "OVMM",
+      "citeId": "yenamandra2023homerobot",
+      "tasks": "1",
+      "scenes": "60",
+      "completion": "full",
+      "efficiency": "part",
+      "safety": "part",
+      "planning": "part",
+      "policy": "part",
+      "control": "none",
+      "metrics": "SR, pSR"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "ManiSkill-HAB",
+      "citeId": "sec5shukla2025maniskillhab",
+      "tasks": "3",
+      "scenes": "84",
+      "completion": "full",
+      "efficiency": "part",
+      "safety": "full",
+      "planning": "none",
+      "policy": "part",
+      "control": "full",
+      "metrics": "SoR, SaeR, FR"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "M³Bench",
+      "citeId": "sec5zhang2025m3bench",
+      "tasks": "30,000",
+      "scenes": "119",
+      "completion": "part",
+      "efficiency": "part",
+      "safety": "full",
+      "planning": "part",
+      "policy": "full",
+      "control": "part",
+      "metrics": "Succ, J.Vio, E.Coll"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "RoboCasa365",
+      "citeId": "sec5nasiriany2026robocasa365",
+      "tasks": "365",
+      "scenes": "2,500",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "planning": "none",
+      "policy": "part",
+      "control": "none",
+      "metrics": "SR"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "MobileManiBench",
+      "citeId": "sec5wang2026mobilemanibench",
+      "tasks": "—",
+      "scenes": "100",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "planning": "part",
+      "policy": "full",
+      "control": "part",
+      "metrics": "SR"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "EBench",
+      "citeId": "sec5gao2026ebench",
+      "tasks": "26",
+      "scenes": "26",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "planning": "part",
+      "policy": "full",
+      "control": "part",
+      "metrics": "SR, Score"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "ManipArena",
+      "citeId": "sec5sun2026maniparena",
+      "tasks": "5",
+      "scenes": "1",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "part",
+      "planning": "part",
+      "policy": "part",
+      "control": "part",
+      "metrics": "SR, Score"
+    },
+    {
+      "embodiment": "Bipedal",
+      "name": "HumanoidBench*",
+      "citeId": "sec5sferrazza2024humanoidbench",
+      "tasks": "—",
+      "scenes": "—",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "part",
+      "planning": "part",
+      "policy": "part",
+      "control": "part",
+      "metrics": "R_ep"
+    },
+    {
+      "embodiment": "Bipedal",
+      "name": "BiGym 2.0",
+      "citeId": "sec5zhang2026bigym2",
+      "tasks": "20",
+      "scenes": "4",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "part",
+      "planning": "none",
+      "policy": "full",
+      "control": "part",
+      "metrics": "SR"
+    },
+    {
+      "embodiment": "Bipedal",
+      "name": "HumanoidArena",
+      "citeId": "sec5wang2026humanoidarena",
+      "tasks": "7",
+      "scenes": "—",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "part",
+      "planning": "part",
+      "policy": "full",
+      "control": "full",
+      "metrics": "SR, AFR"
+    },
+    {
+      "embodiment": "Bipedal",
+      "name": "SIMPLE",
+      "citeId": "sec5wei2026simple",
+      "tasks": "60",
+      "scenes": "50",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "part",
+      "planning": "part",
+      "policy": "full",
+      "control": "part",
+      "metrics": "SR"
+    },
+    {
+      "embodiment": "Quadrupedal",
+      "name": "LAMBDA",
+      "citeId": "sec5jaafar2024lambda",
+      "tasks": "571",
+      "scenes": "8",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "planning": "part",
+      "policy": "part",
+      "control": "none",
+      "metrics": "SR_sub"
+    },
+    {
+      "embodiment": "Quadrupedal",
+      "name": "MoDeSuite",
+      "citeId": "sec5zhang2026modesuite",
+      "tasks": "8",
+      "scenes": "—",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "planning": "none",
+      "policy": "full",
+      "control": "part",
+      "metrics": "SR, Steps"
+    },
+    {
+      "embodiment": "Quadrupedal",
+      "name": "ODYSSEY",
+      "citeId": "sec5wang2026odyssey",
+      "tasks": "12",
+      "scenes": "10",
+      "completion": "full",
+      "efficiency": "part",
+      "safety": "part",
+      "planning": "full",
+      "policy": "part",
+      "control": "part",
+      "metrics": "SR, D_pos, D_ori"
+    }
+  ],
+  "industry": [
+    {
+      "sector": "Everyday Services",
+      "application": "Household services",
+      "system": "Helix 02",
+      "citeId": "figure2026helix02",
+      "embodiment": "Bipedal",
+      "task": "Cross-room dish handling and kitchen tidying",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Everyday Services",
+      "application": "Household services",
+      "system": "ACT-1",
+      "citeId": "sunday2025act1",
+      "embodiment": "Wheeled dual-arm",
+      "task": "Table clearing and dishwasher loading in unfamiliar homes",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Everyday Services",
+      "application": "Household services",
+      "system": "π0.5",
+      "citeId": "pi2025pi05",
+      "embodiment": "Mobile dual-arm",
+      "task": "Multi-step household tasks in unseen homes",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Everyday Services",
+      "application": "Household services",
+      "system": "Helix 2.5",
+      "citeId": "figure2026helix25",
+      "embodiment": "Bipedal",
+      "task": "Tidying, towel folding, and bed-making across homes",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Everyday Services",
+      "application": "Household services",
+      "system": "Dyna-2.1",
+      "citeId": "dyna2026dyna21",
+      "embodiment": "Wheeled dual-arm",
+      "task": "End-to-end laundry workflow across appliances",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Everyday Services",
+      "application": "Household services",
+      "system": "4NE1 Wheels",
+      "citeId": "neura2026wheels",
+      "embodiment": "Wheeled dual-arm",
+      "task": "Laundry sorting and appliance interaction",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Everyday Services",
+      "application": "Household services",
+      "system": "Redwood",
+      "citeId": "onex2025redwood",
+      "embodiment": "Bipedal",
+      "task": "Retrieval with body repositioning and bracing",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Everyday Services",
+      "application": "Household services",
+      "system": "Light-O1",
+      "citeId": "lightorigins2026lighto1",
+      "embodiment": "Bipedal",
+      "task": "Cross-area litter collection and surface cleaning",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Everyday Services",
+      "application": "Retail and convenience",
+      "system": "Galaxea G0.5",
+      "citeId": "galaxeaG05fulfillment",
+      "embodiment": "Mobile dual-arm",
+      "task": "Order-driven shelf picking, bagging, and delivery",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Everyday Services",
+      "application": "Retail and convenience",
+      "system": "Sanctuary AI",
+      "citeId": "sanctuary2023marks",
+      "embodiment": "Wheeled humanoid",
+      "task": "Store-level merchandise handling and packing",
+      "evidence": "Site pilot"
+    },
+    {
+      "sector": "Everyday Services",
+      "application": "Retail and convenience",
+      "system": "Genie G2",
+      "citeId": "agibot2026genieg2store",
+      "embodiment": "Wheeled dual-arm",
+      "task": "Multi-robot replenishment and store operations",
+      "evidence": "Site trial"
+    },
+    {
+      "sector": "Everyday Services",
+      "application": "Food",
+      "system": "Genie G2",
+      "citeId": "agibot2026genieg2store",
+      "embodiment": "Wheeled dual-arm",
+      "task": "Coffee preparation at a service station",
+      "evidence": "Site trial"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Warehousing and logistics",
+      "system": "Stretch",
+      "citeId": "stretch2025dhl",
+      "embodiment": "Wheeled single-arm",
+      "task": "Trailer unloading and conveyor transfer",
+      "evidence": "Deployed"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Warehousing and logistics",
+      "system": "Pickle Robot",
+      "citeId": "pickle2026technology",
+      "embodiment": "Mobile manipulator",
+      "task": "Box unloading from trailers and containers",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Warehousing and logistics",
+      "system": "Autopicker",
+      "citeId": "brightpickAutopicker",
+      "embodiment": "Wheeled manipulator",
+      "task": "In-aisle order picking at storage racks",
+      "evidence": "Deployed"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Warehousing and logistics",
+      "system": "Digit",
+      "citeId": "agilityDigitNextSteps",
+      "embodiment": "Bipedal",
+      "task": "Tote transfer between mobile and fixed equipment",
+      "evidence": "Deployed"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Warehousing and logistics",
+      "system": "HMND 01",
+      "citeId": "humanoid2026siemens",
+      "embodiment": "Wheeled humanoid",
+      "task": "Tote transfer from stacks to conveyor",
+      "evidence": "PoC"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Warehousing and logistics",
+      "system": "CL-1",
+      "citeId": "limx2024cl1",
+      "embodiment": "Bipedal",
+      "task": "Load-carrying and warehouse navigation",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Warehousing and logistics",
+      "system": "Mind-0",
+      "citeId": "mindon2026mind0",
+      "embodiment": "Mixed platforms",
+      "task": "Mobile transport with stationary sorting and packing",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Manufacturing and equipment",
+      "system": "Figure 03",
+      "citeId": "figure2026bmw",
+      "embodiment": "Bipedal",
+      "task": "Cart handling and automotive part placement",
+      "evidence": "Site trial"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Manufacturing and equipment",
+      "system": "Atlas",
+      "citeId": "bostondynamicsAtlasSequencing",
+      "embodiment": "Bipedal",
+      "task": "Part sequencing and fixture-relative manipulation",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Manufacturing and equipment",
+      "system": "Walker S1",
+      "citeId": "ubtech2025walker",
+      "embodiment": "Bipedal",
+      "task": "In-plant material handling and assembly trials",
+      "evidence": "Site trial"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Manufacturing and equipment",
+      "system": "AEON",
+      "citeId": "hexagon2026aeon",
+      "embodiment": "Wheeled humanoid",
+      "task": "Multi-station part handling and inspection",
+      "evidence": "Site trial"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Manufacturing and equipment",
+      "system": "Spot Arm",
+      "citeId": "bostondynamicsSpotArm",
+      "embodiment": "Quadruped + arm",
+      "task": "Door, switch, and facility interactions",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Healthcare and clinical assistance",
+      "system": "Moxi",
+      "citeId": "diligentMoxi",
+      "embodiment": "Wheeled single-arm",
+      "task": "Cross-floor hospital supplies and facility access",
+      "evidence": "Deployed"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Healthcare and clinical assistance",
+      "system": "MINA",
+      "citeId": "nambiappan2022mina",
+      "embodiment": "Mobile manipulator",
+      "task": "Medical supply retrieval and delivery",
+      "evidence": "Prototype"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Healthcare and clinical assistance",
+      "system": "ORB",
+      "citeId": "qiu2025orb",
+      "embodiment": "Mobile manipulator",
+      "task": "Operating-room supply retrieval and restocking",
+      "evidence": "Prototype"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Healthcare and clinical assistance",
+      "system": "AURORA",
+      "citeId": "bernhard2026rcn",
+      "embodiment": "Mobile manipulator",
+      "task": "Sterile supply retrieval, opening, and handoff",
+      "evidence": "Prototype"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Healthcare and clinical assistance",
+      "system": "TRINA",
+      "citeId": "li2017trina",
+      "embodiment": "Mobile dual-arm",
+      "task": "Teleoperated nursing assistance in isolation settings",
+      "evidence": "Prototype"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Construction and fieldwork",
+      "system": "Shimizu robots",
+      "citeId": "hachijo2024construction",
+      "embodiment": "Mobile manipulators",
+      "task": "Ceiling-board and raised-floor installation",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Construction and fieldwork",
+      "system": "Okibo",
+      "citeId": "okiboConstruction",
+      "embodiment": "Mobile manipulator",
+      "task": "Wall and ceiling surface treatment",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Professional Operations",
+      "application": "Construction and fieldwork",
+      "system": "GR-100",
+      "citeId": "fourgrowersGR100",
+      "embodiment": "Wheeled manipulator",
+      "task": "Greenhouse tomato harvesting",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Dynamic and Open Environments",
+      "application": "Sports and dynamic interaction",
+      "system": "AGIBOT A3",
+      "citeId": "agibot2026a3tabletennis",
+      "embodiment": "Bipedal",
+      "task": "Footwork and racket control for table tennis",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Dynamic and Open Environments",
+      "application": "Sports and dynamic interaction",
+      "system": "SMASH",
+      "citeId": "kinetix2026smash",
+      "embodiment": "Bipedal",
+      "task": "Ball interception and whole-body striking",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Dynamic and Open Environments",
+      "application": "Sports and dynamic interaction",
+      "system": "AstraTennis",
+      "citeId": "galbot2026astratennis",
+      "embodiment": "Humanoid",
+      "task": "Court repositioning and tennis strokes",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Dynamic and Open Environments",
+      "application": "Cross-area services",
+      "system": "Reflect v1.0",
+      "citeId": "flexion2026reflect",
+      "embodiment": "Bipedal",
+      "task": "Multi-floor parcel retrieval via stairs and elevator",
+      "evidence": "Demo"
+    },
+    {
+      "sector": "Dynamic and Open Environments",
+      "application": "Cross-area services",
+      "system": "FlashBot Arm",
+      "citeId": "pudu2025flashbotarm",
+      "embodiment": "Wheeled manipulator",
+      "task": "Door and elevator interaction for building delivery",
+      "evidence": "Demo"
+    }
+  ]
+}

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Manipulation: A Survey from a Coordination Perspective</title>
+  <meta name="description" content="Mobile Manipulation: A Survey from a Coordination Perspective — unifying task planning (S2), action generation (S1), and feedback control (S0)." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=20261202-greeting" />
+</head>
+<body>
+
+  <!-- ===================== MINIMAL MASTHEAD ===================== -->
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="brand">
+        <button type="button" id="greetMorphi" title="Double-click to greet Morphi">
+          <img class="brand-icon" src="assets/morphi-logo.webp" width="34" height="25" alt="" draggable="false" />
+        </button>
+        <a href="#top" data-i18n="brandTitle">Mobile Manipulation Survey</a>
+      </div>
+
+      <div class="masthead-right">
+
+        <button type="button" class="saved-btn" id="btnOpenDrawer" title="Saved Reading List">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span id="savedCountLabel">0</span>
+        </button>
+
+        <div class="lang-pill" id="langPill" data-active="en" role="group" aria-label="Language switch">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <button type="button" class="active" data-lang="en">EN</button>
+          <button type="button" data-lang="zh">中文</button>
+        </div>
+
+        <button type="button" class="icon-circle-btn" id="btnTheme" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <svg id="iconMoon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="iconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="morphi-peek" aria-hidden="true" hidden></div>
+
+  <!-- ===================== ORIGINAL ARCHITECTURAL MONOGRAPH COVER ===================== -->
+  <section class="monograph-cover" id="top">
+    <div class="cover-blueprint-bg" aria-hidden="true"></div>
+    <div class="wrap cover-inner">
+      <!-- Precision Dossier Header Strip -->
+      <div class="cover-dossier-bar">
+        <span class="dossier-mark"><span class="reg-cross">+</span> <span data-i18n="dossierLeft">SURVEY MONOGRAPH · 2026</span></span>
+        <span class="dossier-rule" aria-hidden="true"></span>
+        <span class="dossier-mark"><span data-i18n="dossierRight">MOBILITY × MANIPULATION</span> <span class="reg-cross">+</span></span>
+      </div>
+
+      <!-- Monumental Two-Tier Editorial Title -->
+      <header class="cover-header">
+        <h1 class="cover-display">
+          <span class="cover-display-main" data-i18n="coverTitleMain">Mobile Manipulation</span>
+          <span class="cover-display-sub" data-i18n="coverTitleSub">A Survey from a Coordination Perspective</span>
+        </h1>
+
+        <!-- Dignified Academic Author & Affiliation Block -->
+        <div class="cover-byline">
+          <div class="byline-authors">
+            <span class="byline-name">Author One<sup>1*</sup></span>
+            <span class="byline-sep">·</span>
+            <span class="byline-name">Author Two<sup>1*</sup></span>
+            <span class="byline-sep">·</span>
+            <span class="byline-name">Author Three<sup>1</sup></span>
+            <span class="byline-sep">·</span>
+            <span class="byline-name">Author Four<sup>1†</sup></span>
+          </div>
+          <div class="byline-affil">
+            <span><sup>1</sup><span data-i18n="coverAffil">Vision and Learning Laboratory</span></span>
+            <span class="byline-dot">/</span>
+            <span data-i18n="coverFootInline">*Equal contribution · †Project lead</span>
+          </div>
+        </div>
+
+        <!-- Precision Hardware-Inspired Action Bar -->
+        <div class="cover-actions">
+          <a href="#cite" class="action-btn solid">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span data-i18n="btnArxiv">Paper / arXiv</span>
+          </a>
+          <a href="#cite" class="action-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span data-i18n="btnCode">GitHub</span>
+          </a>
+          <a href="#cite" class="action-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+            <span>BibTeX</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Gallery-Style Exhibition Plate for High-Res Overview Figure -->
+      <figure class="gallery-plate">
+        <div class="plate-chrome">
+          <span class="plate-tag">FIG. 01 — OVERVIEW</span>
+          <span class="plate-hint" data-i18n="plateHint">Click figure to inspect full resolution</span>
+        </div>
+        <div class="plate-stage" data-lightbox="assets/figs/Intro.webp?v=20261202" data-caption="Figure 1: Overview of mobility–manipulation coordination across system architectures, data and representations, evaluation, applications, and open challenges.">
+          <img src="assets/figs/Intro.webp?v=20261202" alt="Overview of mobility-manipulation coordination across system architectures, representations, evaluation, applications, and open challenges" loading="eager" />
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===================== 2-COLUMN EDITORIAL READING SHELL ===================== -->
+  <div class="reading-shell">
+    <div class="wrap reading-layout">
+
+      <!-- Sticky Left Table of Contents -->
+      <aside class="toc-aside" aria-label="Table of contents">
+        <ul class="toc-list" id="tocList">
+          <li><a href="#perspective" class="active" data-i18n="tocPerspective">Why Coordination</a></li>
+          <li><a href="#framework" data-i18n="tocFramework">System Framework</a></li>
+          <li><a href="#framework-timeline" class="toc-sub" data-i18n="tocTimeline">Evolution Timeline</a></li>
+          <li><a href="#framework-mechanisms" class="toc-sub" data-i18n="s2Mechanisms">Coordination Mechanisms</a></li>
+          <li><a href="#framework-stacks" class="toc-sub" data-i18n="tocStacks">Redrawing Boundaries</a></li>
+          <li><a href="#representations" data-i18n="tocRepr">Representations &amp; Data</a></li>
+          <li><a href="#datasets" class="toc-sub" data-i18n="tocDatasets">Public Datasets</a></li>
+          <li><a href="#evaluation" data-i18n="tocEval">Benchmarks &amp; Progress</a></li>
+          <li><a href="#frontiers" data-i18n="tocFrontiers">Shifts &amp; Bottlenecks</a></li>
+          <li><a href="#cite" data-i18n="tocCite">Citation</a></li>
+        </ul>
+        <div class="toc-progress-track"><div class="toc-progress-bar" id="tocProgressBar"></div></div>
+      </aside>
+
+      <!-- Main Editorial Narrative Column -->
+      <main class="article-main">
+
+        <!-- ===== §1 PERSPECTIVE ===== -->
+        <section class="article-section" id="perspective">
+          <h2 data-i18n="s1Title">Why Coordination Is the Core Problem</h2>
+          <p class="prose" data-i18n-html="s1P1">
+            In fixed-base manipulation, the workspace is static; in “move-then-manipulate” pipelines, a locally valid base pose often becomes an obstruction the moment a door swings or a contact force shifts balance. Because mobility and manipulation share a single kinematic chain, every base displacement simultaneously alters <strong>camera viewpoints, arm reachability, and physical stability</strong>.
+          </p>
+
+          <!-- Interactive Door-Opening Kinematic Demo -->
+          <div class="wash-panel demo-stage-panel" id="door-demo">
+            <div class="pill-selector left" style="margin:0;" role="tablist" aria-label="Coordination modes">
+              <button type="button" class="sel-btn mode-pill" data-mode="fixed" data-i18n="modeFixed">Fixed-Base</button>
+              <button type="button" class="sel-btn mode-pill" data-mode="sequential" data-i18n="modeSeq">Move-then-Manipulate</button>
+              <button type="button" class="sel-btn mode-pill active" data-mode="coordinated" data-i18n="modeCoord">Coordinated</button>
+            </div>
+
+            <div class="exhibit-canvas">
+              <svg id="doorSimSvg" viewBox="0 0 640 346" role="img" aria-label="Interactive door-opening coordination demonstration">
+                <defs>
+                  <pattern id="simGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(23,35,60,0.045)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="640" height="346" fill="var(--surface)" rx="8"/>
+                <rect x="0" y="0" width="640" height="346" fill="url(#simGrid)" rx="8"/>
+
+                <!-- Walls & Doorway -->
+                <rect x="44" y="34" width="226" height="12" rx="3" fill="#d4dce8"/>
+                <rect x="420" y="34" width="176" height="12" rx="3" fill="#d4dce8"/>
+                <text x="52" y="24" fill="#8492a6" font-family="IBM Plex Mono, monospace" font-size="10.5">WALL</text>
+                <text x="488" y="24" fill="#8492a6" font-family="IBM Plex Mono, monospace" font-size="10.5">DOORWAY</text>
+
+                <!-- Door Hinge & Sweep Arc -->
+                <path d="M 420 40 A 150 150 0 0 1 270 190" fill="none" stroke="#c3cddc" stroke-width="1.5" stroke-dasharray="5 5"/>
+                <circle cx="270" cy="40" r="5.5" fill="#59677b"/>
+
+                <!-- Base Path Trail -->
+                <path id="simBaseTrail" d="" fill="none" stroke="#23765b" stroke-width="2" stroke-dasharray="4 4" opacity="0.7"/>
+
+                <!-- Door Panel & Handle -->
+                <g id="simDoorGroup">
+                  <rect x="270" y="35" width="150" height="10" rx="3" fill="#c79f78" stroke="#8a623c" stroke-width="1.4"/>
+                  <circle cx="406" cy="49" r="5" fill="#3b5bdb" stroke="#ffffff" stroke-width="1.6"/>
+                </g>
+
+                <!-- Workspace Reach Circle -->
+                <circle id="simWorkspace" cx="380" cy="224" r="106" fill="rgba(59,91,219,0.05)" stroke="#3b5bdb" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+                <!-- Robot Base -->
+                <g id="simRobotBase">
+                  <rect x="-25" y="-19" width="50" height="38" rx="9" fill="#ffffff" stroke="#17233c" stroke-width="2"/>
+                  <rect x="-19" y="-23" width="13" height="4.5" rx="2" fill="#46556c"/>
+                  <rect x="6" y="-23" width="13" height="4.5" rx="2" fill="#46556c"/>
+                  <rect x="-19" y="18.5" width="13" height="4.5" rx="2" fill="#46556c"/>
+                  <rect x="6" y="18.5" width="13" height="4.5" rx="2" fill="#46556c"/>
+                  <polygon points="17,0 8,-5.5 8,5.5" fill="#3b5bdb"/>
+                  <circle cx="0" cy="0" r="5" fill="#17233c"/>
+                </g>
+
+                <!-- 2-Link Robotic Arm -->
+                <line id="simArm1" x1="380" y1="224" x2="395" y2="180" stroke="#17233c" stroke-width="4.5" stroke-linecap="round"/>
+                <line id="simArm2" x1="395" y1="180" x2="405" y2="145" stroke="#3b5bdb" stroke-width="4" stroke-linecap="round"/>
+                <circle id="simElbow" cx="395" cy="180" r="4" fill="#ffffff" stroke="#17233c" stroke-width="1.8"/>
+                <circle id="simGripper" cx="405" cy="145" r="5" fill="#3b5bdb" stroke="#ffffff" stroke-width="1.5"/>
+
+                <!-- Clean Status Callout -->
+                <g id="simAlert" opacity="0">
+                  <circle id="simAlertRing" cx="370" cy="112" r="14" fill="rgba(184,50,50,0.16)" stroke="#b83232" stroke-width="1.8"/>
+                  <line id="simAlertLine" x1="358" y1="120" x2="230" y2="168" stroke="#b83232" stroke-width="1.3" stroke-dasharray="3 3"/>
+                  <rect x="44" y="154" width="186" height="28" rx="14" fill="#fdf0f0" stroke="#b83232" stroke-width="1.2"/>
+                  <text id="simAlertText" x="137" y="172" text-anchor="middle" fill="#b83232" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">COLLISION</text>
+                </g>
+
+                <!-- Minimal Legend -->
+                <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#59677b">
+                  <circle cx="50" cy="324" r="4" fill="#3b5bdb"/>
+                  <text x="60" y="327.5">Handle</text>
+                  <circle cx="116" cy="324" r="4.5" fill="none" stroke="#3b5bdb" stroke-width="1.2" stroke-dasharray="2 2"/>
+                  <text x="126" y="327.5">Reach</text>
+                  <line x1="176" y1="324" x2="194" y2="324" stroke="#c3cddc" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <text x="200" y="327.5">Door arc</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="exhibit-bubble" id="simTakeaway"></div>
+          </div>
+
+          <p class="prose" style="margin-top:28px;" data-i18n-html="s1P2">
+            Rather than fragmenting the field by hardware platform (wheeled vs. quadrupedal vs. humanoid), this survey organizes mobile manipulation around three interconnected guiding questions:
+          </p>
+
+          <div class="hairline-3col">
+            <div class="h-col">
+              <h4 data-i18n="q1Head">1. How is coordination achieved?</h4>
+              <p data-i18n="q1Body">Distinguishing task planning (S2), action generation (S1), and feedback control (S0)—and how layer boundaries shift under the two-sided squeeze on S1.</p>
+            </div>
+            <div class="h-col">
+              <h4 data-i18n="q2Head">2. How do frames &amp; data support it?</h4>
+              <p data-i18n="q2Body">Aligning dynamic viewpoints, coordinate frames ({W}/{B}/{E}/{O}), heterogeneous action encodings, and multi-source robot/human datasets.</p>
+            </div>
+            <div class="h-col">
+              <h4 data-i18n="q3Head">3. How is it evaluated &amp; deployed?</h4>
+              <p data-i18n="q3Body">Looking past binary task success to isolate coordination quality across simulation benchmarks and real-world industry deployments.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== §2 SYSTEM FRAMEWORK ===== -->
+        <section class="article-section" id="framework">
+          <h2 data-i18n="s2Title">System Framework: S2, S1, and S0</h2>
+          <h3 id="framework-timeline" data-i18n="s2TimelineTitle">Evolution by Coordination Layer</h3>
+          <p class="prose" data-i18n="s2TimelineLead">
+            Rather than replacing one another, explicit optimization, learned policies, foundation models, and whole-body controllers address mobility–manipulation coupling through complementary mechanisms.
+          </p>
+
+          <figure class="clean-figure">
+            <div class="clean-figure-frame" data-lightbox="assets/figs/timeline.webp?v=20261202" data-caption="Figure 2: Chronological map of representative mobile manipulation methods grouped by primary coordination layer (S2 Task Planning, S1 Action Generation, S0 Feedback Control).">
+              <img src="assets/figs/timeline.webp?v=20261202" alt="Timeline of representative mobile manipulation methods by S2, S1, and S0" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong data-i18n="fig2Lbl">Fig. 2.</strong>
+              <span data-i18n="fig2Cap">Representative methods in task planning (S2), action generation (S1), and feedback control (S0).</span>
+            </figcaption>
+          </figure>
+
+          <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms</h3>
+          <p class="prose" data-i18n-html="s2Lead">
+            A manipulation requirement enters decision-making at three distinct timescales. Select an everyday task below to trace how <strong>S2</strong> (planning), <strong>S1</strong> (action generation), and <strong>S0</strong> (feedback control) divide responsibility.
+          </p>
+
+          <div class="pill-selector" id="scenarioTabs" role="tablist"></div>
+          <div class="wash-panel">
+            <div class="layer-rows" id="layersStack"></div>
+          </div>
+
+          <figure class="clean-figure" id="coordination-mechanisms">
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/coordination-mechanisms.webp?v=20261202" aria-labelledby="coordination-mechanisms-caption">
+              <img src="assets/figs/coordination-mechanisms.webp?v=20261202" alt="Coordination mechanisms at S2, S1 and S0" loading="lazy" />
+            </button>
+            <figcaption id="coordination-mechanisms-caption"><strong data-i18n="fig3Lbl">Fig. 3.</strong> <span data-i18n="fig3Cap">Three rows pair each coordination decision with methods that implement it. S2 can send a subtask to S1 or an action directly to S0. S1 can send S0 a motion reference.</span></figcaption>
+          </figure>
+
+          <h3 id="framework-stacks" data-i18n="s2StacksTitle">Redrawing the Boundaries of Coordination: Emerging Trends across S2, S1, and S0</h3>
+          <p class="prose" data-i18n="s2StacksLead">
+            In contemporary systems, the boundaries among S2, S1, and S0 are no longer static. Agentic VLMs (S2) push high-level reasoning downward into execution, while whole-body trackers and compliant controllers (S0) expand upward—squeezing the learned policy layer (S1) from both ends. Explore the two central questions framing this shift below.
+          </p>
+
+          <figure class="clean-figure" id="boundary-squeeze">
+            <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/fig_33_boundary_squeeze.webp?v=20261202" aria-labelledby="boundary-squeeze-caption">
+              <img src="assets/figs/fig_33_boundary_squeeze.webp?v=20261202" alt="The two-sided squeeze on S1 between agentic S2 and whole-body S0" loading="lazy" />
+            </button>
+            <figcaption id="boundary-squeeze-caption"><strong data-i18n="fig4Lbl">Fig. 4.</strong> <span data-i18n="fig4Cap">The two-sided squeeze on S1. When a task can pause, S2 can drive S0 through an action interface or a code interpreter (left). S2 decision latency, fixed interfaces, and limited scene perception at S0 leave fast visual and contact coordination to S1 (center). The three directions for S1 are a decoupled S1–S0 interface, steerable and correctable skills, and training beyond imitation (right).</span></figcaption>
+          </figure>
+
+          <div class="pill-selector" id="stackTabs" role="tablist"></div>
+          <div class="wash-panel" id="stackDetailPanel"></div>
+
+        </section>
+
+        <!-- ===== §3 REPRESENTATIONS & DATA ===== -->
+        <section class="article-section" id="representations">
+          <h2 data-i18n="s3Title">Representations and Data Foundations</h2>
+          <p class="prose" data-i18n="s3Lead">
+            When the robot base moves, onboard camera views shift, reference frames rotate, and fixed-arm datasets lose alignment. Explore the four core design layers that make coordinated learning physically consistent.
+          </p>
+
+          <div class="pill-selector" id="reprTabs" role="tablist">
+            <button type="button" class="sel-btn active" data-tab="tab-repr" data-i18n="tabRepr">Obs &amp; Action Interfaces</button>
+            <button type="button" class="sel-btn" data-tab="tab-frames" data-i18n="tabFrames">Reference Frames</button>
+            <button type="button" class="sel-btn" data-tab="tab-sources" data-i18n="tabSources">Data Sources</button>
+            <button type="button" class="sel-btn" data-tab="tab-pipeline" data-i18n="tabPipeline">Processing &amp; Integration</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-repr">
+            <div class="hairline-3col">
+              <div class="h-col">
+                <h4 data-i18n="r1Head">Multi-View &amp; Active Memory</h4>
+                <p data-i18n="r1Body">Head cameras map workspaces while wrist views align contact. Because motion occludes past targets, spatial and process memory become essential.</p>
+              </div>
+              <div class="h-col">
+                <h4 data-i18n="r2Head">Unified, Factorized, or WBC</h4>
+                <p data-i18n="r2Body">Policies either emit one flat vector, exchange features across mobility/arm branches, or output task targets delegated to whole-body control.</p>
+              </div>
+              <div class="h-col">
+                <h4 data-i18n="r3Head">Timing &amp; Action Encoding</h4>
+                <p data-i18n="r3Body">Chunking must compensate for slower base dynamics, while discrete tokenizers and latent actions connect human videos to physical execution.</p>
+              </div>
+            </div>
+            <figure class="clean-figure">
+              <div class="clean-figure-frame" data-lightbox="assets/figs/representation-overview.webp" data-caption="Figure 5: Observation and action representations for mobile peg-in-hole insertion.">
+                <img src="assets/figs/representation-overview.webp" alt="Observation and action representations overview" loading="lazy" />
+              </div>
+              <figcaption><strong data-i18n="fig5Lbl">Fig. 5.</strong> <span data-i18n="fig5Cap">Observation views, action parameterization, reference frames, and action encoding illustrated on mobile peg-in-hole insertion.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="tab-panel" id="tab-frames">
+            <div class="hairline-4col">
+              <div class="h-col">
+                <div class="frame-code-txt">{W} World</div>
+                <h4 data-i18n="fwTitle">Global Anchor</h4>
+                <p data-i18n="fwDesc">Static scenes stay fixed; suited to multi-room navigation but sensitive to localization drift.</p>
+              </div>
+              <div class="h-col">
+                <div class="frame-code-txt">{B} Base / Chest</div>
+                <h4 data-i18n="fbTitle">Body-Centric</h4>
+                <p data-i18n="fbDesc">Separates arm reach from platform travel (Mobile UMI, Pixel pseudo-base, MoF).</p>
+              </div>
+              <div class="h-col">
+                <div class="frame-code-txt">{E} End-Effector</div>
+                <h4 data-i18n="feTitle">Translation-Invariant</h4>
+                <p data-i18n="feDesc">Targets expressed relative to current gripper pose (UMI, HoMMI) aid cross-embodiment transfer.</p>
+              </div>
+              <div class="h-col">
+                <div class="frame-code-txt">{O} Object / Task</div>
+                <h4 data-i18n="foTitle">Contact Geometry</h4>
+                <p data-i18n="foDesc">Aligns axes with hole or handle geometry to isolate lateral error from axial force.</p>
+              </div>
+            </div>
+            <figure class="clean-figure">
+              <div class="clean-figure-frame" data-lightbox="assets/figs/reference-frames.webp" data-caption="Figure 6: Base, gripper, and peg trajectories across World {W}, Base {B}, End-Effector {E}, and Object {O} frames.">
+                <img src="assets/figs/reference-frames.webp" alt="Reference frames trajectory comparison" loading="lazy" />
+              </div>
+              <figcaption><strong data-i18n="fig6Lbl">Fig. 6.</strong> <span data-i18n="fig6Cap">The exact same grasp-and-depart demonstration expressed in four coordinate frames—showing how frame choice governs trajectory invariance.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="tab-panel" id="tab-sources">
+            <div class="hairline-3col">
+              <div class="h-col">
+                <h4 data-i18n="d1Head">Alignment vs. Scale</h4>
+                <p data-i18n="d1Body">Moving from teleoperation to simulation, sensorized capture, and human videos scales diversity while widening the morphology and action-label gap.</p>
+              </div>
+              <div class="h-col">
+                <h4 data-i18n="d2Head">Robot-Free Sensing</h4>
+                <p data-i18n="d2Body">Handheld grippers, head-hand rigs, tactile gloves, and wearable MoCap capture real-world kinematics and contact without teleoperating a robot.</p>
+              </div>
+              <div class="h-col">
+                <h4 data-i18n="d3Head">Commands ≠ States</h4>
+                <p data-i18n="d3Body">Wheel slip and latency separate commanded velocities from measured motion—recording both is critical for closed-loop coordination.</p>
+              </div>
+            </div>
+            <div class="dual-fig">
+              <figure class="clean-figure" style="margin:12px 0;">
+                <div class="clean-figure-frame" data-lightbox="assets/figs/data-sources.webp" data-caption="Figure 7: Four-tier pyramid of mobile manipulation data sources.">
+                  <img src="assets/figs/data-sources.webp" alt="Data sources pyramid" loading="lazy" />
+                </div>
+                <figcaption><strong>Fig. 7.</strong> Data sources along alignment vs. scalability.</figcaption>
+              </figure>
+              <figure class="clean-figure" style="margin:12px 0;">
+                <div class="clean-figure-frame" data-lightbox="assets/figs/sensorized-demonstrations.webp" data-caption="Figure 8: Sensorized demonstration modalities across tool, head-hand, and whole-body scale.">
+                  <img src="assets/figs/sensorized-demonstrations.webp" alt="Sensorized demonstrations" loading="lazy" />
+                </div>
+                <figcaption><strong>Fig. 8.</strong> Sensorized demonstrations across three spatial scales.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-pipeline">
+            <div class="dual-fig">
+              <figure class="clean-figure" style="margin:12px 0;">
+                <div class="clean-figure-frame" data-lightbox="assets/figs/data-processing.webp" data-caption="Figure 9: Data processing and curation pipeline—note retaining failure + recovery trajectories.">
+                  <img src="assets/figs/data-processing.webp" alt="Data processing pipeline" loading="lazy" />
+                </div>
+                <figcaption><strong>Fig. 9.</strong> Motion recovery, alignment, retargeting &amp; curation.</figcaption>
+              </figure>
+              <figure class="clean-figure" style="margin:12px 0;">
+                <div class="clean-figure-frame" data-lightbox="assets/figs/data-integration.webp" data-caption="Figure 10: Multi-source co-training, cross-embodiment stems, and heterogeneous supervision.">
+                  <img src="assets/figs/data-integration.webp" alt="Data integration strategies" loading="lazy" />
+                </div>
+                <figcaption><strong>Fig. 10.</strong> Multi-source integration &amp; heterogeneous supervision.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <h3 id="datasets" data-i18n="datasetsTitle">Public Datasets</h3>
+          <div class="pill-selector left" id="datasetSourcePills"></div>
+          <div class="table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thSource">Source</th>
+                  <th data-i18n="thDataset">Dataset</th>
+                  <th data-i18n="thEmbView">Embodiment / View</th>
+                  <th data-i18n="thTasks">Tasks</th>
+                  <th data-i18n="thSignals">Signals</th>
+                  <th data-i18n="thScale">Scale</th>
+                </tr>
+              </thead>
+              <tbody id="datasetsTbody"></tbody>
+            </table>
+          </div>
+          <p class="table-note" data-i18n-html="datasetsNote">
+            <strong>Legend:</strong> <em>ego+exo</em> = synchronized egocentric and external views; W2 = wheeled dual-arm robot; M = measured state; C = control command; Base ✓/✗/? = separate base-velocity command present/absent/unverified; cam-h sums hours across cameras.
+          </p>
+        </section>
+
+        <!-- ===== §4 BENCHMARKS & REAL-WORLD PROGRESS ===== -->
+        <section class="article-section" id="evaluation">
+          <h2 data-i18n="s4Title">Benchmarks and Real-World Progress</h2>
+          <p class="prose" data-i18n="s4Lead">
+            High aggregate task success on “drive, stop, grasp” benchmarks does not isolate whether base–arm coordination actually helped. Compare benchmark evaluation coverage alongside real-world deployments across homes, logistics, manufacturing, and dynamic sports.
+          </p>
+
+          <div class="pill-selector" id="evalTabs" role="tablist">
+            <button type="button" class="sel-btn active" data-tab="panel-bench" data-i18n="tabBench">Evaluation Benchmarks</button>
+            <button type="button" class="sel-btn" data-tab="panel-industry" data-i18n="tabIndustry">Real-World &amp; Industry Progress</button>
+          </div>
+
+          <div class="tab-panel active" id="panel-bench">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div class="pill-selector left" id="benchEmbPills" style="margin:6px 0;"></div>
+              <div style="font-size:12px;color:var(--muted);display:flex;gap:12px;align-items:center;">
+                <span><span class="cov-dot cov-full"></span> <span data-i18n="legExplicit">Explicit</span></span>
+                <span><span class="cov-dot cov-part"></span> <span data-i18n="legPartial">Partial</span></span>
+                <span><span class="cov-dot cov-none"></span> <span data-i18n="legNone">Not covered</span></span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="thEmb">Embodiment</th>
+                    <th data-i18n="thBench">Benchmark</th>
+                    <th class="td-c" data-i18n="thBenchTasks">Tasks</th>
+                    <th class="td-c" data-i18n="thBenchScenes">Scenes</th>
+                    <th class="td-c" data-i18n="thComp">Completion</th>
+                    <th class="td-c" data-i18n="thEff">Efficiency</th>
+                    <th class="td-c" data-i18n="thSafe">Safety</th>
+                    <th class="td-c">S2</th>
+                    <th class="td-c">S1</th>
+                    <th class="td-c">S0</th>
+                    <th data-i18n="thMetrics">Metrics</th>
+                  </tr>
+                </thead>
+                <tbody id="benchmarksTbody"></tbody>
+              </table>
+            </div>
+            <p class="table-note" data-i18n-html="benchNote">
+              <strong>Observation:</strong> Almost every benchmark reports binary task completion, yet few quantify efficiency, safety, or <em>cross-layer target feasibility</em>—the fraction of high-level commands that downstream control can physically realize. *Only mobile-manipulation-relevant tasks of HumanoidBench are considered; ManipArena is restricted to its mobile manipulation subset.
+            </p>
+          </div>
+
+          <div class="tab-panel" id="panel-industry">
+            <figure class="clean-figure" id="application-domains" style="margin-top:8px;">
+              <button type="button" class="clean-figure-frame figure-zoom" data-lightbox="assets/figs/application.webp?v=20261202" aria-labelledby="application-domains-caption">
+                <img src="assets/figs/application.webp?v=20261202" alt="Representative mobile manipulation demonstrations across everyday services, dynamic and open scenes, and professional work" loading="lazy" />
+              </button>
+              <figcaption id="application-domains-caption"><strong data-i18n="fig11Lbl">Fig. 11.</strong> <span data-i18n="fig11Cap">Representative mobile manipulation demonstrations across Everyday Services, Professional Work, and Dynamic &amp; Open Scenes.</span></figcaption>
+            </figure>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div class="pill-selector left" id="indSectorPills" style="margin:6px 0;"></div>
+              <div class="pill-selector left" id="indEvidencePills" style="margin:6px 0;"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="thDomain">Domain</th>
+                    <th data-i18n="thSystem">System</th>
+                    <th data-i18n="thEmb">Embodiment</th>
+                    <th data-i18n="thDemoTask">Demonstrated / Deployed Task</th>
+                    <th data-i18n="thReadiness">Readiness</th>
+                  </tr>
+                </thead>
+                <tbody id="industryTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== §5 PARADIGM SHIFTS & OPEN BOTTLENECKS ===== -->
+        <section class="article-section" id="frontiers">
+          <h2 data-i18n="s5Title">Paradigm Shifts and Open Bottlenecks</h2>
+          <p class="prose" data-i18n="s5Lead">
+            Four trends trace changes in mobility, action models, training data and long-horizon autonomy. Six open challenges connect these developments to deployment.
+          </p>
+
+          <div class="hairline-3col" id="shiftsStrip"></div>
+
+          <h3 data-i18n="s5BottlenecksTitle">Six Open Challenges</h3>
+          <div class="accordion-list" id="challengesAccordion"></div>
+        </section>
+
+        <!-- ===== §6 CITATION ===== -->
+        <section class="article-section" id="cite">
+          <div class="cite-head">
+            <h2 style="margin:0;" data-i18n="citeTitle">Citation</h2>
+            <button type="button" class="quiet-btn" id="btnCopySurveyBib" data-i18n="copyBib">Copy BibTeX</button>
+          </div>
+          <pre class="cite-pre" id="surveyBibtex">@article{coordination2026mobilemanip,
+  title   = {Mobile Manipulation: A Survey from a Coordination Perspective},
+  author  = {Author Names},
+  journal = {arXiv preprint arXiv:26XX.XXXXX},
+  year    = {2026},
+  note    = {Vision and Learning Laboratory}
+}</pre>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================== MINIMAL FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Mobile Manipulation: A Survey from a Coordination Perspective</span>
+      <span data-i18n="footerNote">Synced from Overleaf LaTeX &amp; BibTeX source</span>
+    </div>
+  </footer>
+
+  <button type="button" class="back-top" id="btnBackTop" data-i18n="backTop">↑ Top</button>
+
+  <!-- ===================== PAPER DETAIL MODAL ===================== -->
+  <div class="modal-backdrop" id="paperModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-x" id="btnClosePaperModal" aria-label="Close">×</button>
+      <div id="modalMetaTop" style="font-family:var(--mono);font-size:12px;color:var(--muted);padding-right:40px;margin-bottom:8px;"></div>
+      <h3 id="modalTitle" style="font-size:21px;font-weight:600;line-height:1.35;color:var(--ink);margin:0 0 6px;"></h3>
+      <p id="modalAuthors" style="font-size:13.5px;color:var(--muted);margin:0 0 18px;"></p>
+
+      <div id="modalTakeawayBox" style="background:var(--wash);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:14px;line-height:1.68;"></div>
+      <div id="modalMetaGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;font-size:13px;color:var(--ink-body);"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-family:var(--mono);font-size:11.5px;color:var(--faint);">BIBTEX</span>
+        <button type="button" class="quiet-btn" id="btnModalCopyBib">Copy BibTeX</button>
+      </div>
+      <pre class="cite-pre" id="modalBibtex" style="font-size:12px;padding:14px;white-space:pre-wrap;word-break:break-word;max-height:190px;overflow-y:auto;"></pre>
+
+      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
+        <a id="modalUrlLink" href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn primary">Open Paper ↗</a>
+        <button type="button" class="modal-action-btn" id="btnModalToggleSave">+ Save to Reading List</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FIGURE LIGHTBOX (WITH ZOOM) ===================== -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-dialog">
+      <div class="lb-head">
+        <div class="lb-cap" id="lightboxCap"></div>
+        <div class="lb-tools">
+          <button type="button" class="lb-btn" id="lbZoomOut" title="Zoom out">−</button>
+          <button type="button" class="lb-btn" id="lbZoomIn" title="Zoom in">+</button>
+          <button type="button" class="lb-btn" id="lbZoomFit" data-i18n="lbFit">Fit</button>
+          <button type="button" class="lb-btn" id="btnCloseLightbox">×</button>
+        </div>
+      </div>
+      <div class="lb-viewport">
+        <img id="lightboxImg" src="" alt="Expanded survey figure" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== READING LIST DRAWER ===================== -->
+  <div class="drawer-backdrop" id="readingDrawer">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h3 style="margin:0;font-size:18px;font-weight:600;color:var(--ink);" data-i18n="drawerTitle">Reading List</h3>
+          <span style="font-size:12.5px;color:var(--muted);" id="drawerSubtitle">0 saved papers</span>
+        </div>
+        <button type="button" class="modal-x" style="position:static;" id="btnCloseDrawer" aria-label="Close">×</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot">
+        <button type="button" class="modal-action-btn primary" style="flex:1;justify-content:center;" id="btnCopySavedBib" data-i18n="copySavedBib">Copy All BibTeX</button>
+        <button type="button" class="quiet-btn" id="btnDownloadSavedBib" data-i18n="downloadBib">.bib</button>
+        <button type="button" class="quiet-btn" id="btnClearSaved" data-i18n="clearSaved">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js?v=20261202-greeting"></script>
+</body>
+</html>
