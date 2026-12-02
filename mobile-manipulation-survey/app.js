@@ -1239,6 +1239,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const mascot = document.querySelector('.morphi-peek');
   const greetButton = document.getElementById('greetMorphi');
   const otherControls = 'a, button, input, select, textarea, label, summary, [contenteditable], [data-lightbox], #door-demo, .modal-backdrop, .drawer-backdrop';
+  const entrances = ['left', 'right', 'bottom'];
+  const lastPositions = new Map();
+  let entranceIndex = 0;
   let lastTap = null;
   document.addEventListener('click', event => {
     const onMascot = greetButton.contains(event.target);
@@ -1254,14 +1257,27 @@ document.addEventListener('DOMContentLoaded', () => {
       && Math.hypot(event.pageX - lastTap.x, event.pageY - lastTap.y) <= 24;
     if ((touch ? doubleTap : event.detail === 2) || (onMascot && event.detail === 0)) {
       lastTap = null;
+      const entrance = entrances[entranceIndex];
+      entranceIndex = (entranceIndex + 1) % entrances.length;
+      const previousPosition = lastPositions.get(entrance);
+      // Leave at least a fifth of the edge between visits to the same side.
+      const position = previousPosition === undefined
+        ? Math.random()
+        : (previousPosition + 0.2 + Math.random() * 0.6) % 1;
+      lastPositions.set(entrance, position);
+      mascot.dataset.entrance = entrance;
+      mascot.style.setProperty('--peek-position', position);
       mascot.hidden = false;
-      for (const animation of mascot.getAnimations({ subtree: true })) animation.currentTime = 0;
+      for (const animation of mascot.getAnimations({ subtree: true })) {
+        animation.currentTime = 0;
+        animation.play();
+      }
     } else {
       lastTap = touch ? { time: event.timeStamp, x: event.pageX, y: event.pageY } : null;
     }
   }, { capture: true });
   mascot.addEventListener('animationend', event => {
-    if (event.animationName === 'morphi-lean' || event.animationName === 'morphi-still') mascot.hidden = true;
+    if (event.target === mascot && !event.pseudoElement) mascot.hidden = true;
   });
 
   // Restore saved theme

@@ -309,26 +309,47 @@ html[data-theme="dark"] .cover-blueprint-bg {
 
 /* Twelve poses share a wheelbase anchor, so the head leads the entrance. */
 .morphi-peek {
-  --peek-duration: 6s;
+  --peek-duration: 2.5s;
+  --peek-motion: morphi-lean-left;
+  --peek-position: .5;
+  --peek-width: clamp(60px, min(10vw, 28vh), 124px);
+  --peek-top-margin: calc(var(--nav-h) + 16px);
+  --peek-bottom-margin: max(16px, env(safe-area-inset-bottom, 0px));
+  --peek-height: calc(var(--peek-width) * 12 / 7);
+  --peek-vertical-range: calc(100% - var(--peek-top-margin) - var(--peek-height) - var(--peek-bottom-margin));
   position: fixed;
   z-index: 20;
-  top: calc(var(--nav-h) + 100px);
+  top: calc(var(--peek-top-margin) + var(--peek-position) * max(0px, var(--peek-vertical-range)));
   left: 0;
-  width: clamp(94px, 8.5vw, 124px);
+  width: var(--peek-width);
   aspect-ratio: 7 / 12;
   pointer-events: none;
-  transform-origin: 48% 83%;
-  transform: translateX(-76%) rotate(34deg);
+  transform-origin: 50% 83%;
+}
+.morphi-peek[data-entrance="right"] {
+  --peek-motion: morphi-bounce-right;
+  right: 0;
+  left: auto;
+}
+.morphi-peek[data-entrance="bottom"] {
+  --peek-motion: morphi-pop-up;
+  --peek-left-margin: max(24px, env(safe-area-inset-left, 0px));
+  --peek-right-margin: max(24px, env(safe-area-inset-right, 0px));
+  --peek-horizontal-range: calc(100% - var(--peek-left-margin) - var(--peek-width) - var(--peek-right-margin));
+  top: auto;
+  bottom: 0;
+  left: calc(var(--peek-left-margin) + var(--peek-position) * max(0px, var(--peek-horizontal-range)));
 }
 .morphi-peek::before {
   content: "";
   display: block;
   height: 100%;
-  background: url("assets/morphi-peek.webp") 100% center / 1200% 100% no-repeat;
+  background: url("assets/morphi-peek-kino.webp") 100% center / 1200% 100% no-repeat;
 }
+.morphi-peek[data-entrance="right"]::before { transform: scaleX(-1); }
 @media (prefers-reduced-motion: no-preference) {
   .morphi-peek:not([hidden]) {
-    animation: morphi-lean var(--peek-duration) cubic-bezier(.42, 0, .22, 1) both;
+    animation: var(--peek-motion) var(--peek-duration) cubic-bezier(.25, .65, .35, 1) both;
   }
   .morphi-peek:not([hidden])::before {
     animation: morphi-greeting var(--peek-duration) steps(11, end) both;
@@ -341,20 +362,34 @@ html[data-theme="dark"] .cover-blueprint-bg {
   from { opacity: 1; }
   to { opacity: 0; }
 }
-@keyframes morphi-lean {
-  0%, 100% { transform: translate(-150%, 7px) rotate(4deg); }
-  18%, 24% { transform: translate(-101%, 3px) rotate(19deg); }
-  38%, 64% { transform: translate(-59%, -2px) rotate(36deg); }
-  72%, 80% { transform: translate(-76%, 0) rotate(34deg); }
+@keyframes morphi-lean-left {
+  0%, 100% { transform: translateX(-115%) rotate(4deg); }
+  18% { transform: translateX(-33%) rotate(28deg); }
+  31%, 72% { transform: translateX(-40%) rotate(22deg); }
+  85% { transform: translateX(-62%) rotate(14deg); }
+}
+@keyframes morphi-bounce-right {
+  0%, 100% { transform: translate(115%, 8px) rotate(-4deg); }
+  14% { transform: translate(27%, -10px) rotate(-18deg); }
+  23% { transform: translate(38%, 3px) rotate(-13deg); }
+  32%, 72% { transform: translate(32%, 0) rotate(-16deg); }
+  86% { transform: translate(58%, 2px) rotate(-10deg); }
+}
+@keyframes morphi-pop-up {
+  0%, 100% { transform: translateY(110%); }
+  14% { transform: translateY(8%) rotate(-7deg); }
+  25% { transform: translateY(32%) rotate(3deg); }
+  34%, 72% { transform: translateY(24%) rotate(0); }
+  84% { transform: translateY(48%); }
 }
 @keyframes morphi-greeting {
-  0%, 27% { background-position-x: 0%; }
-  42%, 64% { background-position-x: 100%; }
-  80%, 100% { background-position-x: 0%; }
+  0%, 16% { background-position-x: 0%; }
+  42%, 66% { background-position-x: 100%; }
+  86%, 100% { background-position-x: 0%; }
 }
 
 @media (max-width: 720px) {
-  .morphi-peek { top: calc(var(--nav-h) + 53px); width: clamp(40px, 12vw, 64px); }
+  .morphi-peek { --peek-width: clamp(44px, 14vw, 68px); }
   .cover-header .cover-display { padding-inline: 38px; }
 }
 
@@ -409,6 +444,12 @@ html[data-theme="dark"] .cover-blueprint-bg {
   letter-spacing: -0.025em;
   color: var(--ink);
   text-wrap: balance;
+}
+
+html[lang="en"] .cover-display-main {
+  font-family: 'Instrument Serif', var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.012em;
 }
 
 .cover-display-sub {
