@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261202-cover-navigation" />
+  <link rel="stylesheet" href="styles.css?v=20261202-dataset-bento" />
 </head>
 <body>
 
@@ -400,24 +400,12 @@
             </div>
           </div>
 
-          <h3 id="datasets" data-i18n="datasetsTitle">Public Datasets</h3>
-          <div class="pill-selector left" id="datasetSourcePills"></div>
-          <div class="table-wrap">
-            <table class="clean-table">
-              <thead>
-                <tr>
-                  <th data-i18n="thSource">Source</th>
-                  <th data-i18n="thDataset">Dataset</th>
-                  <th data-i18n="thEmbView">Embodiment / View</th>
-                  <th data-i18n="thTasks">Tasks</th>
-                  <th data-i18n="thSignals">Signals</th>
-                  <th data-i18n="thScale">Scale</th>
-                </tr>
-              </thead>
-              <tbody id="datasetsTbody"></tbody>
-            </table>
-          </div>
-          <p class="table-note" data-i18n-html="datasetsNote">
+          <h3 id="datasets" class="dataset-title">
+            <span data-i18n="datasetsTitle">Public Datasets</span>
+            <span id="datasetCount" class="dataset-count"></span>
+          </h3>
+          <div id="datasetGroups" class="dataset-groups"></div>
+          <p class="table-note dataset-note" data-i18n-html="datasetsNote">
             <strong>Legend:</strong> <em>ego+exo</em> = synchronized egocentric and external views; W2 = wheeled dual-arm robot; M = measured state; C = control command; Base ✓/✗/? = separate base-velocity command present/absent/unverified; cam-h sums hours across cameras.
           </p>
         </section>
@@ -616,6 +604,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261202-cover-navigation"></script>
+  <script src="app.js?v=20261202-dataset-bento"></script>
 </body>
 </html>

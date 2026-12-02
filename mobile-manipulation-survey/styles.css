@@ -78,6 +78,8 @@
   --radius-sm: 7px;
   --radius-md: 11px;
   --radius-lg: 14px;
+  --hover-duration: 180ms;
+  --hover-ease: cubic-bezier(.2, .75, .3, 1);
 }
 
 :root[lang="en"] {
@@ -1230,6 +1232,202 @@ html[data-theme="dark"] .clean-figure-frame {
   max-width: 78ch;
 }
 .table-note strong { color: var(--ink); }
+
+/* ---------- Public datasets ---------- */
+.dataset-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 12px;
+}
+.dataset-count {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.dataset-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.dataset-card {
+  --dataset-tone: #5672d2;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 84px;
+  padding: 13px 14px;
+  border: 1px solid color-mix(in srgb, var(--dataset-tone) 22%, var(--line));
+  border-radius: var(--radius-md);
+  background: linear-gradient(118deg, color-mix(in srgb, var(--dataset-tone) 12%, var(--surface)), var(--surface) 94%);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: var(--site-pointer, pointer);
+}
+.dataset-card[data-source="Human Videos"] { --dataset-tone: #496fca; }
+.dataset-card[data-source="Sensorized Demonstrations"] { --dataset-tone: #7654b8; }
+.dataset-card[data-source="Robot Teleoperation"] { --dataset-tone: #207f77; }
+.dataset-card[data-source="Simulation Data"] { --dataset-tone: #b47733; }
+.dataset-card::before,
+.dataset-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.dataset-card::before {
+  z-index: 1;
+  padding: 1.5px;
+  background: radial-gradient(135px circle at var(--spot-x) var(--spot-y), var(--dataset-tone), transparent 78%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+}
+.dataset-card::after {
+  z-index: -1;
+  background: radial-gradient(circle, var(--dataset-tone) 1px, transparent 1.35px) 0 0 / 11px 11px;
+  mask-image: linear-gradient(102deg, transparent 52%, #000 100%);
+  opacity: .2;
+}
+.dataset-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.dataset-card[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--dataset-tone) 74%, var(--line));
+}
+.dataset-card-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--dataset-tone) 16%, var(--surface));
+  color: color-mix(in srgb, var(--dataset-tone) 62%, var(--ink));
+}
+.dataset-card-copy { display: grid; gap: 2px; }
+.dataset-card-name { font-size: 15px; font-weight: 650; line-height: 1.25; }
+.dataset-card-hint { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.dataset-card-chevron {
+  width: 7px;
+  height: 7px;
+  margin-inline: 1px 2px;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: translateY(-2px) rotate(45deg);
+}
+.dataset-card[aria-expanded="true"] .dataset-card-chevron { transform: translateY(2px) rotate(225deg); }
+.dataset-group-count {
+  min-width: 2em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dataset-tone) 12%, var(--surface));
+  color: var(--ink-body);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.dataset-card-ripple {
+  position: absolute;
+  z-index: -1;
+  left: var(--ripple-x, 50%);
+  top: var(--ripple-y, 50%);
+  width: var(--ripple-size, 0px);
+  aspect-ratio: 1;
+  border: 2px solid var(--dataset-tone);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dataset-tone) 22%, transparent);
+  translate: -50% -50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.dataset-panel {
+  margin-top: 10px;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dataset-card,
+  .dataset-card::before,
+  .dataset-card-icon,
+  .dataset-card-chevron {
+    transition: transform var(--hover-duration) var(--hover-ease), opacity var(--hover-duration) ease,
+      box-shadow var(--hover-duration) ease, border-color var(--hover-duration) ease;
+  }
+  .dataset-panel:not([hidden]) { animation: dataset-panel-reveal 200ms var(--hover-ease) both; }
+  @keyframes dataset-panel-reveal {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .dataset-card:hover::before { opacity: 1; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .dataset-card:hover { transform: translateY(-2px); box-shadow: 0 5px 16px color-mix(in srgb, var(--dataset-tone) 14%, transparent); }
+  .dataset-card:hover .dataset-card-icon { transform: scale(1.08); }
+}
+.dataset-card:focus-visible::before { opacity: 1; }
+@media (max-width: 560px) {
+  .dataset-card-grid { grid-template-columns: minmax(0, 1fr); }
+  .dataset-card { min-height: 66px; padding-block: 9px; }
+}
+.dataset-list {
+  margin: 0;
+  padding: 0 10px;
+  list-style: none;
+}
+.dataset-list > li { padding: 7px 0; }
+.dataset-list > li + li { border-top: 1px solid var(--line); }
+.dataset-row-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1px 14px;
+  line-height: 1.45;
+}
+.dataset-row-heading a { color: var(--accent-ink); }
+.dataset-row-heading a span { display: inline-block; }
+.dataset-row-heading a:hover,
+.dataset-row-heading a:focus-visible { text-decoration: underline; }
+.dataset-scale { color: var(--ink-body); font-size: 13px; }
+.dataset-meta {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.dataset-groups:not(:has(.dataset-panel:not([hidden]))) + .dataset-note { display: none; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(#greetMorphi, .saved-btn, .lang-pill button, .icon-circle-btn, .sel-btn, .quiet-btn, .text-act, .back-top, .modal-x, .lb-btn, .toc-list a, .dataset-row-heading a span) {
+    transition: translate var(--hover-duration) var(--hover-ease), color var(--hover-duration) ease,
+      background-color var(--hover-duration) ease, border-color var(--hover-duration) ease, opacity var(--hover-duration) ease;
+  }
+  :is(#greetMorphi, .saved-btn, .lang-pill button, .icon-circle-btn, .sel-btn, .quiet-btn, .text-act, .back-top, .modal-x, .lb-btn):hover:not(:disabled) {
+    translate: 0 -2px;
+  }
+  .toc-list a:hover { translate: 2px 0; }
+  .dataset-row-heading a:hover span { translate: 2px -2px; }
+  .acc-plus {
+    transition: transform var(--hover-duration) var(--hover-ease), scale var(--hover-duration) var(--hover-ease), color var(--hover-duration) ease;
+  }
+  .acc-trigger:hover .acc-plus { scale: 1.12; color: var(--accent-ink); }
+}
 
 /* ---------- Interactive + Accordions for Open Bottlenecks (Reference Style) ---------- */
 .accordion-list {

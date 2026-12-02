@@ -15,7 +15,7 @@ const state = {
   simT: 1.0,
   simAnimId: null,
   lbScale: 1,
-  dsFilter: 'ALL',
+  openDatasetSource: null,
   benchEmbFilter: 'ALL',
   indSectorFilter: 'ALL',
   indEvFilter: 'ALL',
@@ -102,13 +102,14 @@ const I18N = {
     d3Head: 'Commands ≠ States',
     d3Body: 'Wheel slip and latency separate commanded velocities from measured motion—recording both is critical for closed-loop coordination.',
     datasetsTitle: 'Public Datasets',
+    datasetCount: count => `${count} ${count === 1 ? 'dataset' : 'datasets'}`,
+    datasetSources: {
+      'Human Videos': { hint: 'Human–object interaction' },
+      'Sensorized Demonstrations': { hint: 'Handheld sensors · Gripper pose' },
+      'Robot Teleoperation': { hint: 'Joint state · Base commands' },
+      'Simulation Data': { hint: 'Simulated states · Expert trajectories' },
+    },
     datasetsNote: '<strong>Legend:</strong> <em>ego+exo</em> = synchronized egocentric and external views; W2 = wheeled dual-arm robot; M = measured state; C = control command; Base ✓/✗/? = separate base-velocity command present/absent/unverified; cam-h sums hours across cameras.',
-    thSource: 'Source',
-    thDataset: 'Dataset',
-    thEmbView: 'Embodiment / View',
-    thTasks: 'Tasks',
-    thSignals: 'Signals',
-    thScale: 'Scale',
     s4Title: 'Benchmarks and Real-World Progress',
     s4Lead: 'High aggregate task success on “drive, stop, grasp” benchmarks does not isolate whether base–arm coordination actually helped. Compare benchmark evaluation coverage alongside real-world deployments across homes, logistics, manufacturing, and dynamic sports.',
     tabBench: 'Evaluation Benchmarks',
@@ -235,13 +236,14 @@ const I18N = {
     d3Head: '下发指令 ≠ 实测状态',
     d3Body: '轮底盘打滑与响应延迟使下发速度指令不同于实测运动，同时记录两者是学习闭环协调的前提。',
     datasetsTitle: '公开数据集',
+    datasetCount: count => `${count} 个数据集`,
+    datasetSources: {
+      'Human Videos': { label: '人类视频', hint: '人与物体的交互' },
+      'Sensorized Demonstrations': { label: '传感器示范', hint: '手持传感器 · 夹爪位姿' },
+      'Robot Teleoperation': { label: '机器人遥操作', hint: '关节状态 · 底盘指令' },
+      'Simulation Data': { label: '仿真数据', hint: '仿真状态 · 专家轨迹' },
+    },
     datasetsNote: '<strong>图例说明：</strong><em>ego+exo</em> = 同步第一人称与外部视角；W2 = 轮式双臂机器人；M = 实测状态；C = 控制指令；Base ✓/✗/? = 是否包含独立底盘速度指令（有 / 无 / 未核实）；cam-h 为多相机累计时长。',
-    thSource: '采集来源',
-    thDataset: '数据集',
-    thEmbView: '本体 / 视角',
-    thTasks: '任务场景',
-    thSignals: '观测与监督信号',
-    thScale: '规模',
     s4Title: '基准评测与真实世界进展',
     s4Lead: '在“走过去、停下、再抓”任务上取得高成功率，并不能证明系统真正学会了车臂协调。下方对比现有评测基准的能力覆盖，以及真实世界落地进展。',
     tabBench: '评测基准覆盖',
@@ -958,29 +960,101 @@ function renderStacks() {
 }
 
 /* ---------- §3 & §4 Tables ---------- */
-function renderDatasetsTable() {
-  const isZh = CURRENT_LANG === 'zh';
-  const sources = ['ALL', ...Array.from(new Set(TABLES.datasets.map(d => d.source)))];
-  const wrap = document.getElementById('datasetSourcePills');
-  wrap.innerHTML = sources.map(s =>
-    `<button type="button" class="sel-btn ${state.dsFilter === s ? 'active' : ''}" data-ds="${esc(s)}">${esc(s === 'ALL' ? (isZh ? '全部来源' : 'All') : s)}</button>`
-  ).join('');
-  wrap.querySelectorAll('.sel-btn').forEach(b => b.addEventListener('click', () => {
-    state.dsFilter = b.dataset.ds;
-    renderDatasetsTable();
-  }));
+const datasetSourceIcons = {
+  'Human Videos': '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+  'Sensorized Demonstrations': '<path d="M9 3v5l3 3 3-3V3M12 11v6m-5 4h10"/><path d="M5 4v4l2 2m12-6v4l-2 2"/>',
+  'Robot Teleoperation': '<rect x="3" y="7" width="18" height="11" rx="4"/><path d="M7 12.5h4m-2-2v4m6-3h.01m3 2h.01"/>',
+  'Simulation Data': '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm-8 4.5 8 4.5 8-4.5M12 12v9"/>',
+};
 
-  const rows = state.dsFilter === 'ALL' ? TABLES.datasets : TABLES.datasets.filter(d => d.source === state.dsFilter);
-  document.getElementById('datasetsTbody').innerHTML = rows.map(d => `
-    <tr>
-      <td style="white-space:nowrap;color:var(--muted);font-size:12.5px;">${esc(d.source)}</td>
-      <td style="white-space:nowrap;">${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer" style="font-weight:600;">${esc(d.name)}&nbsp;↗</a>` : `<strong>${esc(d.name)}</strong>`}</td>
-      <td>${esc(d.embodiment)}</td>
-      <td>${esc(d.tasks)}</td>
-      <td>${esc(d.signals)}</td>
-      <td style="font-family:var(--mono);font-size:12px;">${esc(d.scale)}</td>
-    </tr>
+function renderDatasetGroups() {
+  const { datasetCount, datasetSources } = I18N[CURRENT_LANG];
+  const container = document.getElementById('datasetGroups');
+  const groups = new Map();
+  for (const dataset of TABLES.datasets) {
+    if (!groups.has(dataset.source)) groups.set(dataset.source, []);
+    groups.get(dataset.source).push(dataset);
+  }
+
+  document.getElementById('datasetCount').textContent = TABLES.datasets.length ? datasetCount(TABLES.datasets.length) : '';
+  const entries = [...groups];
+  const cards = entries.map(([source, datasets], index) => {
+    const { label = source, hint } = datasetSources[source] ?? {};
+    const icon = datasetSourceIcons[source] ?? datasetSourceIcons['Simulation Data'];
+    return `
+      <button id="dataset-card-${index}" class="dataset-card" type="button" data-source="${esc(source)}"
+              aria-expanded="false" aria-controls="dataset-panel-${index}">
+        <span class="dataset-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icon}</svg>
+        </span>
+        <span class="dataset-card-copy">
+          <span class="dataset-card-name">${esc(label)}</span>
+          ${hint ? `<span class="dataset-card-hint">${esc(hint)}</span>` : ''}
+        </span>
+        <span class="dataset-group-count">${datasets.length}</span>
+        <span class="dataset-card-chevron" aria-hidden="true"></span>
+        <span class="dataset-card-ripple" aria-hidden="true"></span>
+      </button>`;
+  }).join('');
+  const panels = entries.map(([, datasets], index) => `
+    <div id="dataset-panel-${index}" class="dataset-panel" role="region" aria-labelledby="dataset-card-${index}" hidden>
+      <ul class="dataset-list" role="list">${datasets.map(d => `
+        <li>
+          <div class="dataset-row-heading">
+            <strong>${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.name)} <span aria-hidden="true">↗</span></a>` : esc(d.name)}</strong>
+            <span class="dataset-scale">${esc(d.scale)}</span>
+          </div>
+          <p class="dataset-meta">${[d.embodiment, d.tasks, d.signals].filter(Boolean).map(esc).join(' · ')}</p>
+        </li>`).join('')}
+      </ul>
+    </div>
   `).join('');
+  container.innerHTML = `<div class="dataset-card-grid">${cards}</div>${panels}`;
+  updateDatasetSelection(container);
+}
+
+function updateDatasetSelection(container) {
+  container.querySelectorAll('.dataset-card').forEach(card => {
+    const expanded = card.dataset.source === state.openDatasetSource;
+    card.setAttribute('aria-expanded', String(expanded));
+    document.getElementById(card.getAttribute('aria-controls')).hidden = !expanded;
+  });
+}
+
+function initDatasetCards() {
+  const container = document.getElementById('datasetGroups');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  container.addEventListener('pointermove', event => {
+    const card = event.target.closest('.dataset-card');
+    if (!card || event.pointerType === 'touch' || reduceMotion.matches) return;
+    const { left, top } = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', `${event.clientX - left}px`);
+    card.style.setProperty('--spot-y', `${event.clientY - top}px`);
+  });
+
+  container.addEventListener('click', event => {
+    const card = event.target.closest('.dataset-card');
+    if (!card) return;
+    const { source } = card.dataset;
+    state.openDatasetSource = state.openDatasetSource === source ? null : source;
+    updateDatasetSelection(container);
+
+    if (reduceMotion.matches) return;
+    const ripple = card.querySelector('.dataset-card-ripple');
+    const { left, top, width, height } = card.getBoundingClientRect();
+    const x = event.detail ? event.clientX - left : width / 2;
+    const y = event.detail ? event.clientY - top : height / 2;
+    const diameter = 2 * Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
+    ripple.style.setProperty('--ripple-x', `${x}px`);
+    ripple.style.setProperty('--ripple-y', `${y}px`);
+    ripple.style.setProperty('--ripple-size', `${diameter}px`);
+    for (const animation of ripple.getAnimations()) animation.cancel();
+    ripple.animate([
+      { opacity: .5, scale: .05 },
+      { opacity: 0, scale: 1 },
+    ], { duration: 480, easing: 'cubic-bezier(.18,.72,.25,1)' });
+  });
 }
 
 function covDot(val) {
@@ -1233,7 +1307,7 @@ function applyLanguage(lang) {
   renderScenarios();
   renderStacks();
   renderFrontiers();
-  renderDatasetsTable();
+  renderDatasetGroups();
   renderBenchmarksTable();
   renderIndustryTable();
   updateSavedUI();
@@ -1257,7 +1331,7 @@ async function init() {
     renderScenarios();
     renderStacks();
     renderFrontiers();
-    renderDatasetsTable();
+    renderDatasetGroups();
     renderBenchmarksTable();
     renderIndustryTable();
     updateSavedUI();
@@ -1268,6 +1342,7 @@ async function init() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initDatasetCards();
   const mascot = document.querySelector('.morphi-peek');
   const greetButton = document.getElementById('greetMorphi');
   const otherControls = 'a, button, input, select, textarea, label, summary, [contenteditable], [data-lightbox], #door-demo, .modal-backdrop, .drawer-backdrop';
