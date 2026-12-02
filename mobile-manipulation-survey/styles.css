@@ -131,8 +131,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: 17px;
+  line-height: 1.7;
   color: var(--ink-body);
   background: var(--bg);
   transition: background 0.2s ease, color 0.2s ease;
@@ -638,7 +638,7 @@ html[lang="zh-CN"] .cover-display-sub {
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none !important;
   cursor: var(--site-pointer, pointer);
@@ -746,7 +746,7 @@ html[lang="zh-CN"] .cover-display-sub {
 .toc-list a {
   display: block;
   padding: 6px 10px 6px 12px;
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--muted);
   border-left: 2px solid transparent;
@@ -765,8 +765,8 @@ html[lang="zh-CN"] .cover-display-sub {
 }
 .toc-list .toc-sub {
   padding-left: 22px;
-  font-size: 12px;
-  color: var(--faint);
+  font-size: 13px;
+  color: var(--muted);
 }
 .toc-list .toc-sub.active {
   color: var(--accent-ink);
@@ -820,17 +820,14 @@ html[lang="zh-CN"] .cover-display-sub {
 }
 
 .prose {
-  max-width: 72ch;
-  font-size: 15px;
-  line-height: 1.85;
+  max-width: 70ch;
+  font-size: 18px;
+  line-height: 1.7;
   color: var(--ink-body);
   margin: 0 0 22px;
 }
 html[lang="zh-CN"] .article-section :is(h2, h3) {
   letter-spacing: 0;
-}
-html[lang="zh-CN"] .prose {
-  font-size: 16px;
 }
 .prose strong {
   color: var(--ink);
@@ -869,8 +866,8 @@ html[data-theme="dark"] .clean-figure-frame {
 }
 .clean-figure figcaption {
   margin-top: 12px;
-  font-size: 12.5px;
-  line-height: 1.75;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--muted);
   text-align: center;
   max-width: 78ch;
@@ -898,7 +895,7 @@ html[data-theme="dark"] .clean-figure-frame {
   background: transparent;
   padding: 7px 14px;
   border-radius: 999px;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--muted);
   cursor: var(--site-pointer, pointer);
@@ -946,7 +943,7 @@ html[data-theme="dark"] .clean-figure-frame {
   display: block;
 }
 .exhibit-bubble {
-  font-size: 13.8px;
+  font-size: 16px;
   line-height: 1.6;
   color: var(--ink-body);
 }
@@ -1000,7 +997,7 @@ html[data-theme="dark"] .clean-figure-frame {
 .dot-s0 { background: var(--s0); }
 
 .layer-title-sm {
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -1013,12 +1010,12 @@ html[data-theme="dark"] .clean-figure-frame {
 
 .layer-body-col p {
   margin: 0 0 8px;
-  font-size: 14.2px;
+  font-size: 16px;
   line-height: 1.72;
   color: var(--ink-body);
 }
 .layer-mech-line {
-  font-size: 12.8px;
+  font-size: 14px;
   color: var(--muted);
   margin-bottom: 8px;
 }
@@ -1089,7 +1086,7 @@ html[data-theme="dark"] .clean-figure-frame {
   margin: 0;
 }
 .stack-lead {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.72;
   color: var(--ink-body);
   margin: 0;
@@ -1114,7 +1111,7 @@ html[data-theme="dark"] .clean-figure-frame {
 }
 .stack-point p {
   margin: 0;
-  font-size: 13.8px;
+  font-size: 16px;
   line-height: 1.68;
   color: var(--ink-body);
 }
@@ -1141,14 +1138,14 @@ html[data-theme="dark"] .clean-figure-frame {
   padding: 12px 14px;
 }
 .trend-subcard-title {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--ink);
   margin-bottom: 4px;
 }
 .trend-subcard p {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.62;
   color: var(--muted);
 }
@@ -1181,13 +1178,13 @@ html[data-theme="dark"] .clean-figure-frame {
   background: var(--accent);
 }
 .h-col h4 {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--ink);
   margin: 0 0 6px;
 }
 .h-col p {
-  font-size: 13.5px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--muted);
   margin: 0;
@@ -1195,13 +1192,13 @@ html[data-theme="dark"] .clean-figure-frame {
 
 /* Paradigm Shift From->To styling inside hairline-3col */
 .shift-from-txt {
-  font-size: 13px;
-  color: var(--faint);
+  font-size: 14px;
+  color: var(--muted);
   text-decoration: line-through;
   margin-bottom: 5px;
 }
 .shift-to-txt {
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.45;
   color: var(--ink);
@@ -1239,13 +1236,13 @@ html[data-theme="dark"] .clean-figure-frame {
 .clean-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 15px;
   text-align: left;
 }
 .clean-table thead th {
   background: var(--wash);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   padding: 11px 14px;
   border-top: 1px solid var(--line);
@@ -1377,8 +1374,8 @@ html[data-theme="dark"] .clean-figure-frame {
   color: color-mix(in srgb, var(--dataset-tone) 62%, var(--ink));
 }
 .dataset-card-copy { display: grid; gap: 2px; }
-.dataset-card-name { font-size: 15px; font-weight: 650; line-height: 1.25; }
-.dataset-card-hint { color: var(--muted); font-size: 12px; line-height: 1.4; }
+.dataset-card-name { font-size: 16px; font-weight: 650; line-height: 1.25; }
+.dataset-card-hint { color: var(--muted); font-size: 14px; line-height: 1.4; }
 .dataset-card-chevron {
   width: 7px;
   height: 7px;
@@ -1465,11 +1462,11 @@ html[data-theme="dark"] .clean-figure-frame {
 .dataset-row-heading a span { display: inline-block; }
 .dataset-row-heading a:hover,
 .dataset-row-heading a:focus-visible { text-decoration: underline; }
-.dataset-scale { color: var(--ink-body); font-size: 13px; }
+.dataset-scale { color: var(--ink-body); font-size: 15px; }
 .dataset-meta {
   margin: 2px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
@@ -1536,7 +1533,7 @@ html[data-theme="dark"] .clean-figure-frame {
   line-height: 1.4;
 }
 .acc-sub {
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--muted);
 }
 .acc-plus {
@@ -1585,7 +1582,7 @@ html[data-theme="dark"] .clean-figure-frame {
 .lbl-gap { color: var(--warn); }
 .acc-contrast p {
   margin: 0;
-  font-size: 13.8px;
+  font-size: 16px;
   line-height: 1.68;
   color: var(--ink-body);
 }
@@ -1593,7 +1590,7 @@ html[data-theme="dark"] .clean-figure-frame {
   background: var(--wash);
   border-radius: var(--radius-sm);
   padding: 11px 14px;
-  font-size: 13.8px;
+  font-size: 16px;
   color: var(--ink);
   margin-bottom: 12px;
 }
@@ -1901,6 +1898,7 @@ html[data-theme="dark"] .clean-figure-frame {
   .monograph-cover { padding: 20px 0 36px; }
   .cover-dossier-bar { margin-bottom: 24px; font-size: 10px; }
   .article-section { padding: 48px 0; }
+  .prose { font-size: 17px; }
   .layer-row { grid-template-columns: 1fr; gap: 8px; }
   .hairline-3col, .hairline-4col, .acc-contrast { grid-template-columns: 1fr; gap: 18px; }
   .acc-body { padding-left: 12px; }

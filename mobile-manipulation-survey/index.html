@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261202-morphi-hint" />
+  <link rel="stylesheet" href="styles.css?v=20261202-reading" />
 </head>
 <body>
 
@@ -124,14 +124,14 @@
 
         <section class="article-section" id="abstract">
           <h2 data-i18n="btnAbstract">Abstract</h2>
-          <p class="prose" data-i18n="abstractBody">When robots move beyond fixed workspaces, their position and body configuration shape what they can see, reach, and manipulate, while contact and geometry constrain how they can move. This survey organizes that coordination into three functional layers: task planning (S2), action generation (S1), and feedback control (S0). It compares how systems share these responsibilities, how representations and training data support coordination and transfer across embodiments, and what benchmarks and real deployments reveal about the gap between demonstrated skills and sustained operation.</p>
+          <p class="prose" data-i18n="abstractBody">How do robots coordinate movement and manipulation? This survey traces three layers: task planning (S2), action generation (S1), and feedback control (S0). It examines how representations and training data support coordination and transfer across robots, and what benchmarks and real deployments reveal about the gap between skill demonstrations and sustained operation.</p>
         </section>
 
         <!-- ===== §1 PERSPECTIVE ===== -->
         <section class="article-section" id="perspective">
           <h2 data-i18n="s1Title">Why Coordination Is the Core Problem</h2>
           <p class="prose" data-i18n-html="s1P1">
-            In fixed-base manipulation, the workspace is static; in “move-then-manipulate” pipelines, a locally valid base pose often becomes an obstruction the moment a door swings or a contact force shifts balance. Because mobility and manipulation share a single kinematic chain, every base displacement simultaneously alters <strong>camera viewpoints, arm reachability, and physical stability</strong>.
+            A good place to stop can become an obstacle when a door swings open. Because the base and arm share a kinematic chain, moving the base changes <strong>camera viewpoints, arm reach, and stability</strong>. Contact forces and surrounding geometry also constrain the robot’s next move.
           </p>
 
           <!-- Interactive Door-Opening Kinematic Demo -->
@@ -215,21 +215,21 @@
           </div>
 
           <p class="prose" style="margin-top:28px;" data-i18n-html="s1P2">
-            Rather than fragmenting the field by hardware platform (wheeled vs. quadrupedal vs. humanoid), this survey organizes mobile manipulation around three interconnected guiding questions:
+            Three questions apply across wheeled, quadrupedal, and humanoid robots.
           </p>
 
           <div class="hairline-3col">
             <div class="h-col">
-              <h4 data-i18n="q1Head">1. How is coordination achieved?</h4>
-              <p data-i18n="q1Body">Distinguishing task planning (S2), action generation (S1), and feedback control (S0)—and how layer boundaries shift under the two-sided squeeze on S1.</p>
+              <h4 data-i18n="q1Head">How do the layers coordinate?</h4>
+              <p data-i18n="q1Body">How planning, policies, and control share responsibility.</p>
             </div>
             <div class="h-col">
-              <h4 data-i18n="q2Head">2. How do frames &amp; data support it?</h4>
-              <p data-i18n="q2Body">Aligning dynamic viewpoints, coordinate frames ({W}/{B}/{E}/{O}), heterogeneous action encodings, and multi-source robot/human datasets.</p>
+              <h4 data-i18n="q2Head">How do robots learn coordination?</h4>
+              <p data-i18n="q2Body">How coordinate frames, action encodings, and training data align.</p>
             </div>
             <div class="h-col">
-              <h4 data-i18n="q3Head">3. How is it evaluated &amp; deployed?</h4>
-              <p data-i18n="q3Body">Looking past binary task success to isolate coordination quality across simulation benchmarks and real-world industry deployments.</p>
+              <h4 data-i18n="q3Head">How is coordination measured?</h4>
+              <p data-i18n="q3Body">What benchmarks and real deployments reveal beyond task success.</p>
             </div>
           </div>
         </section>
@@ -239,7 +239,7 @@
           <h2 data-i18n="s2Title">System Framework: S2, S1, and S0</h2>
           <h3 id="framework-timeline" data-i18n="s2TimelineTitle">Evolution by Coordination Layer</h3>
           <p class="prose" data-i18n="s2TimelineLead">
-            Rather than replacing one another, explicit optimization, learned policies, foundation models, and whole-body controllers address mobility–manipulation coupling through complementary mechanisms.
+            Optimization, learned policies, foundation models, and whole-body control tackle different parts of coordination.
           </p>
 
           <figure class="clean-figure">
@@ -254,7 +254,7 @@
 
           <h3 id="framework-mechanisms" data-i18n="s2Mechanisms">Coordination Mechanisms</h3>
           <p class="prose" data-i18n-html="s2Lead">
-            A manipulation requirement enters decision-making at three distinct timescales. Select an everyday task below to trace how <strong>S2</strong> (planning), <strong>S1</strong> (action generation), and <strong>S0</strong> (feedback control) divide responsibility.
+            Choose a task to see how <strong>S2</strong>, <strong>S1</strong>, and <strong>S0</strong> share the work at different timescales.
           </p>
 
           <div class="pill-selector" id="scenarioTabs" role="tablist"></div>
@@ -269,9 +269,9 @@
             <figcaption id="coordination-mechanisms-caption"><strong data-i18n="fig3Lbl">Fig. 3.</strong> <span data-i18n="fig3Cap">Three rows pair each coordination decision with methods that implement it. S2 can send a subtask to S1 or an action directly to S0. S1 can send S0 a motion reference.</span></figcaption>
           </figure>
 
-          <h3 id="framework-stacks" data-i18n="s2StacksTitle">Redrawing the Boundaries of Coordination: Emerging Trends across S2, S1, and S0</h3>
+          <h3 id="framework-stacks" data-i18n="s2StacksTitle">How the Roles of S2, S1, and S0 Are Shifting</h3>
           <p class="prose" data-i18n="s2StacksLead">
-            In contemporary systems, the boundaries among S2, S1, and S0 are no longer static. Agentic VLMs (S2) push high-level reasoning downward into execution, while whole-body trackers and compliant controllers (S0) expand upward—squeezing the learned policy layer (S1) from both ends. Explore the two central questions framing this shift below.
+            Vision-language agents (S2) take on more execution, while whole-body tracking and compliant control (S0) absorb some of the coordination handled by learned policies (S1).
           </p>
 
           <figure class="clean-figure" id="boundary-squeeze">
@@ -290,7 +290,7 @@
         <section class="article-section" id="representations">
           <h2 data-i18n="s3Title">Representations and Data Foundations</h2>
           <p class="prose" data-i18n="s3Lead">
-            When the robot base moves, onboard camera views shift, reference frames rotate, and fixed-arm datasets lose alignment. Explore the four core design layers that make coordinated learning physically consistent.
+            A moving base shifts camera views and coordinate frames, complicating reuse of fixed-base demonstrations.
           </p>
 
           <div class="pill-selector" id="reprTabs" role="tablist">
@@ -416,7 +416,7 @@
         <section class="article-section" id="evaluation">
           <h2 data-i18n="s4Title">Benchmarks and Real-World Progress</h2>
           <p class="prose" data-i18n="s4Lead">
-            High aggregate task success on “drive, stop, grasp” benchmarks does not isolate whether base–arm coordination actually helped. Compare benchmark evaluation coverage alongside real-world deployments across homes, logistics, manufacturing, and dynamic sports.
+            A robot can succeed at “drive, stop, grasp” with the base and arm working in sequence. Which benchmarks and deployments reveal the contribution of coordination?
           </p>
 
           <div class="pill-selector" id="evalTabs" role="tablist">
@@ -498,10 +498,6 @@
         <!-- ===== §5 PARADIGM SHIFTS & OPEN BOTTLENECKS ===== -->
         <section class="article-section" id="frontiers">
           <h2 data-i18n="s5Title">Paradigm Shifts and Open Bottlenecks</h2>
-          <p class="prose" data-i18n="s5Lead">
-            Four trends trace changes in mobility, action models, training data and long-horizon autonomy. Six open challenges connect these developments to deployment.
-          </p>
-
           <div class="hairline-3col" id="shiftsStrip"></div>
 
           <h3 data-i18n="s5BottlenecksTitle">Six Open Challenges</h3>
@@ -510,7 +506,7 @@
 
         <section class="article-section" id="conclusion">
           <h2 data-i18n="conclusionTitle">Conclusion</h2>
-          <p class="prose" data-i18n="conclusionBody">Effective coordination depends on how task planning, action generation, and feedback control handle the dependencies between moving and manipulating. The right configuration varies with the task, the robot, and the available control interfaces. To move from isolated skills to sustained operation, the survey identifies four priorities: coordination across layers, knowledge transfer across data sources and robot embodiments, consistent spatial and temporal representations, and evaluation that measures the contribution of coordination beyond overall task success.</p>
+          <p class="prose" data-i18n="conclusionBody">Coordination depends on the task, robot, and control interfaces. Sustained operation calls for four priorities: coordination across layers, transfer across data sources and robots, consistent spatial and temporal representations, and evaluation that isolates the contribution of coordination.</p>
         </section>
 
         <section class="article-section" id="cite">
@@ -606,6 +602,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261202-morphi-hint-loop"></script>
+  <script src="app.js?v=20261202-reading"></script>
 </body>
 </html>
