@@ -222,26 +222,6 @@ img {
 }
 
 
-.saved-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 5px 11px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--muted);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.saved-btn:hover, .saved-btn.has-items {
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  background: var(--accent-soft);
-}
-
 /* Sliding Language Switch (reference-inspired) */
 .lang-pill {
   position: relative;
@@ -477,8 +457,29 @@ html[data-theme="dark"] .cover-blueprint-bg {
 
 html[lang="en"] .cover-display-main {
   font-family: 'Instrument Serif', var(--serif);
+  font-size: clamp(47px, 8.25vw, 110px);
   font-weight: 400;
   letter-spacing: -0.012em;
+}
+
+@media screen and (forced-colors: none) {
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    html[lang="en"] .cover-display-main {
+      --title-spectrum: #ad264d, #995006 19%, #34713f 38%, #176c79 55%, #3c53a7 76%, #803889;
+      background-image: linear-gradient(98deg, var(--title-spectrum));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    html[lang="en"][data-theme="dark"] .cover-display-main {
+      --title-spectrum: #ff8bac, #ffbd71 19%, #a4df88 38%, #70dbdf 55%, #9babff 76%, #e7a2f5;
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  html[lang="en"] .cover-header .cover-display { padding-inline: clamp(12px, 4vw, 24px); }
 }
 
 .cover-display-sub {
@@ -491,6 +492,9 @@ html[lang="en"] .cover-display-main {
   color: var(--s1);
   text-wrap: balance;
 }
+
+html[lang="en"] .cover-display-sub { font-size: clamp(21px, 2.65vw, 33px); }
+
 html[lang="zh-CN"] .cover-display-main {
   font-family: var(--font);
   font-weight: 600;
@@ -1647,5 +1651,4 @@ html[data-theme="dark"] .clean-figure-frame {
   .brand { gap: 6px; font-size: 14px; line-height: 1.2; }
   .brand-icon { width: 28px; height: auto; }
   .lang-pill { width: 72px; }
-  .saved-btn { padding-inline: 7px; }
 }

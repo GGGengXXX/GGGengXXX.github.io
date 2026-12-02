@@ -1158,7 +1158,6 @@ function updateSavedUI() {
   const n = state.savedIds.size;
   const isZh = CURRENT_LANG === 'zh';
   document.getElementById('savedCountLabel').textContent = n;
-  document.getElementById('btnOpenDrawer').classList.toggle('has-items', n > 0);
   document.getElementById('drawerSubtitle').textContent = isZh ? `已收藏 ${n} 篇文献` : `${n} saved paper${n === 1 ? '' : 's'}`;
 
   const body = document.getElementById('drawerBody');

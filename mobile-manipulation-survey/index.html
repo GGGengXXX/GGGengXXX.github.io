@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261202-source-sans" />
+  <link rel="stylesheet" href="styles.css?v=20261202-cover-navigation" />
 </head>
 <body>
 
@@ -25,12 +25,6 @@
       </div>
 
       <div class="masthead-right">
-
-        <button type="button" class="saved-btn" id="btnOpenDrawer" title="Saved Reading List">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-          <span id="savedCountLabel">0</span>
-        </button>
-
         <div class="lang-pill" id="langPill" data-active="en" role="group" aria-label="Language switch">
           <span class="lang-thumb" aria-hidden="true"></span>
           <button type="button" class="active" data-lang="en">EN</button>
@@ -576,6 +570,9 @@
       <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
         <a id="modalUrlLink" href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn primary">Open Paper ↗</a>
         <button type="button" class="modal-action-btn" id="btnModalToggleSave">+ Save to Reading List</button>
+        <button type="button" class="modal-action-btn" id="btnOpenDrawer" aria-controls="readingDrawer">
+          <span><span data-i18n="drawerTitle">Reading List</span> (<span id="savedCountLabel">0</span>)</span>
+        </button>
       </div>
     </div>
   </div>
@@ -619,6 +616,6 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="app.js?v=20261202-overleaf"></script>
+  <script src="app.js?v=20261202-cover-navigation"></script>
 </body>
 </html>
