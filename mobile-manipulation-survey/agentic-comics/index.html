@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic 大人来了！— S2 / S1 / S0 演进漫画画廊</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --cobalt: #2563eb;
+      --cobalt-soft: #eff6ff;
+      --cyan: #0891b2;
+      --cyan-soft: #ecfeff;
+      --mint: #059669;
+      --mint-soft: #ecfdf5;
+      --coral: #ea580c;
+      --coral-soft: #fff7ed;
+      --shadow: 0 8px 28px rgba(24, 24, 27, 0.06);
+      --shadow-hover: 0 16px 40px rgba(24, 24, 27, 0.12);
+      --radius: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Noto Serif SC", "Songti SC", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: all 0.15s ease;
+    }
+    .back-link:hover {
+      color: var(--ink);
+      border-color: #a1a1aa;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+    .pill.s2 { background: var(--cobalt-soft); color: var(--cobalt); }
+    .pill.s1 { background: var(--cyan-soft); color: var(--cyan); }
+    .pill.s0 { background: var(--mint-soft); color: var(--mint); }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 32px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.6vw, 36px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 780px;
+    }
+
+    .legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .legend-item {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fcfcfa;
+      font-size: 13px;
+    }
+    .legend-item strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 13.5px;
+    }
+    .legend-item.l-pess strong { color: var(--coral); }
+    .legend-item.l-prag strong { color: var(--cyan); }
+    .legend-item.l-wild strong { color: var(--cobalt); }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 22px 0 20px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tabs button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tabs button.active {
+      background: var(--ink);
+      color: #fff;
+    }
+    .tabs button:not(.active):hover {
+      background: #f4f4f5;
+      color: var(--ink);
+    }
+
+    .count-hint {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .section-label {
+      margin: 30px 0 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-label h2 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+    .section-label span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 22px 18px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .thumb-btn {
+      border: none;
+      padding: 0;
+      margin: 0;
+      background: #f4f4f5;
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+    .thumb-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.25s ease;
+    }
+    .card:hover .thumb-btn img {
+      transform: scale(1.015);
+    }
+
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-meta {
+      min-width: 0;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .code-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #18181b;
+      color: #fff;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover {
+      background: #f4f4f5;
+      border-color: #a1a1aa;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+
+    .lb-inner {
+      max-width: min(1240px, 96vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lb-img {
+      max-width: 100%;
+      max-height: calc(92vh - 76px);
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      background: #fff;
+    }
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      color: #f4f4f5;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lb-caption {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .lb-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .lb-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar">
+      <a class="back-link" href="../">← 返回 Mobile Manipulation Survey 主页</a>
+      <div class="badge-row">
+        <span class="pill s2">S2 · Agentic VLM</span>
+        <span class="pill s1">S1 · Visuomotor / VLA</span>
+        <span class="pill s0">S0 · Feedback Control</span>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1>「Agentic 大人来了！」— 2×4 构图与画风对比画廊</h1>
+      <p>
+        用轻松漫画可视化移动操作综述 3.3 节的三条核心路线：面对强势登场的 <strong>Agentic 大人（S2）</strong>，具身智能研究者分化出三种截然不同的未来图景。点击任意图片可全屏查看大图、键盘 <code>← / →</code> 切换或直接下载原图。
+      </p>
+      <div class="legend">
+        <div class="legend-item l-pess">
+          <strong>悲观派 · Direct S2 → S0</strong>
+          认为 S2 向下压、S0 向上顶，中间的 S1 会被直接夹扁或绕过。
+        </div>
+        <div class="legend-item l-prag">
+          <strong>务实乐观派 · Narrowed S1 under S2</strong>
+          认为 S1 守住精细接触与视觉真空带，S2–S1–S0 手拉手协同最稳。
+        </div>
+        <div class="legend-item l-wild">
+          <strong>狂野乐观派 · Stand-alone S1 → S0</strong>
+          认为把记忆与规划内化后，超级 S1 踩着 S0 就能独当一面、甩开慢速 S2。
+        </div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="构图筛选">
+        <button class="active" data-filter="all">全部 8 张</button>
+        <button data-filter="A">构图 A · 16:9 横版全景 (A1–A4)</button>
+        <button data-filter="B">构图 B · 2×2 四格漫画 (B1–B4)</button>
+      </div>
+      <span class="count-hint" id="countHint">当前显示 8 张</span>
+    </div>
+
+    <section data-group="A">
+      <div class="section-label">
+        <h2>构图 A：16:9 横版全景单图</h2>
+        <span>适合 PPT / 公众号横图 / X 推文，与论文 Figure 2 左中右三列形成镜像呼应</span>
+      </div>
+      <div class="grid" id="gridA"></div>
+    </section>
+
+    <section data-group="B">
+      <div class="section-label">
+        <h2>构图 B：2×2 四格漫画</h2>
+        <span>适合小红书 / 公众号科普条漫，分格空间更大、角色神态与气泡细节更清晰</span>
+      </div>
+      <div class="grid" id="gridB"></div>
+    </section>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片大图预览">
+    <div class="lb-inner">
+      <img class="lb-img" id="lbImg" src="" alt="" />
+      <div class="lb-bar">
+        <div class="lb-caption" id="lbCaption"></div>
+        <div class="lb-btns">
+          <button class="lb-btn" id="lbPrev">← 上一张</button>
+          <button class="lb-btn" id="lbNext">下一张 →</button>
+          <a class="lb-btn" id="lbDownload" download>下载原图</a>
+          <button class="lb-btn" id="lbClose">关闭 (Esc)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      {
+        id: 'A1', group: 'A',
+        style: '日系暖调轻漫手绘风',
+        file: 'images/A1_panoramic_japanese_manga.jpg',
+        desc: '16:9 全景 · 表情张力强，含 VLA 落纸与底部三派标签'
+      },
+      {
+        id: 'A2', group: 'A',
+        style: '杂志讽刺插画风 (New Yorker / Economist)',
+        file: 'images/A2_panoramic_editorial_cartoon.jpg',
+        desc: '16:9 全景 · 细腻钢笔线稿与实验室机械臂背景，学术期刊感拉满'
+      },
+      {
+        id: 'A3', group: 'A',
+        style: 'Q 版 3D 盲盒 / 皮克斯风',
+        file: 'images/A3_panoramic_3d_chibi.jpg',
+        desc: '16:9 全景 · 软萌 3D 立体质感，汉堡夹扁 S1 画面直观吸睛'
+      },
+      {
+        id: 'A4', group: 'A',
+        style: '现代扁平矢量科普风',
+        file: 'images/A4_panoramic_flat_vector.jpg',
+        desc: '16:9 全景 · 极简清爽无噪点，与论文架构图视觉语系最统一'
+      },
+      {
+        id: 'B1', group: 'B',
+        style: '日系暖调轻漫手绘风',
+        file: 'images/B1_4panel_japanese_manga.jpg',
+        desc: '2×2 四格 · 漫画叙事节奏强，神态与中二反差拉满'
+      },
+      {
+        id: 'B2', group: 'B',
+        style: '杂志讽刺插画风 (New Yorker / Economist)',
+        file: 'images/B2_4panel_editorial_cartoon.jpg',
+        desc: '2×2 四格 · 复古幽默调性高级，履带底盘 S0 与披风超人 S1 细节考究'
+      },
+      {
+        id: 'B3', group: 'B',
+        style: 'Q 版 3D 盲盒 / 皮克斯风',
+        file: 'images/B3_4panel_3d_chibi.jpg',
+        desc: '2×2 四格 · 角色统一、质感圆润，最适合小红书图文传播'
+      },
+      {
+        id: 'B4', group: 'B',
+        style: '现代扁平矢量科普风',
+        file: 'images/B4_4panel_flat_vector.jpg',
+        desc: '2×2 四格 · 极简清爽幽默，第四格 S1 骑在 S0 肩上狂奔辨识度满分'
+      }
+    ];
+
+    let activeIndex = 0;
+
+    function createCard(item, idx) {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <button class="thumb-btn" type="button" aria-label="放大查看 ${item.id}">
+          <img src="${item.file}" alt="${item.id} ${item.style}" loading="lazy" />
+        </button>
+        <div class="card-body">
+          <div class="card-meta">
+            <h3 class="card-title"><span class="code-tag">${item.id}</span> ${item.style}</h3>
+            <p class="card-desc">${item.desc}</p>
+          </div>
+          <div class="card-actions">
+            <button class="btn js-open" type="button">大图</button>
+            <a class="btn" href="${item.file}" download="${item.file.split('/').pop()}">下载</a>
+          </div>
+        </div>
+      `;
+      card.querySelector('.thumb-btn').addEventListener('click', () => openLightbox(idx));
+      card.querySelector('.js-open').addEventListener('click', () => openLightbox(idx));
+      return card;
+    }
+
+    const gridA = document.getElementById('gridA');
+    const gridB = document.getElementById('gridB');
+    ITEMS.forEach((item, idx) => {
+      (item.group === 'A' ? gridA : gridB).appendChild(createCard(item, idx));
+    });
+
+    // Filter tabs
+    const sections = document.querySelectorAll('section[data-group]');
+    const countHint = document.getElementById('countHint');
+    document.querySelectorAll('.tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        let visible = 0;
+        sections.forEach(sec => {
+          const show = f === 'all' || sec.dataset.group === f;
+          sec.classList.toggle('hidden', !show);
+          if (show) visible += 4;
+        });
+        countHint.textContent = `当前显示 ${visible} 张`;
+      });
+    });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbDownload = document.getElementById('lbDownload');
+
+    function renderLightbox() {
+      const item = ITEMS[activeIndex];
+      lbImg.src = item.file;
+      lbImg.alt = `${item.id} ${item.style}`;
+      lbCaption.textContent = `${item.id} · ${item.style} — ${item.desc}`;
+      lbDownload.href = item.file;
+      lbDownload.download = item.file.split('/').pop();
+    }
+
+    function openLightbox(idx) {
+      activeIndex = idx;
+      renderLightbox();
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lbPrev').addEventListener('click', () => {
+      activeIndex = (activeIndex - 1 + ITEMS.length) % ITEMS.length;
+      renderLightbox();
+    });
+    document.getElementById('lbNext').addEventListener('click', () => {
+      activeIndex = (activeIndex + 1) % ITEMS.length;
+      renderLightbox();
+    });
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') {
+        activeIndex = (activeIndex - 1 + ITEMS.length) % ITEMS.length;
+        renderLightbox();
+      }
+      if (e.key === 'ArrowRight') {
+        activeIndex = (activeIndex + 1) % ITEMS.length;
+        renderLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
