@@ -375,41 +375,50 @@
     </nav>
 
     <header class="hero">
-      <h1>「Agentic 大人来了！」— 牌桌亮牌对决漫画画廊</h1>
+      <h1>「S2 ↓ 与 S0 ↑ 双向挤压：S1 路在何方？」— 牌桌辩论漫画画廊</h1>
       <p>
-        用一图看懂的中文对话与三张核心架构牌，可视化移动操作综述 3.3 节的三条路线：桌首 <strong>Agentic 大人（S2）</strong>喊出「我直接指挥 S0！」，三位研究者拍出 <code>S2 → S0</code>、<code>S2 + S1 + S0</code>、<code>S1 → S0</code> 正面交锋。点击任意图片可全屏查看大图、键盘 <code>← / →</code> 切换或下载原图。
+        以三位具身研究者的牌桌交锋可视化移动操作综述 3.3 节的三条核心路线：背景白板交代 <code>S2 ↓</code> 与 <code>S0 ↑</code> 双向挤压前提，桌前三张立牌直接亮出每派的架构主张与论文真实论据。点击任意图片可全屏查看大图、键盘 <code>← / →</code> 切换或下载原图。
       </p>
       <div class="legend">
         <div class="legend-item l-pess">
           <strong>左 · 悲观派 · S2 → S0</strong>
-          「完了，S1 要被吃掉！」认为 S2 向下压、S0 向上顶，中间的 S1 会被夹扁绕过。
+          「S2 太强了，直接带 S0 吃掉 S1！」论据：空间前瞻 + 闭环纠错；写代码/调接口直控 S0。
         </div>
         <div class="legend-item l-prag">
-          <strong>中 · 务实乐观派 · S2 + S1 + S0</strong>
-          「精细接触靠 S1，三层合作！」认为 S1 守住精细接触，三层手拉手协同最稳。
+          <strong>中 · 务实乐观派 · S2 → S1 → S0</strong>
+          「精细接触离不开 S1，三层协同！」论据：S2 太慢，S0 看不见场景；S1 守住高频触觉接触。
         </div>
         <div class="legend-item l-wild">
           <strong>右 · 狂野乐观派 · S1 → S0 (ALL IN)</strong>
-          「S1 够强，独当一面！」认为超级 S1 踩着 S0 就能独当一面、甩开慢速 S2。
+          「超级 S1 自己带 S0，甩开慢 S2！」论据：内化长程记忆与规划；高速闭环 + 失败自恢复。
         </div>
       </div>
     </header>
 
     <div class="controls">
       <div class="tabs" role="tablist" aria-label="构图筛选">
-        <button class="active" data-filter="C">✨ 清晰逻辑 · 牌桌对决 (C1–C3)</button>
-        <button data-filter="all">全部 15 张</button>
-        <button data-filter="P">初版英文卡牌牌桌 (P1–P4)</button>
-        <button data-filter="A">构图 A · 16:9 破门全景 (A1–A4)</button>
-        <button data-filter="B">构图 B · 2×2 四格漫画 (B1–B4)</button>
+        <button class="active" data-filter="D">🔥 最新 · 三派论点立牌版 (D1–D2)</button>
+        <button data-filter="all">全部 17 张</button>
+        <button data-filter="C">旧版 · 极简口号牌桌 (C1–C3)</button>
+        <button data-filter="P">初版 · 英文卡牌牌桌 (P1–P4)</button>
+        <button data-filter="A">早期 · 破门全景 (A1–A4)</button>
+        <button data-filter="B">早期 · 四格漫画 (B1–B4)</button>
       </div>
-      <span class="count-hint" id="countHint">当前显示 3 张</span>
+      <span class="count-hint" id="countHint">当前显示 2 张</span>
     </div>
 
-    <section data-group="C">
+    <section data-group="D">
       <div class="section-label">
-        <h2>✨ 最新 · 清晰逻辑牌桌对决版（16:9 全景，3 秒看懂）</h2>
-        <span>精简为 4 句直白中文气泡 + 3 张超大架构牌（S2 → S0 / S2 + S1 + S0 / S1 → S0），全部文字 0 错字</span>
+        <h2>🔥 最新推荐 · 论点立牌牌桌版（C1 Q 版 3D 盲盒风，无 S2 人物，论点清晰）</h2>
+        <span>去掉 S2 角色与尴尬标题，改用背景白板交代挤压前提；每张立牌给出 2 条论文真实论据，全图 80+ 汉字 0 错字</span>
+      </div>
+      <div class="grid" id="gridD"></div>
+    </section>
+
+    <section data-group="C" class="hidden">
+      <div class="section-label">
+        <h2>旧版对比 · 极简口号牌桌版（C1–C3）</h2>
+        <span>保留供对比：含 S2 机器人角色与简短口号</span>
       </div>
       <div class="grid" id="gridC"></div>
     </section>
@@ -456,6 +465,18 @@
 
   <script>
     const ITEMS = [
+      {
+        id: 'D1', group: 'D',
+        style: '论点立牌 · 木底座彩标版 (C1 Q 版 3D 风) ⭐ 首推',
+        file: 'images/D1_roundtable_3d_chibi_stands.jpg',
+        desc: '16:9 · 80+ 汉字 0 错字，彩色标题立牌 + 全部小机器人胸标（S2/S1/S0）齐全，逻辑一眼看穿'
+      },
+      {
+        id: 'D2', group: 'D',
+        style: '论点立牌 · 大字桌牌冲浪版 (C1 Q 版 3D 风) ⭐',
+        file: 'images/D2_roundtable_3d_chibi_placards.jpg',
+        desc: '16:9 · 80+ 汉字 0 错字，桌牌字号更大更醒目，白板挤压箭头与右派 S1 踩冲浪板细节超萌'
+      },
       {
         id: 'C1', group: 'C',
         style: '清晰逻辑牌桌 · Q 版 3D 盲盒 / 皮克斯风 ⭐',
@@ -574,6 +595,7 @@
     }
 
     const grids = {
+      D: document.getElementById('gridD'),
       C: document.getElementById('gridC'),
       P: document.getElementById('gridP'),
       A: document.getElementById('gridA'),
