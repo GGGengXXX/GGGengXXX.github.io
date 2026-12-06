@@ -391,16 +391,25 @@
 
     <div class="controls">
       <div class="tabs" role="tablist" aria-label="构图筛选">
-        <button class="active" data-filter="all">全部 8 张</button>
-        <button data-filter="A">构图 A · 16:9 横版全景 (A1–A4)</button>
+        <button class="active" data-filter="all">全部 12 张</button>
+        <button data-filter="P">🌟 牌桌亮牌对决 (P1–P4)</button>
+        <button data-filter="A">构图 A · 16:9 破门全景 (A1–A4)</button>
         <button data-filter="B">构图 B · 2×2 四格漫画 (B1–B4)</button>
       </div>
-      <span class="count-hint" id="countHint">当前显示 8 张</span>
+      <span class="count-hint" id="countHint">当前显示 12 张</span>
     </div>
+
+    <section data-group="P">
+      <div class="section-label">
+        <h2>🌟 牌桌亮牌对决版（16:9 全景，论文论点上牌桌）</h2>
+        <span>Agentic 大人亮出 Lookahead / Recovery，三位研究者推筹码、亮牌博弈（推荐优先看 P3 与 P1）</span>
+      </div>
+      <div class="grid" id="gridP"></div>
+    </section>
 
     <section data-group="A">
       <div class="section-label">
-        <h2>构图 A：16:9 横版全景单图</h2>
+        <h2>构图 A：16:9 破门全景单图</h2>
         <span>适合 PPT / 公众号横图 / X 推文，与论文 Figure 2 左中右三列形成镜像呼应</span>
       </div>
       <div class="grid" id="gridA"></div>
@@ -432,6 +441,30 @@
 
   <script>
     const ITEMS = [
+      {
+        id: 'P3', group: 'P',
+        style: '牌桌对决 · Q 版 3D 盲盒 / 皮克斯风 ⭐',
+        file: 'images/P3_poker_3d_chibi.jpg',
+        desc: '16:9 牌桌 · 全部卡牌与筹码文字 0 错字，暖光氛围与角色萌感拉满'
+      },
+      {
+        id: 'P1', group: 'P',
+        style: '牌桌对决 · 日系暖调轻漫手绘风 ⭐',
+        file: 'images/P1_poker_japanese_manga.jpg',
+        desc: '16:9 牌桌 · 实验室机械臂+白板细节丰富，三派表情与火焰气场极强'
+      },
+      {
+        id: 'P2', group: 'P',
+        style: '牌桌对决 · 杂志讽刺插画风 (New Yorker / Economist)',
+        file: 'images/P2_poker_editorial_cartoon.jpg',
+        desc: '16:9 牌桌 · 精致复古钢笔线稿与书架机械臂背景，学术幽默感拉满'
+      },
+      {
+        id: 'P4', group: 'P',
+        style: '牌桌对决 · 现代扁平矢量科普风',
+        file: 'images/P4_poker_flat_vector.jpg',
+        desc: '16:9 牌桌 · 现代扁平色彩明快，大号筹码与桌面微缩模型辨识度高'
+      },
       {
         id: 'A1', group: 'A',
         style: '日系暖调轻漫手绘风',
@@ -507,10 +540,12 @@
       return card;
     }
 
+    const gridP = document.getElementById('gridP');
     const gridA = document.getElementById('gridA');
     const gridB = document.getElementById('gridB');
     ITEMS.forEach((item, idx) => {
-      (item.group === 'A' ? gridA : gridB).appendChild(createCard(item, idx));
+      const target = item.group === 'P' ? gridP : (item.group === 'A' ? gridA : gridB);
+      target.appendChild(createCard(item, idx));
     });
 
     // Filter tabs
