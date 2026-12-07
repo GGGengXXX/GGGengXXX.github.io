@@ -401,22 +401,22 @@
 
     <div class="controls">
       <div class="tabs" role="tablist" aria-label="构图筛选">
-        <button class="active" data-filter="FINAL">✅ 论文定稿 (Final)</button>
+        <button class="active" data-filter="FINAL">✅ 定稿对比 · 论文白底 vs 3D 宣发 (2 张)</button>
         <button data-filter="E">英文迭代对比 (E1)</button>
         <button data-filter="D">中文论点立牌版 (D1–D2)</button>
-        <button data-filter="all">全部历史 19 张</button>
+        <button data-filter="all">全部历史 20 张</button>
         <button data-filter="C">旧版 · 极简口号 (C1–C3)</button>
         <button data-filter="P">初版 · 英文卡牌 (P1–P4)</button>
         <button data-filter="A">早期 · 破门全景 (A1–A4)</button>
         <button data-filter="B">早期 · 四格漫画 (B1–B4)</button>
       </div>
-      <span class="count-hint" id="countHint">当前显示 1 张（已定稿）</span>
+      <span class="count-hint" id="countHint">当前显示 2 张（论文白底版 + 3D 宣发版）</span>
     </div>
 
     <section data-group="FINAL">
       <div class="section-label">
-        <h2>✅ 论文定稿（Final Paper Figure · Section 3.3）</h2>
-        <span>大字粗体高亮英文版 · 0 拼写错误 · 直接对应综述 3.3 节三派观点与核心论据</span>
+        <h2>✅ 定稿对比：方向 A 纯白底论文矢量版（首推正文）vs 3D 盲盒宣发版</h2>
+        <span>F1 纯白纸底 + 复用 Figure 2 同款蓝/青/绿/珊瑚四色体系，无缝融入 LaTeX PDF；E2 适合 Project Page / X 推文 / PPT</span>
       </div>
       <div class="grid grid-hero-single" id="gridFINAL"></div>
     </section>
@@ -488,10 +488,16 @@
   <script>
     const ITEMS = [
       {
-        id: 'Final', group: 'FINAL',
-        style: 'Paper-Ready English · S2 ↓ & S0 ↑ Squeeze Roundtable ✅ 定稿',
+        id: 'F1 · 论文正文首推', group: 'FINAL',
+        style: '方向 A · 纯白纸底扁平矢量科研插画（与 Figure 2 配色 100% 统一）⭐',
+        file: 'images/F1_paper_white_flat_vector.jpg',
+        desc: '16:9 纯白纸底 · 无暗色背景无火焰，复用主图蓝/青/绿/珊瑚四色，全图 0 拼写错误，无缝融入白色论文 PDF'
+      },
+      {
+        id: 'E2 · 宣发/PPT 推荐', group: 'FINAL',
+        style: 'C1 3D 盲盒牌桌精修版（左侧上下夹扁 S1，0 拼写错误）',
         file: 'images/E2_paper_roundtable_en_large_font.jpg?v=2',
-        desc: '16:9 论文定稿 · 2× 超粗大字 + 核心词彩色高亮（SWALLOW S1 / ESSENTIAL / SOLO），全图 0 拼写错误'
+        desc: '16:9 3D 盲盒精修版 · 视觉冲击力强，适合 Project Page / X 推文 / 报告 PPT'
       },
       {
         id: 'E1', group: 'E',
