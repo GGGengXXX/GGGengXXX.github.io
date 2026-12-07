@@ -401,21 +401,21 @@
 
     <div class="controls">
       <div class="tabs" role="tablist" aria-label="构图筛选">
-        <button class="active" data-filter="E">📄 论文英文版 (E1)</button>
+        <button class="active" data-filter="E">📄 论文英文版 (E2 & E1)</button>
         <button data-filter="D">中文论点立牌版 (D1–D2)</button>
-        <button data-filter="all">全部 18 张</button>
+        <button data-filter="all">全部 19 张</button>
         <button data-filter="C">旧版 · 极简口号 (C1–C3)</button>
         <button data-filter="P">初版 · 英文卡牌 (P1–P4)</button>
         <button data-filter="A">早期 · 破门全景 (A1–A4)</button>
         <button data-filter="B">早期 · 四格漫画 (B1–B4)</button>
       </div>
-      <span class="count-hint" id="countHint">当前显示 1 张</span>
+      <span class="count-hint" id="countHint">当前显示 2 张</span>
     </div>
 
     <section data-group="E">
       <div class="section-label">
-        <h2>📄 论文英文版（Paper-Ready English · C1 Q 版 3D 盲盒风）</h2>
-        <span>1-to-1 对齐综述 3.3 节英文术语，0 拼写错误、0 残留汉字，可直接作为论文插图使用</span>
+        <h2>📄 论文英文版（Paper-Ready English · 首推 E2 大字高亮版）</h2>
+        <span>E2 拉近镜头 + 2× 粗体大字 + 核心词彩色高亮（SWALLOW S1 / ESSENTIAL / SOLO），缩小放进双栏/全宽 PDF 依然一眼看清</span>
       </div>
       <div class="grid grid-hero-single" id="gridE"></div>
     </section>
@@ -479,10 +479,16 @@
   <script>
     const ITEMS = [
       {
+        id: 'E2', group: 'E',
+        style: 'Paper-Ready English · Large-Font Highlighted Edition (C1 3D Chibi) ⭐ 强烈首推',
+        file: 'images/E2_paper_roundtable_en_large_font.jpg',
+        desc: '16:9 论文大字版 · 2× 超粗大字 + 核心词彩色高亮（SWALLOW S1 / ESSENTIAL / SOLO），全图 0 拼写错误，缩进 PDF 双栏/全宽依然锐利醒目'
+      },
+      {
         id: 'E1', group: 'E',
-        style: 'Paper-Ready English · Wooden-Stand Placards (C1 3D Chibi) ⭐',
+        style: 'Paper-Ready English · Standard Wide Framing (C1 3D Chibi)',
         file: 'images/E1_paper_roundtable_en_stands.jpg',
-        desc: '16:9 英文论文版 · 100% 0 拼写错误，精确对齐 3.3 节术语（Two-Sided Squeeze / visuo-contact gap / code-as-policy / self-recovery）'
+        desc: '16:9 英文原构图版 · 对比参考（全景留白较多、字号相对偏小）'
       },
       {
         id: 'D1', group: 'D',
