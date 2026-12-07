@@ -401,21 +401,30 @@
 
     <div class="controls">
       <div class="tabs" role="tablist" aria-label="构图筛选">
-        <button class="active" data-filter="E">📄 论文英文版 (E2 & E1)</button>
+        <button class="active" data-filter="FINAL">✅ 论文定稿 (Final)</button>
+        <button data-filter="E">英文迭代对比 (E1)</button>
         <button data-filter="D">中文论点立牌版 (D1–D2)</button>
-        <button data-filter="all">全部 19 张</button>
+        <button data-filter="all">全部历史 19 张</button>
         <button data-filter="C">旧版 · 极简口号 (C1–C3)</button>
         <button data-filter="P">初版 · 英文卡牌 (P1–P4)</button>
         <button data-filter="A">早期 · 破门全景 (A1–A4)</button>
         <button data-filter="B">早期 · 四格漫画 (B1–B4)</button>
       </div>
-      <span class="count-hint" id="countHint">当前显示 2 张</span>
+      <span class="count-hint" id="countHint">当前显示 1 张（已定稿）</span>
     </div>
 
-    <section data-group="E">
+    <section data-group="FINAL">
       <div class="section-label">
-        <h2>📄 论文英文版（Paper-Ready English · 首推 E2 大字高亮版）</h2>
-        <span>E2 拉近镜头 + 2× 粗体大字 + 核心词彩色高亮（SWALLOW S1 / ESSENTIAL / SOLO），缩小放进双栏/全宽 PDF 依然一眼看清</span>
+        <h2>✅ 论文定稿（Final Paper Figure · Section 3.3）</h2>
+        <span>大字粗体高亮英文版 · 0 拼写错误 · 直接对应综述 3.3 节三派观点与核心论据</span>
+      </div>
+      <div class="grid grid-hero-single" id="gridFINAL"></div>
+    </section>
+
+    <section data-group="E" class="hidden">
+      <div class="section-label">
+        <h2>英文迭代归档（E1 标准宽镜头版）</h2>
+        <span>定稿前的宽镜头英文对比稿</span>
       </div>
       <div class="grid grid-hero-single" id="gridE"></div>
     </section>
@@ -479,10 +488,10 @@
   <script>
     const ITEMS = [
       {
-        id: 'E2', group: 'E',
-        style: 'Paper-Ready English · Large-Font Highlighted Edition (C1 3D Chibi) ⭐ 强烈首推',
+        id: 'Final', group: 'FINAL',
+        style: 'Paper-Ready English · S2 ↓ & S0 ↑ Squeeze Roundtable ✅ 定稿',
         file: 'images/E2_paper_roundtable_en_large_font.jpg',
-        desc: '16:9 论文大字版 · 2× 超粗大字 + 核心词彩色高亮（SWALLOW S1 / ESSENTIAL / SOLO），全图 0 拼写错误，缩进 PDF 双栏/全宽依然锐利醒目'
+        desc: '16:9 论文定稿 · 2× 超粗大字 + 核心词彩色高亮（SWALLOW S1 / ESSENTIAL / SOLO），全图 0 拼写错误'
       },
       {
         id: 'E1', group: 'E',
@@ -620,6 +629,7 @@
     }
 
     const grids = {
+      FINAL: document.getElementById('gridFINAL'),
       E: document.getElementById('gridE'),
       D: document.getElementById('gridD'),
       C: document.getElementById('gridC'),
