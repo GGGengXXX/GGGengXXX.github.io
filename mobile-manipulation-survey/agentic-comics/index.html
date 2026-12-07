@@ -197,6 +197,10 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
+    .grid.grid-hero-single {
+      grid-template-columns: 1fr;
+      max-width: 980px;
+    }
     .grid.grid-featured {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -397,20 +401,29 @@
 
     <div class="controls">
       <div class="tabs" role="tablist" aria-label="构图筛选">
-        <button class="active" data-filter="D">🔥 最新 · 三派论点立牌版 (D1–D2)</button>
-        <button data-filter="all">全部 17 张</button>
-        <button data-filter="C">旧版 · 极简口号牌桌 (C1–C3)</button>
-        <button data-filter="P">初版 · 英文卡牌牌桌 (P1–P4)</button>
+        <button class="active" data-filter="E">📄 论文英文版 (E1)</button>
+        <button data-filter="D">中文论点立牌版 (D1–D2)</button>
+        <button data-filter="all">全部 18 张</button>
+        <button data-filter="C">旧版 · 极简口号 (C1–C3)</button>
+        <button data-filter="P">初版 · 英文卡牌 (P1–P4)</button>
         <button data-filter="A">早期 · 破门全景 (A1–A4)</button>
         <button data-filter="B">早期 · 四格漫画 (B1–B4)</button>
       </div>
-      <span class="count-hint" id="countHint">当前显示 2 张</span>
+      <span class="count-hint" id="countHint">当前显示 1 张</span>
     </div>
 
-    <section data-group="D">
+    <section data-group="E">
       <div class="section-label">
-        <h2>🔥 最新推荐 · 论点立牌牌桌版（C1 Q 版 3D 盲盒风，无 S2 人物，论点清晰）</h2>
-        <span>去掉 S2 角色与尴尬标题，改用背景白板交代挤压前提；每张立牌给出 2 条论文真实论据，全图 80+ 汉字 0 错字</span>
+        <h2>📄 论文英文版（Paper-Ready English · C1 Q 版 3D 盲盒风）</h2>
+        <span>1-to-1 对齐综述 3.3 节英文术语，0 拼写错误、0 残留汉字，可直接作为论文插图使用</span>
+      </div>
+      <div class="grid grid-hero-single" id="gridE"></div>
+    </section>
+
+    <section data-group="D" class="hidden">
+      <div class="section-label">
+        <h2>中文版 · 论点立牌牌桌版（D1–D2）</h2>
+        <span>同构图中文版，适合中文报告 / PPT / 公众号解读</span>
       </div>
       <div class="grid" id="gridD"></div>
     </section>
@@ -465,6 +478,12 @@
 
   <script>
     const ITEMS = [
+      {
+        id: 'E1', group: 'E',
+        style: 'Paper-Ready English · Wooden-Stand Placards (C1 3D Chibi) ⭐',
+        file: 'images/E1_paper_roundtable_en_stands.jpg',
+        desc: '16:9 英文论文版 · 100% 0 拼写错误，精确对齐 3.3 节术语（Two-Sided Squeeze / visuo-contact gap / code-as-policy / self-recovery）'
+      },
       {
         id: 'D1', group: 'D',
         style: '论点立牌 · 木底座彩标版 (C1 Q 版 3D 风) ⭐ 首推',
@@ -595,6 +614,7 @@
     }
 
     const grids = {
+      E: document.getElementById('gridE'),
       D: document.getElementById('gridD'),
       C: document.getElementById('gridC'),
       P: document.getElementById('gridP'),
