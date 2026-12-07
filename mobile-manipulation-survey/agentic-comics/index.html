@@ -490,7 +490,7 @@
       {
         id: 'Final', group: 'FINAL',
         style: 'Paper-Ready English · S2 ↓ & S0 ↑ Squeeze Roundtable ✅ 定稿',
-        file: 'images/E2_paper_roundtable_en_large_font.jpg',
+        file: 'images/E2_paper_roundtable_en_large_font.jpg?v=2',
         desc: '16:9 论文定稿 · 2× 超粗大字 + 核心词彩色高亮（SWALLOW S1 / ESSENTIAL / SOLO），全图 0 拼写错误'
       },
       {
@@ -619,7 +619,7 @@
           </div>
           <div class="card-actions">
             <button class="btn js-open" type="button">大图</button>
-            <a class="btn" href="${item.file}" download="${item.file.split('/').pop()}">下载</a>
+            <a class="btn" href="${item.file}" download="${item.file.split('?')[0].split('/').pop()}">下载</a>
           </div>
         </div>
       `;
@@ -671,7 +671,7 @@
       lbImg.alt = `${item.id} ${item.style}`;
       lbCaption.textContent = `${item.id} · ${item.style} — ${item.desc}`;
       lbDownload.href = item.file;
-      lbDownload.download = item.file.split('/').pop();
+      lbDownload.download = item.file.split('?')[0].split('/').pop();
     }
 
     function openLightbox(idx) {
