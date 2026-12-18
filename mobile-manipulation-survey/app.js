@@ -25,8 +25,7 @@ const state = {
 const I18N = {
   en: {
     brandTitle: 'Mobile Manipulation Survey',
-    greetMorphi: 'Click to turn the Morphi cursor on or off. Double-click or press Shift+Enter to greet Morphi.',
-    greetMorphiTouch: 'Tap to change expression. Double-tap to greet Morphi.',
+    greetMorphi: 'Click to change Morphi’s expression. Double-click or press Shift+Enter to greet Morphi.',
     morphiExpressions: ['Smiling', 'Winking', 'Starry-eyed', 'Surprised', 'Shy', 'Curious', 'Grumpy', 'Teary', 'Sleepy'],
     dossierLeft: 'SURVEY MONOGRAPH · 2026',
     dossierRight: 'MOBILITY × MANIPULATION',
@@ -177,8 +176,7 @@ const I18N = {
   },
   zh: {
     brandTitle: '移动操作综述',
-    greetMorphi: '单击开启或关闭墨奇光标。双击或按 Shift+Enter 和墨奇打招呼。',
-    greetMorphiTouch: '轻触换表情。双击和墨奇打招呼。',
+    greetMorphi: '单击切换墨奇的表情，双击或按 Shift+Enter 和墨奇打招呼。',
     morphiExpressions: ['笑眯眯', '眨眼', '星星眼', '惊讶', '害羞', '好奇', '气鼓鼓', '泪汪汪', '打哈欠'],
     dossierLeft: '领域综述 · 2026',
     dossierRight: '移动 × 物理操作协调',
@@ -1259,8 +1257,6 @@ window.openPaperModal = function(id) {
 };
 
 /* ---------- Morphi Avatar ---------- */
-const morphiCursorMedia = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
-
 function initMorphiHint(button) {
   const hint = button.querySelector('.morphi-hint');
   const firstDelay = 6000;
@@ -1291,23 +1287,9 @@ function updateMorphiLabel() {
   const button = document.getElementById('greetMorphi');
   const dict = I18N[CURRENT_LANG];
   const expression = dict.morphiExpressions[Number(button.dataset.expression)];
-  const instruction = morphiCursorMedia.matches ? dict.greetMorphi : dict.greetMorphiTouch;
+  const instruction = dict.greetMorphi;
   button.title = instruction;
   button.setAttribute('aria-label', `${expression} · ${instruction}`);
-}
-
-function drawMorphiCursor(sheet, index) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 88;
-  canvas.height = 64;
-  const context = canvas.getContext('2d');
-  if (!context) return '';
-
-  const cellWidth = sheet.naturalWidth / 3;
-  const cellHeight = sheet.naturalHeight / 3;
-  context.drawImage(sheet, (index % 3) * cellWidth, Math.floor(index / 3) * cellHeight,
-    cellWidth, cellHeight, 0, 0, canvas.width, canvas.height);
-  return `url("${canvas.toDataURL('image/png')}") ${canvas.width / 2} ${canvas.height / 2}`;
 }
 
 /* ---------- Bilingual & Theme Switching ---------- */
@@ -1374,42 +1356,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const otherControls = 'a, button, input, select, textarea, label, summary, [contenteditable], [data-lightbox], #door-demo, .modal-backdrop, .drawer-backdrop';
   const entrances = ['left', 'right', 'bottom'];
   const lastPositions = new Map();
-  const cursorSheet = new Image();
-  const faceCursors = [];
   const clickWindow = 400;
   let entranceIndex = 0;
   let faceIndex = 0;
-  let cursorEnabled = false;
   let singleClickTimer = null;
-  let lastMorphiClick = null;
+  let previousFace = null;
   let lastTap = null;
 
-  function updateMorphiCursor() {
-    const rootStyle = document.documentElement.style;
-    if (!cursorEnabled || !morphiCursorMedia.matches) {
-      rootStyle.removeProperty('--morphi-cursor-default');
-      rootStyle.removeProperty('--morphi-cursor-pointer');
-      return;
-    }
-    if (!cursorSheet.getAttribute('src')) cursorSheet.src = 'assets/morphi-expressions.webp';
-    if (!cursorSheet.naturalWidth) return;
-
-    const cursor = faceCursors[faceIndex] ||= drawMorphiCursor(cursorSheet, faceIndex);
-    if (!cursor) return;
-    rootStyle.setProperty('--morphi-cursor-default', `${cursor}, auto`);
-    rootStyle.setProperty('--morphi-cursor-pointer', `${cursor}, pointer`);
-  }
-
-  function syncCursorMode() {
-    if (morphiCursorMedia.matches) greetButton.setAttribute('aria-pressed', String(cursorEnabled));
-    else greetButton.removeAttribute('aria-pressed');
-    updateMorphiLabel();
-    updateMorphiCursor();
-  }
-
-  cursorSheet.addEventListener('load', updateMorphiCursor);
-  morphiCursorMedia.addEventListener('change', syncCursorMode);
-  syncCursorMode();
+  updateMorphiLabel();
 
   function showFace(index) {
     faceIndex = index;
@@ -1417,16 +1371,10 @@ document.addEventListener('DOMContentLoaded', () => {
     greetButton.style.setProperty('--morphi-face-x', `${(index % 3) * 50}%`);
     greetButton.style.setProperty('--morphi-face-y', `${Math.floor(index / 3) * 50}%`);
     updateMorphiLabel();
-    updateMorphiCursor();
   }
 
-  function handleSingleClick(onMascot) {
-    if (onMascot && morphiCursorMedia.matches) {
-      cursorEnabled = !cursorEnabled;
-      syncCursorMode();
-    } else if (onMascot || cursorEnabled) {
-      showFace((faceIndex + 1) % I18N[CURRENT_LANG].morphiExpressions.length);
-    }
+  function nextFace() {
+    showFace((faceIndex + 1) % I18N[CURRENT_LANG].morphiExpressions.length);
   }
 
   function cancelSingleClick() {
@@ -1436,7 +1384,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function finishSingleClick() {
     cancelSingleClick();
-    handleSingleClick(lastMorphiClick.onMascot);
+    nextFace();
   }
 
   function playGreeting() {
@@ -1471,12 +1419,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const touch = event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents;
-    const faceTarget = onMascot ? greetButton : event.target;
     if (onMascot && !touch && event.detail === 0) {
       cancelSingleClick();
-      lastMorphiClick = null;
+      previousFace = null;
       lastTap = null;
-      handleSingleClick(true);
+      nextFace();
       return;
     }
 
@@ -1486,29 +1433,21 @@ document.addEventListener('DOMContentLoaded', () => {
       && Math.hypot(event.pageX - lastTap.x, event.pageY - lastTap.y) <= 24;
     if (touch ? doubleTap : event.detail === 2) {
       lastTap = null;
-      if (lastMorphiClick?.target === faceTarget) {
+      if (onMascot && previousFace !== null) {
         cancelSingleClick();
-        // Roll back only the first click of this gesture, even if its timer already fired.
-        if (lastMorphiClick.previousEnabled !== cursorEnabled) {
-          cursorEnabled = lastMorphiClick.previousEnabled;
-          syncCursorMode();
-        }
-        if (lastMorphiClick.previousFace !== faceIndex) showFace(lastMorphiClick.previousFace);
-        lastMorphiClick = null;
+        // A slow double-click can arrive after the expression already changed.
+        if (previousFace !== faceIndex) showFace(previousFace);
+        previousFace = null;
       }
       playGreeting();
       return;
     }
 
     lastTap = touch ? { time: event.timeStamp, x: event.pageX, y: event.pageY, onMascot } : null;
-    const onReadingArea = cursorEnabled && !touch && morphiCursorMedia.matches && window.getSelection()?.isCollapsed !== false;
-    if ((onMascot || onReadingArea) && (touch || event.detail === 1)) {
+    if (onMascot && (touch || event.detail === 1)) {
       if (singleClickTimer !== null) finishSingleClick();
-      lastMorphiClick = { target: faceTarget, onMascot, previousFace: faceIndex, previousEnabled: cursorEnabled };
+      previousFace = faceIndex;
       singleClickTimer = window.setTimeout(finishSingleClick, clickWindow);
-    } else if (!touch && event.detail === 1) {
-      if (singleClickTimer !== null) finishSingleClick();
-      lastMorphiClick = null;
     }
   }, { capture: true });
   mascot.addEventListener('animationend', event => {
