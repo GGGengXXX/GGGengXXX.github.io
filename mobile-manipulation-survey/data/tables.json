@@ -2,422 +2,2942 @@
   "datasets": [
     {
       "source": "Human Videos",
-      "name": "EPIC-KITCHENS-100",
-      "url": "https://epic-kitchens.github.io/2026",
-      "embodiment": "ego",
-      "tasks": "Kitchen",
-      "signals": "RGB, audio, manual verb–noun labels",
-      "scale": "100 h · EK-100"
+      "group": "",
+      "name": "HowTo100M",
+      "citeId": "tblhowto100m2019",
+      "year": "2019",
+      "fields": {
+        "view": "Mixed",
+        "cameras": "—",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem.",
+        "hand": "✗",
+        "videos": "1.221M",
+        "clips": "136.6M",
+        "hours": "134,472"
+      }
     },
     {
       "source": "Human Videos",
-      "name": "Ego4D",
-      "url": "https://ego4d-data.org/docs/",
-      "embodiment": "mostly ego",
-      "tasks": "Daily living",
-      "signals": "Video, narration, hand–object labels",
-      "scale": ">3,600 h total · 243 h hand–object (v2)"
+      "group": "",
+      "name": "HO-3D v2",
+      "citeId": "tblho3dv22020",
+      "year": "2020",
+      "fields": {
+        "view": "Exo",
+        "cameras": "1 or 5",
+        "depth": "✓",
+        "gaze": "✗",
+        "annotation": "Geo.",
+        "hand": "✓",
+        "videos": "68",
+        "clips": "—",
+        "hours": "—"
+      }
     },
     {
       "source": "Human Videos",
-      "name": "Charades",
-      "url": "https://ai2-public-datasets.s3-us-west-2.amazonaws.com/charades/Charades_v1_480.zip",
-      "embodiment": "exo",
-      "tasks": "Household",
-      "signals": "RGB, manual segments/captions",
-      "scale": "9,848 videos · original release"
-    },
-    {
-      "source": "Human Videos",
-      "name": "Assembly101",
-      "url": "https://assembly-101.github.io/",
-      "embodiment": "ego+exo",
-      "tasks": "Toy assembly",
-      "signals": "Video, 3D hand tracks, manual segments",
-      "scale": "4,321 videos"
-    },
-    {
-      "source": "Human Videos",
-      "name": "Ego-Exo4D v2",
-      "url": "https://docs.ego-exo4d-data.org/",
-      "embodiment": "ego+exo",
-      "tasks": "Skilled tasks",
-      "signals": "Video, IMU, pose, action text",
-      "scale": "5,035 takes · v2, 1,286.30 cam-h (221.26 ego)"
-    },
-    {
-      "source": "Human Videos",
+      "group": "",
       "name": "H2O",
-      "url": "https://h2odataset.ethz.ch/",
-      "embodiment": "ego+exo",
-      "tasks": "Bimanual",
-      "signals": "RGB-D, hand/object pose, action labels",
-      "scale": "571,645 frames · 5 views"
+      "citeId": "new25arxiv210411181",
+      "year": "2021",
+      "fields": {
+        "view": "Ego+exo",
+        "cameras": "H1+S4",
+        "depth": "✓",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓",
+        "videos": "—",
+        "clips": "933ᵃ",
+        "hours": "1.1ᵇ"
+      }
     },
     {
       "source": "Human Videos",
+      "group": "",
+      "name": "IKEA ASM",
+      "citeId": "tblikeaasm2021",
+      "year": "2021",
+      "fields": {
+        "view": "Exo",
+        "cameras": "S3",
+        "depth": "✓",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✗",
+        "videos": "1,113",
+        "clips": "16,764",
+        "hours": "≈35.27"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "DexYCB",
+      "citeId": "tbldexycb2021",
+      "year": "2021",
+      "fields": {
+        "view": "Exo",
+        "cameras": "S8",
+        "depth": "✓",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓",
+        "videos": "1,000",
+        "clips": "—",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "MECCANO",
+      "citeId": "tblmeccano2021",
+      "year": "2021",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✓",
+        "gaze": "✓",
+        "annotation": "Sem., Geo., C.",
+        "hand": "✗",
+        "videos": "20",
+        "clips": "8,857",
+        "hours": "7"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "EPIC-KITCHENS-100",
+      "citeId": "sec4damen2018epickitchens",
+      "year": "2022",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem., Geo., C.",
+        "hand": "✗",
+        "videos": "700",
+        "clips": "89,977",
+        "hours": "100"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "Assembly101",
+      "citeId": "sec4sener2022assembly101",
+      "year": "2022",
+      "fields": {
+        "view": "Ego+exo",
+        "cameras": "H4+S8",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓",
+        "videos": "4,321",
+        "clips": "1,013,523",
+        "hours": "513"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "Ego4D v1",
+      "citeId": "sec4grauman2022ego4d",
+      "year": "2022",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✗",
+        "gaze": "✓*",
+        "annotation": "Sem., Geo., C.",
+        "hand": "✗",
+        "videos": "9,645",
+        "clips": "—",
+        "hours": "3,670"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
       "name": "HOI4D",
-      "url": "https://hoi4d.github.io/",
-      "embodiment": "ego",
-      "tasks": "Object use",
-      "signals": "RGB-D, pose, masks, segments",
-      "scale": "4,000 sequences · 2.4M frames"
+      "citeId": "sec4liu2022hoi4d",
+      "year": "2022",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H2",
+        "depth": "✓",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓",
+        "videos": "4,000",
+        "clips": "—",
+        "hours": "—"
+      }
     },
     {
       "source": "Human Videos",
-      "name": "HOT3D",
-      "url": "https://facebookresearch.github.io/hot3d/",
-      "embodiment": "ego (multicam)",
-      "tasks": "Object handling",
-      "signals": "Video, mocap pose, meshes",
-      "scale": "833 min · full recordings"
+      "group": "",
+      "name": "BEHAVE",
+      "citeId": "tblbehave2022",
+      "year": "2022",
+      "fields": {
+        "view": "Exo",
+        "cameras": "S4",
+        "depth": "✓",
+        "gaze": "✗",
+        "annotation": "Geo., C.",
+        "hand": "✗",
+        "videos": "321",
+        "clips": "—",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "InterCap",
+      "citeId": "tblintercap2022",
+      "year": "2022",
+      "fields": {
+        "view": "Exo",
+        "cameras": "S6",
+        "depth": "✓",
+        "gaze": "✗",
+        "annotation": "Geo., C.",
+        "hand": "✓",
+        "videos": "223",
+        "clips": "—",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "ATTACH",
+      "citeId": "tblattach2023",
+      "year": "2023",
+      "fields": {
+        "view": "Exo",
+        "cameras": "S3",
+        "depth": "✓",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✗",
+        "videos": "378",
+        "clips": "95.2K",
+        "hours": "51.6"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "HODome",
+      "citeId": "tblhodome2023",
+      "year": "2023",
+      "fields": {
+        "view": "Exo",
+        "cameras": "7S6",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Geo.",
+        "hand": "✓",
+        "videos": "—",
+        "clips": "274 seq.",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "IndustReal",
+      "citeId": "tblindustreal2024",
+      "year": "2024",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✓",
+        "gaze": "✓",
+        "annotation": "Sem., Geo.",
+        "hand": "✗",
+        "videos": "84",
+        "clips": "9,273",
+        "hours": "5.8"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "ENIGMA-51",
+      "citeId": "tblenigma512024",
+      "year": "2024",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem., Geo., C.",
+        "hand": "✗",
+        "videos": "51",
+        "clips": "—",
+        "hours": "22"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "CaptainCook4D",
+      "citeId": "tblcaptaincook4d2024",
+      "year": "2024",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✓*",
+        "gaze": "✗",
+        "annotation": "Sem.",
+        "hand": "✓*",
+        "videos": "384",
+        "clips": "5.3K",
+        "hours": "94.5"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "Ego-Exo4D v2",
+      "citeId": "egoexo4dv2release",
+      "year": "2024",
+      "fields": {
+        "view": "Ego+exo",
+        "cameras": "H+S",
+        "depth": "✗",
+        "gaze": "✓*",
+        "annotation": "Sem., Geo.",
+        "hand": "✓*",
+        "videos": "—",
+        "clips": "5,035 tks.",
+        "hours": "1,286.3"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "HO-Cap",
+      "citeId": "tblhocap2025",
+      "year": "2025",
+      "fields": {
+        "view": "Ego+exo",
+        "cameras": "H1+S8",
+        "depth": "✓",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓",
+        "videos": "64",
+        "clips": "—",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "HD-EPIC",
+      "citeId": "tblhdepic2025",
+      "year": "2025",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✗",
+        "gaze": "✓",
+        "annotation": "Sem., Geo.",
+        "hand": "✗",
+        "videos": "156",
+        "clips": "59,454",
+        "hours": "41.3"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "TASTE-Rob",
+      "citeId": "tbltasterob2025",
+      "year": "2025",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem.",
+        "hand": "✗",
+        "videos": "100,856",
+        "clips": "—",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "Egocentric-100K",
+      "citeId": "tblegocentric100k2025",
+      "year": "2025",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "—",
+        "hand": "✗",
+        "videos": "—",
+        "clips": "2,010,759",
+        "hours": "100,405"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "EgoVerse",
+      "citeId": "tblegoverse2026",
+      "year": "2026",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✓*",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓",
+        "videos": "—",
+        "clips": "≈80K ep.",
+        "hours": "4,003"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "EgoLive",
+      "citeId": "tblegolive2026",
+      "year": "2026",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H2",
+        "depth": "✓",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓",
+        "videos": "—",
+        "clips": "65,866ᵈ",
+        "hours": "1,680"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "Open-AoE",
+      "citeId": "new25arxiv260714183",
+      "year": "2026",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓",
+        "videos": "—",
+        "clips": "—",
+        "hours": "≈2,000"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "RekaDaily-10k",
+      "citeId": "tblrekadaily10k2026",
+      "year": "2026",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H/held",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem.",
+        "hand": "✗",
+        "videos": "—",
+        "clips": "6,373,064",
+        "hours": "10,200"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "EgoSuite-Open100K",
+      "citeId": "tblegosuiteopen100k2026",
+      "year": "2026",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H+W",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓*",
+        "videos": "—",
+        "clips": "—",
+        "hours": "10,000"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "Gen-HumanEgo",
+      "citeId": "tblgenhumanego2026",
+      "year": "2026",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✓",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓",
+        "videos": "—",
+        "clips": "44,632 ep.",
+        "hours": "1,847.7"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "RoboCap-10k",
+      "citeId": "tblrobocap10k2026",
+      "year": "2026",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓",
+        "videos": "—",
+        "clips": "1,378,462",
+        "hours": "10,008"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "Gen-HumanWholeBody",
+      "citeId": "tblgenhumanwholebody2026",
+      "year": "2026",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓",
+        "videos": "—",
+        "clips": "15,943 ep.",
+        "hours": "600"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "Human-1M-100K",
+      "citeId": "tblhuman1m100k2026",
+      "year": "2026",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H+W",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✓",
+        "videos": "—",
+        "clips": "—",
+        "hours": "100,000"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "HumanNet Ego",
+      "citeId": "tblhumannetego2026",
+      "year": "2026",
+      "fields": {
+        "view": "Ego",
+        "cameras": "—",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "?",
+        "videos": "—",
+        "clips": "—",
+        "hours": "≈200,000"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "HubEgo-100K",
+      "citeId": "tblhubego100k2026",
+      "year": "2026",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem.",
+        "hand": "✗",
+        "videos": "—",
+        "clips": "216,372",
+        "hours": "30,120"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "EgoSurgHands",
+      "citeId": "tblegosurghands2026",
+      "year": "2026",
+      "fields": {
+        "view": "Ego",
+        "cameras": "H",
+        "depth": "✗",
+        "gaze": "✓",
+        "annotation": "Geo.",
+        "hand": "✓",
+        "videos": "68",
+        "clips": "—",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Human Videos",
+      "group": "",
+      "name": "ZEGO Core",
+      "citeId": "tblzegocore2026",
+      "year": "2026",
+      "fields": {
+        "view": "Ego/ovh.",
+        "cameras": "—",
+        "depth": "✗",
+        "gaze": "✗",
+        "annotation": "Sem., Geo.",
+        "hand": "✗",
+        "videos": "686,914",
+        "clips": "5,117,314",
+        "hours": "39,400.16ᶜ"
+      }
     },
     {
       "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "Data Scaling Laws",
+      "citeId": "tbldatascalinglaws2024",
+      "year": "2024",
+      "fields": {
+        "hands": "S",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "IMU",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "40K+",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "FastUMI",
+      "citeId": "tblfastumi2024",
+      "year": "2024",
+      "fields": {
+        "hands": "S",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "Trk.",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "10K+",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "ManiWAV",
+      "citeId": "tblmaniwav2024",
+      "year": "2024",
+      "fields": {
+        "hands": "S",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "—",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "1,014†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
       "name": "UMI",
-      "url": "https://umi-data.github.io/",
-      "embodiment": "Gripper",
-      "tasks": "Cup arrangement",
-      "signals": "Wrist RGB, aperture, est. pose",
-      "scale": "1,447 demos · Zarr train, 30 settings"
+      "citeId": "sec4chi2024umi",
+      "year": "2024",
+      "fields": {
+        "hands": "S/B",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "IMU",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "2,493†",
+        "hours": "—"
+      }
     },
     {
       "source": "Sensorized Demonstrations",
-      "name": "Nymeria",
-      "url": "https://huggingface.co/datasets/projectaria/Nymeria",
-      "embodiment": "IMU suit + cams",
-      "tasks": "Daily living",
-      "signals": "Ego video, body mocap, head/wrist tracks, text",
-      "scale": ">300 h · 1,200 sequences"
+      "group": "Handheld grippers",
+      "name": "FastUMI-100K",
+      "citeId": "tblfastumi100k2025",
+      "year": "2025",
+      "fields": {
+        "hands": "S/B",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "Trk.",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "100K+",
+        "hours": "600"
+      }
     },
     {
       "source": "Sensorized Demonstrations",
-      "name": "TouchScale",
-      "url": "https://huggingface.co/datasets/2077AIDataFoundation/TouchScale",
-      "embodiment": "Gloves + cams",
-      "tasks": "Tool use, packing",
-      "signals": "RGB-D, wrist video, tactile, lang.",
-      "scale": "15,324 demos · public subset, 100 h"
+      "group": "Handheld grippers",
+      "name": "FreeTacMan",
+      "citeId": "new25arxiv250601941",
+      "year": "2025",
+      "fields": {
+        "hands": "S",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "MoCap",
+        "body": "✗",
+        "contact": "Tac.",
+        "sequences": "10K+",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "Touch in the Wild",
+      "citeId": "tbltouchinthewild2025",
+      "year": "2025",
+      "fields": {
+        "hands": "S",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "—",
+        "body": "✗",
+        "contact": "Tac.",
+        "sequences": "2.7K+",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "ViTaMIn",
+      "citeId": "tblvitamin2025",
+      "year": "2025",
+      "fields": {
+        "hands": "S",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "—",
+        "body": "✗",
+        "contact": "Tac.",
+        "sequences": "747",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "Crobotia iUMI",
+      "citeId": "tblcrobotiaiumi2026",
+      "year": "2026",
+      "fields": {
+        "hands": "B",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "IMU",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "104,634",
+        "hours": "1,306.8"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "GenRobot RealOmin",
+      "citeId": "tblgenrobotrealomin2026",
+      "year": "2026",
+      "fields": {
+        "hands": "B",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "IMU",
+        "body": "✗",
+        "contact": "Tac.",
+        "sequences": "5M+",
+        "hours": "13,000+"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "HandUMI",
+      "citeId": "tblhandumi2026",
+      "year": "2026",
+      "fields": {
+        "hands": "B",
+        "cameras": "W+X",
+        "depth": "✗",
+        "sensors": "Trk.",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "562",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "HiFi-UMI",
+      "citeId": "new25arxiv260725895",
+      "year": "2026",
+      "fields": {
+        "hands": "B",
+        "cameras": "E+W",
+        "depth": "✗",
+        "sensors": "IMU",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "4.32M+",
+        "hours": "20,000+"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "HuMI",
+      "citeId": "sec4nai2026humi",
+      "year": "2026",
+      "fields": {
+        "hands": "B",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "Trk.",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "827†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "SenseXperience UMI",
+      "citeId": "tblsensexperienceumi2026",
+      "year": "2026",
+      "fields": {
+        "hands": "B",
+        "cameras": "E+W",
+        "depth": "✓",
+        "sensors": "Trk.",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "1,051",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "Tacinf-Tacumi",
+      "citeId": "tbltacinftacumi2026",
+      "year": "2026",
+      "fields": {
+        "hands": "S",
+        "cameras": "W+X",
+        "depth": "✗",
+        "sensors": "Trk.",
+        "body": "✗",
+        "contact": "Tac.",
+        "sequences": "175",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "TacVerse",
+      "citeId": "tbltacverse2026",
+      "year": "2026",
+      "fields": {
+        "hands": "B",
+        "cameras": "E+W",
+        "depth": "✗",
+        "sensors": "—",
+        "body": "✗",
+        "contact": "Tac.",
+        "sequences": "75K+",
+        "hours": "1,400+"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "UMI-FT",
+      "citeId": "tblumift2026",
+      "year": "2026",
+      "fields": {
+        "hands": "S",
+        "cameras": "E+W",
+        "depth": "✓",
+        "sensors": "—",
+        "body": "✗",
+        "contact": "F/T",
+        "sequences": "1,305†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Handheld grippers",
+      "name": "UMI-Live",
+      "citeId": "tblumilive2026",
+      "year": "2026",
+      "fields": {
+        "hands": "B",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "LiDAR, IMU",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "3,255",
+        "hours": "≈39.7"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "FPHA",
+      "citeId": "tblfpha2018",
+      "year": "2018",
+      "fields": {
+        "hands": "S",
+        "cameras": "E",
+        "depth": "✓",
+        "sensors": "Trk.",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "1,175",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "OakInk",
+      "citeId": "tbloakink2022",
+      "year": "2022",
+      "fields": {
+        "hands": "S/B",
+        "cameras": "X",
+        "depth": "✓",
+        "sensors": "MoCap",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "792 clips",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "ARCTIC",
+      "citeId": "sec4fan2023arctic",
+      "year": "2023",
+      "fields": {
+        "hands": "B",
+        "cameras": "E+X",
+        "depth": "✗",
+        "sensors": "MoCap",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "339",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "HoloAssist",
+      "citeId": "tblholoassist2023",
+      "year": "2023",
+      "fields": {
+        "hands": "—",
+        "cameras": "E",
+        "depth": "✓",
+        "sensors": "IMU, Eye",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "2,221 sess.",
+        "hours": "166"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "DexCap",
+      "citeId": "tbldexcap2024",
+      "year": "2024",
+      "fields": {
+        "hands": "B",
+        "cameras": "C",
+        "depth": "✓",
+        "sensors": "Glv., Trk.",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "787†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "OakInk 2",
+      "citeId": "sec4oakink22024",
+      "year": "2024",
+      "fields": {
+        "hands": "B",
+        "cameras": "E+X",
+        "depth": "✗",
+        "sensors": "MoCap",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "627",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "TACO",
+      "citeId": "tbltaco2024",
+      "year": "2024",
+      "fields": {
+        "hands": "B",
+        "cameras": "E+X",
+        "depth": "✓",
+        "sensors": "MoCap",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "2,317 seq.",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "DexUMI",
+      "citeId": "tbldexumi2025",
+      "year": "2025",
+      "fields": {
+        "hands": "S",
+        "cameras": "W",
+        "depth": "✗",
+        "sensors": "Exo.",
+        "body": "✗",
+        "contact": "F.",
+        "sequences": "1,792†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "DexWild",
+      "citeId": "new25arxiv250507813",
+      "year": "2025",
+      "fields": {
+        "hands": "S/B",
+        "cameras": "P",
+        "depth": "✗",
+        "sensors": "Glv., Trk.",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "9,290",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "EgoDex",
+      "citeId": "sec4hoque2025egodex",
+      "year": "2025",
+      "fields": {
+        "hands": "B",
+        "cameras": "E",
+        "depth": "✗",
+        "sensors": "Trk.",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "338,000",
+        "hours": "829"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "HOT3D",
+      "citeId": "new25arxiv241119167",
+      "year": "2025",
+      "fields": {
+        "hands": "—",
+        "cameras": "E",
+        "depth": "✗",
+        "sensors": "IMU, Eye",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "425 rec.",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Hand tracking",
+      "name": "EgoEMG",
+      "citeId": "tblegoemg2026",
+      "year": "2026",
+      "fields": {
+        "hands": "B",
+        "cameras": "E+X",
+        "depth": "✓",
+        "sensors": "MoCap, IMU, EMG",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "81 sess.",
+        "hours": "25.92"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "GRAB",
+      "citeId": "tblgrab2020",
+      "year": "2020",
+      "fields": {
+        "hands": "S/B",
+        "cameras": "—",
+        "depth": "✗",
+        "sensors": "MoCap",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "1,334",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "CHAIRS",
+      "citeId": "tblchairs2023",
+      "year": "2023",
+      "fields": {
+        "hands": "—",
+        "cameras": "X",
+        "depth": "✓",
+        "sensors": "MoCap",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "1,390",
+        "hours": "17.3"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "OMOMO",
+      "citeId": "tblomomo2023",
+      "year": "2023",
+      "fields": {
+        "hands": "S/B",
+        "cameras": "—",
+        "depth": "✗",
+        "sensors": "MoCap",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "—",
+        "hours": "≈10"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "HIMO",
+      "citeId": "tblhimo2024",
+      "year": "2024",
+      "fields": {
+        "hands": "S/B",
+        "cameras": "X",
+        "depth": "✗",
+        "sensors": "MoCap",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "3,376",
+        "hours": "9.44"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "TRUMANS",
+      "citeId": "tbltrumans2024",
+      "year": "2024",
+      "fields": {
+        "hands": "—",
+        "cameras": "X",
+        "depth": "✗",
+        "sensors": "MoCap",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "—",
+        "hours": "15+"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "CORE4D",
+      "citeId": "tblcore4d2025",
+      "year": "2025",
+      "fields": {
+        "hands": "—",
+        "cameras": "E+X",
+        "depth": "✓",
+        "sensors": "MoCap",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "11K",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "HUMOTO",
+      "citeId": "tblhumoto2025",
+      "year": "2025",
+      "fields": {
+        "hands": "S/B",
+        "cameras": "—",
+        "depth": "✗",
+        "sensors": "IMU, Glv.",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "735",
+        "hours": "2.2"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "ParaHome",
+      "citeId": "sec4kim2025parahome",
+      "year": "2025",
+      "fields": {
+        "hands": "S/B",
+        "cameras": "X",
+        "depth": "✗",
+        "sensors": "IMU, Glv.",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "207",
+        "hours": "8.1"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "ACE-Data-0",
+      "citeId": "new25arxiv260728625",
+      "year": "2026",
+      "fields": {
+        "hands": "B",
+        "cameras": "E+X",
+        "depth": "✗",
+        "sensors": "MoCap, IMU",
+        "body": "✓",
+        "contact": "Pr.",
+        "sequences": "75K+‡",
+        "hours": "150+‡"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "Awaken-Human",
+      "citeId": "tblawakenhuman2026",
+      "year": "2026",
+      "fields": {
+        "hands": "B",
+        "cameras": "E",
+        "depth": "✗",
+        "sensors": "Trk.",
+        "body": "✗",
+        "contact": "—",
+        "sequences": "17.02M",
+        "hours": "≈50,000"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "BONES-SEED",
+      "citeId": "tblbonesseed2026",
+      "year": "2026",
+      "fields": {
+        "hands": "—",
+        "cameras": "—",
+        "depth": "✗",
+        "sensors": "MoCap",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "142,220",
+        "hours": "≈288"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "EgoExplorer",
+      "citeId": "tblegoexplorer2026",
+      "year": "2026",
+      "fields": {
+        "hands": "B",
+        "cameras": "E",
+        "depth": "✗",
+        "sensors": "Trk., Glv.",
+        "body": "✓",
+        "contact": "Tac.",
+        "sequences": "2,715",
+        "hours": "100"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "EgoHTR",
+      "citeId": "new25arxiv260713472",
+      "year": "2026",
+      "fields": {
+        "hands": "—",
+        "cameras": "E+X",
+        "depth": "✗",
+        "sensors": "MoCap, IMU",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "55 seq.",
+        "hours": "1.37"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "HiPHI",
+      "citeId": "tblhiphi2026",
+      "year": "2026",
+      "fields": {
+        "hands": "S/B",
+        "cameras": "—",
+        "depth": "✗",
+        "sensors": "MoCap",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "—",
+        "hours": "617.5"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "NymeriaPlus",
+      "citeId": "tblnymeriaplus2026",
+      "year": "2026",
+      "fields": {
+        "hands": "—",
+        "cameras": "E+W+X",
+        "depth": "✗",
+        "sensors": "IMU, Eye",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "1,083 seq.",
+        "hours": "300+"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "PULSE",
+      "citeId": "tblpulse2026",
+      "year": "2026",
+      "fields": {
+        "hands": "S/B",
+        "cameras": "E",
+        "depth": "✗",
+        "sensors": "MoCap, IMU, EMG, Eye",
+        "body": "✓",
+        "contact": "Pr.",
+        "sequences": "337†",
+        "hours": "≈9.6"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "RoboMC",
+      "citeId": "new25arxiv261110994",
+      "year": "2026",
+      "fields": {
+        "hands": "S/B",
+        "cameras": "E+W+X",
+        "depth": "✗",
+        "sensors": "MoCap, IMU",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "—",
+        "hours": "200+"
+      }
+    },
+    {
+      "source": "Sensorized Demonstrations",
+      "group": "Whole-body tracking",
+      "name": "HumanCOIN",
+      "citeId": "tblhumancoin2026",
+      "year": "2026",
+      "fields": {
+        "hands": "—",
+        "cameras": "H",
+        "depth": "✗",
+        "sensors": "Trk., Glv., EMG, EEG",
+        "body": "✓",
+        "contact": "—",
+        "sequences": "—",
+        "hours": "12,500"
+      }
     },
     {
       "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
+      "name": "RT-1",
+      "citeId": "sec4brohan2022rt1",
+      "year": "2022",
+      "fields": {
+        "arms": "S",
+        "cameras": "onboard",
+        "depth": "—",
+        "action": "EEF+Base",
+        "episodes": "130K+",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
       "name": "Mobile ALOHA",
-      "url": "https://www.tensorflow.org/datasets/catalog/aloha_mobile",
-      "embodiment": "W2",
-      "tasks": "Household",
-      "signals": "RGB, arm/grip M+C, wheel odom., Base ✗",
-      "scale": "276 trajectories · TFDS v0.1.0, train"
+      "citeId": "fu2025mobilealoha",
+      "year": "2024",
+      "fields": {
+        "arms": "B",
+        "cameras": "Exo+W",
+        "depth": "—",
+        "action": "Joint+Base",
+        "episodes": "290†",
+        "hours": "—"
+      }
     },
     {
       "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
+      "name": "BRMData",
+      "citeId": "tblbrmdata2024",
+      "year": "2024",
+      "fields": {
+        "arms": "B",
+        "cameras": "Exo+W",
+        "depth": "✓",
+        "action": "Joint+Base",
+        "episodes": "500†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
+      "name": "AgiBot World Beta",
+      "citeId": "tblagibotworldbeta2025",
+      "year": "2025",
+      "fields": {
+        "arms": "B",
+        "cameras": "F+W+R",
+        "depth": "✓",
+        "action": "Joint+EEF+Base",
+        "episodes": "1,003,672",
+        "hours": "2,976.4"
+      }
+    },
+    {
+      "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
+      "name": "BEHAVIOR Robot Suite",
+      "citeId": "tblbrs2025",
+      "year": "2025",
+      "fields": {
+        "arms": "B",
+        "cameras": "H+W",
+        "depth": "✓",
+        "action": "Joint+Base",
+        "episodes": "561†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
       "name": "Galaxea Open-World",
-      "url": "https://huggingface.co/datasets/OpenGalaxea/Galaxea-Open-World-Dataset",
-      "embodiment": "W2 (R1-Lite)",
-      "tasks": "Home, retail, office",
-      "signals": "RGB, arm/base M+C, manual subtasks, Base ✓",
-      "scale": ">500 h · R1-Lite"
+      "citeId": "tblgalaxeaopenworld2025",
+      "year": "2025",
+      "fields": {
+        "arms": "B",
+        "cameras": "H+W",
+        "depth": "—",
+        "action": "Joint+Base",
+        "episodes": "100K",
+        "hours": "500"
+      }
     },
     {
       "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
       "name": "RoboMIND 2.0",
-      "url": "https://modelscope.cn/datasets/X-Humanoid/RoboMIND2.0/",
-      "embodiment": "W2 (Tian Yi, AgileX, ARX)",
-      "tasks": "Shelf pick/place",
-      "signals": "Images, arm traj., lang., Base?",
-      "scale": "19,947 demo folders · 3 Mobile repos., successes"
+      "citeId": "new25arxiv251224653",
+      "year": "2025",
+      "fields": {
+        "arms": "B",
+        "cameras": "H+W",
+        "depth": "✓",
+        "action": "Joint",
+        "episodes": "310K+",
+        "hours": "1,000+"
+      }
     },
     {
       "source": "Robot Teleoperation",
-      "name": "AgiBotWorld-Beta",
-      "url": "https://huggingface.co/datasets/BAAI-DataCube/AgiBotWorld-Beta_G1_task_446_Transport_the_workbench_with_another_robot",
-      "embodiment": "W2 (AgiBot G1)",
-      "tasks": "Co-transport",
-      "signals": "Images, base/arm/grip M+C, Base ✓",
-      "scale": "72 trajectories · DataCube, task 446"
+      "group": "Wheeled mobile manipulators",
+      "name": "ManipArena",
+      "citeId": "tblmaniparena2026",
+      "year": "2026",
+      "fields": {
+        "arms": "B",
+        "cameras": "F+W",
+        "depth": "—",
+        "action": "Joint+EEF+Base",
+        "episodes": "10,812",
+        "hours": "≈188"
+      }
     },
     {
       "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
+      "name": "RoboChallenge WBC",
+      "citeId": "tblrobochallenge2026",
+      "year": "2026",
+      "fields": {
+        "arms": "B",
+        "cameras": "H+W",
+        "depth": "✓",
+        "action": "Joint+EEF+Base",
+        "episodes": "2,800",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
+      "name": "AIRoA MoMa 5K",
+      "citeId": "tblairoamoma5k2026",
+      "year": "2026",
+      "fields": {
+        "arms": "S",
+        "cameras": "H+hand",
+        "depth": "—",
+        "action": "Joint+Base",
+        "episodes": "1,184,259",
+        "hours": "5,025.1"
+      }
+    },
+    {
+      "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
+      "name": "PanoVLA",
+      "citeId": "sec4yang2026panovla",
+      "year": "2026",
+      "fields": {
+        "arms": "B",
+        "cameras": "H+W+pano.",
+        "depth": "—",
+        "action": "Joint+Base",
+        "episodes": "800",
+        "hours": "≈5.5"
+      }
+    },
+    {
+      "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
+      "name": "PrimeBot household corpusᵐ",
+      "citeId": "tblprimebot2026",
+      "year": "2026",
+      "fields": {
+        "arms": "B",
+        "cameras": "H+W",
+        "depth": "—",
+        "action": "Joint+Base",
+        "episodes": "—",
+        "hours": "1,500"
+      }
+    },
+    {
+      "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
+      "name": "AgiBot World RLᵐ",
+      "citeId": "agibot2026theme3",
+      "year": "2026",
+      "fields": {
+        "arms": "B",
+        "cameras": "H+W",
+        "depth": "—",
+        "action": "Joint+Base",
+        "episodes": "11,430",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Robot Teleoperation",
+      "group": "Wheeled mobile manipulators",
       "name": "MM-30",
-      "url": "https://huggingface.co/datasets/Kivy/MM-30",
-      "embodiment": "W2 (PIPER)",
-      "tasks": "Transfer, sorting",
-      "signals": "RGB, proprio., a_t = s_t, Base ✗",
-      "scale": "2,443 demos · train, 68 tasks"
+      "citeId": "tblmm302026",
+      "year": "2026",
+      "fields": {
+        "arms": "B",
+        "cameras": "H+W",
+        "depth": "✗",
+        "action": "—",
+        "episodes": "2,443",
+        "hours": "31.33"
+      }
     },
     {
       "source": "Robot Teleoperation",
-      "name": "Unitree G1 WBT-SMPL",
-      "url": "https://huggingface.co/datasets/unitreerobotics/G1_WBT_SMPL_Brainco_Supermarket_Shelf_Organizing",
-      "embodiment": "G1 biped, BrainCo",
-      "tasks": "Shelf organizing",
-      "signals": "Video, root/joint M, pose targets, hand C",
-      "scale": "207 trajectories · shelf subset"
-    },
-    {
-      "source": "Robot Teleoperation",
+      "group": "Bipedal humanoids",
       "name": "Humanoid Everyday",
-      "url": "https://huggingface.co/datasets/USC-PSI-Lab/humanoid-everyday/tree/main/meta",
-      "embodiment": "G1 biped",
-      "tasks": "Carry, transfer",
-      "signals": "RGB-D, odom., proprio., act., lang.",
-      "scale": "879 trajectories · Locomanip, 47 tasks"
+      "citeId": "tblhumanoideveryday2025",
+      "year": "2025",
+      "fields": {
+        "arms": "B",
+        "cameras": "H",
+        "depth": "✓",
+        "action": "—",
+        "episodes": "10.3K",
+        "hours": "—"
+      }
     },
     {
       "source": "Robot Teleoperation",
-      "name": "OpenHLM",
-      "url": "https://huggingface.co/datasets/OpenHLM/OpenHLM-data/tree/main/g1_HLM-12_full_teleop",
-      "embodiment": "G1 biped",
-      "tasks": "Approach, handle, return",
-      "signals": "Video, whole-body M+C, lang.",
-      "scale": "480 demos · HLM-12 Full Teleop"
+      "group": "Bipedal humanoids",
+      "name": "TWIST2",
+      "citeId": "tbltwist22025",
+      "year": "2025",
+      "fields": {
+        "arms": "B",
+        "cameras": "H",
+        "depth": "—",
+        "action": "Joint+Root",
+        "episodes": "257†",
+        "hours": "—"
+      }
     },
     {
       "source": "Robot Teleoperation",
+      "group": "Bipedal humanoids",
+      "name": "UnifoLM WBT",
+      "citeId": "tblunifolmwbt2026",
+      "year": "2026",
+      "fields": {
+        "arms": "—",
+        "cameras": "H+W",
+        "depth": "—",
+        "action": "—",
+        "episodes": "12,641†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Robot Teleoperation",
+      "group": "Bipedal humanoids",
+      "name": "OpenHLMᵐ",
+      "citeId": "tblopenhlm2026",
+      "year": "2026",
+      "fields": {
+        "arms": "B",
+        "cameras": "H+W",
+        "depth": "—",
+        "action": "Joint+Root",
+        "episodes": "1,083†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Robot Teleoperation",
+      "group": "Bipedal humanoids",
       "name": "HIW-500",
-      "url": "https://huggingface.co/datasets/BitRobot/HIW-500-LeRobot",
-      "embodiment": "G1 biped",
-      "tasks": "Household",
-      "signals": "Video, joint M, body/hand targets, lang.",
-      "scale": "23,743 demos · LeRobot, 11 tasks, incl. stationary"
+      "citeId": "tblhiw5002026",
+      "year": "2026",
+      "fields": {
+        "arms": "B",
+        "cameras": "H+W",
+        "depth": "—",
+        "action": "—",
+        "episodes": "23K+",
+        "hours": "500+"
+      }
+    },
+    {
+      "source": "Robot Teleoperation",
+      "group": "Bipedal humanoids",
+      "name": "WB-Datasetsᵐ",
+      "citeId": "tblwbdatasets2026",
+      "year": "2026",
+      "fields": {
+        "arms": "B",
+        "cameras": "—",
+        "depth": "—",
+        "action": "—",
+        "episodes": "14,407†",
+        "hours": "25.37†"
+      }
     },
     {
       "source": "Simulation Data",
-      "name": "BiGym 2.0",
-      "url": "https://huggingface.co/datasets/SWIRL-Lab/bigym-g1-native60",
-      "embodiment": "G1 biped",
-      "tasks": "Reach, dishwasher",
-      "signals": "Images, sim. state, VR cmd.",
-      "scale": "60 demos/task · G1 native60, 20 tasks"
+      "group": "Wheeled mobile manipulators",
+      "name": "ManiSkill",
+      "citeId": "tblsim210714483",
+      "year": "2021",
+      "fields": {
+        "tasks": "4",
+        "observations": "RGB-D, PC, state",
+        "generation": "RL",
+        "labels": "Task/obj. IDs",
+        "trajectories": "∼36K",
+        "hours": "—"
+      }
     },
     {
       "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "ManiSkill2",
+      "citeId": "tblsim230204659",
+      "year": "2023",
+      "fields": {
+        "tasks": "20ᶠ",
+        "observations": "RGB-D, PC, state",
+        "generation": "Plan.+MPC+RL",
+        "labels": "Task/obj. IDs",
+        "trajectories": "30K+",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "MimicGen",
+      "citeId": "sec4mandlekar2023mimicgen",
+      "year": "2023",
+      "fields": {
+        "tasks": "16",
+        "observations": "Img., sim. state",
+        "generation": "Demo adapt.",
+        "labels": "Subtask signals",
+        "trajectories": "50K+",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "RoboCasa",
+      "citeId": "tblsim240602523",
+      "year": "2024",
+      "fields": {
+        "tasks": "100",
+        "observations": "RGB, prop.",
+        "generation": "Teleop.+MimicGen",
+        "labels": "Task text",
+        "trajectories": "100K+",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "M³Bench",
+      "citeId": "sec5zhang2025m3bench",
+      "year": "2024",
+      "fields": {
+        "tasks": "2ᶠ",
+        "observations": "Geo., state",
+        "generation": "Traj. opt.",
+        "labels": "Language",
+        "trajectories": "30,000",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "LAMBDA",
+      "citeId": "sec5jaafar2024lambda",
+      "year": "2024",
+      "fields": {
+        "tasks": "1ᶠ",
+        "observations": "Ego RGB-D, masks, poses",
+        "generation": "Keyboard teleop.",
+        "labels": "Task text",
+        "trajectories": "521",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "MobileH2R",
+      "citeId": "tblsim250104595",
+      "year": "2025",
+      "fields": {
+        "tasks": "1ᶠ",
+        "observations": "Body/hand/obj. PC",
+        "generation": "Motion planning",
+        "labels": "Handover goal",
+        "trajectories": "—",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "MoMaGen",
+      "citeId": "new25arxiv251018316",
+      "year": "2025",
+      "fields": {
+        "tasks": "4",
+        "observations": "H/W RGB, prop.",
+        "generation": "Demo adapt.+plan.",
+        "labels": "Subtask goals",
+        "trajectories": "—",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "RoboBenchMart",
+      "citeId": "tblsim251110276",
+      "year": "2025",
+      "fields": {
+        "tasks": "5",
+        "observations": "MV RGB, state",
+        "generation": "Motion planning",
+        "labels": "Task text",
+        "trajectories": "2,976",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "Genie Sim 3.0",
+      "citeId": "sec6yin2026geniesim",
+      "year": "2026",
+      "fields": {
+        "tasks": "200+",
+        "observations": "RGB-D, sim. state",
+        "generation": "Teleop. + planning",
+        "labels": "Language",
+        "trajectories": "—",
+        "hours": "10,000+"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "MobileManiDataset",
+      "citeId": "sec5wang2026mobilemanibench",
+      "year": "2026",
+      "fields": {
+        "tasks": "100+",
+        "observations": "RGB-D, sim. state",
+        "generation": "RL",
+        "labels": "Language, masks",
+        "trajectories": "300,000",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "RoboCasa365",
+      "citeId": "sec5nasiriany2026robocasa365",
+      "year": "2026",
+      "fields": {
+        "tasks": "316",
+        "observations": "MV RGB, prop.",
+        "generation": "Teleop.+MimicGen",
+        "labels": "Task text",
+        "trajectories": "500K+",
+        "hours": "2,227†"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
       "name": "MolmoBot-Data",
-      "url": "https://huggingface.co/datasets/allenai/molmobot-data",
-      "embodiment": "Mixed (incl. RBY1)",
-      "tasks": "Pick/place, doors",
-      "signals": "RGB, sim. state, planner act., visibility",
-      "scale": "≈1.7M trajectories · expert, incl. fixed-base"
+      "citeId": "new25arxiv260316861",
+      "year": "2026",
+      "fields": {
+        "tasks": "8ᶠ",
+        "observations": "RGB, sim. state",
+        "generation": "Expert planner",
+        "labels": "Visibility",
+        "trajectories": "1.7M",
+        "hours": "5,704"
+      }
     },
     {
       "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "AutoMoMa",
+      "citeId": "tblsim260412565",
+      "year": "2026",
+      "fields": {
+        "tasks": "5",
+        "observations": "RGB-D, PC, state",
+        "generation": "Traj. opt.",
+        "labels": "Success",
+        "trajectories": "500K+",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "EBench",
+      "citeId": "sec5gao2026ebench",
+      "year": "2026",
+      "fields": {
+        "tasks": "26",
+        "observations": "MV RGB, prop.",
+        "generation": "Teleop. + planning",
+        "labels": "Task text",
+        "trajectories": "6,600",
+        "hours": "91.4"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
       "name": "BEHAVIOR 2026",
-      "url": "https://huggingface.co/datasets/behavior-1k/2026-challenge-demos",
-      "embodiment": "W2 (R1Pro)",
-      "tasks": "Household",
-      "signals": "RGB-D, sim. state, teleop. cmd., skill labels",
-      "scale": "20,000 demos · 2026 challenge, 100 tasks"
+      "citeId": "tblsimbehavior2026",
+      "year": "2026",
+      "fields": {
+        "tasks": "100",
+        "observations": "RGB-D, sim. state",
+        "generation": "Teleop.",
+        "labels": "Skill labels",
+        "trajectories": "20,000",
+        "hours": "1,950"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "WANDA",
+      "citeId": "guo2026wanda",
+      "year": "2026",
+      "fields": {
+        "tasks": "5",
+        "observations": "H/W RGB, prop.",
+        "generation": "Demo adapt.",
+        "labels": "Task text, goals",
+        "trajectories": "16,922",
+        "hours": "∼248"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "SimAction",
+      "citeId": "sec4baik2026simvla",
+      "year": "2026",
+      "fields": {
+        "tasks": "35",
+        "observations": "Images, state",
+        "generation": "Skill scripts+plan.",
+        "labels": "Task text",
+        "trajectories": "∼200K",
+        "hours": "2,778"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "SimDeploy",
+      "citeId": "sec4baik2026simvla",
+      "year": "2026",
+      "fields": {
+        "tasks": "—",
+        "observations": "Images, state",
+        "generation": "Policy rollouts",
+        "labels": "Task text",
+        "trajectories": "22K",
+        "hours": "460"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "RoboCasa-Long",
+      "citeId": "ch3ref19",
+      "year": "2026",
+      "fields": {
+        "tasks": "3",
+        "observations": "MV images",
+        "generation": "—",
+        "labels": "Task text",
+        "trajectories": "600†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "RoboCasa-Mem",
+      "citeId": "sec5chen2026robocasamem",
+      "year": "2026",
+      "fields": {
+        "tasks": "9",
+        "observations": "MV RGB, state",
+        "generation": "Plan.+base ctrl.",
+        "labels": "Task text, success",
+        "trajectories": "1,800",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Wheeled mobile manipulators",
+      "name": "MIKASA-Robo-MMM",
+      "citeId": "sec5volovikov2026mikasarobommm",
+      "year": "2026",
+      "fields": {
+        "tasks": "6",
+        "observations": "H/W RGB, prop.",
+        "generation": "Motion planning",
+        "labels": "Task text",
+        "trajectories": "6,000",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "BiGym",
+      "citeId": "new25arxiv240707788",
+      "year": "2024",
+      "fields": {
+        "tasks": "40",
+        "observations": "RGB-D, proprio.",
+        "generation": "VR teleop.",
+        "labels": "Reward, task IDs",
+        "trajectories": "2,000†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "DexMimicGen",
+      "citeId": "tblsim241024185",
+      "year": "2024",
+      "fields": {
+        "tasks": "3",
+        "observations": "Images, state",
+        "generation": "Demo adapt.",
+        "labels": "Task IDs",
+        "trajectories": "3,000†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "Isaac Lab Arena",
+      "citeId": "tblsimisaaclabarena2025",
+      "year": "2025",
+      "fields": {
+        "tasks": "1",
+        "observations": "Images, state",
+        "generation": "Isaac Lab Mimic",
+        "labels": "Task text",
+        "trajectories": "50",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "HumanoidMimicGen",
+      "citeId": "tblsim260527724",
+      "year": "2026",
+      "fields": {
+        "tasks": "9",
+        "observations": "Ego RGB, prop.",
+        "generation": "Whole-body planning",
+        "labels": "Task IDs",
+        "trajectories": "∼9,000",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "LEGS",
+      "citeId": "tblsim260601458",
+      "year": "2026",
+      "fields": {
+        "tasks": "3",
+        "observations": "Ego RGB, prop.",
+        "generation": "Motion primitives",
+        "labels": "Task text",
+        "trajectories": "600†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "NVIDIA GRAIL",
+      "citeId": "tblsim260605160",
+      "year": "2026",
+      "fields": {
+        "tasks": "4",
+        "observations": "Robot/obj. motion",
+        "generation": "Video retarget+track",
+        "labels": "Hand contact",
+        "trajectories": "20K+",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "SIMPLE",
+      "citeId": "sec5wei2026simple",
+      "year": "2026",
+      "fields": {
+        "tasks": "16",
+        "observations": "Ego RGB, robot state",
+        "generation": "VR teleop.+plan.",
+        "labels": "Task text",
+        "trajectories": "6K+",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "OASIS",
+      "citeId": "tblsim260608548",
+      "year": "2026",
+      "fields": {
+        "tasks": "4",
+        "observations": "3 views, motion",
+        "generation": "VR teleop.",
+        "labels": "Task text",
+        "trajectories": "200†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "HumanoidArena",
+      "citeId": "sec5wang2026humanoidarena",
+      "year": "2026",
+      "fields": {
+        "tasks": "7",
+        "observations": "Ego RGB, state",
+        "generation": "VR teleop.",
+        "labels": "Task IDs",
+        "trajectories": "1,400",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "FetchMan",
+      "citeId": "ch3v2ref192",
+      "year": "2026",
+      "fields": {
+        "tasks": "1ᶠ",
+        "observations": "H/W RGB, prop.",
+        "generation": "Scripted controller",
+        "labels": "Object name",
+        "trajectories": "350K",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "FetchMan",
+      "citeId": "ch3v2ref192",
+      "year": "2026",
+      "fields": {
+        "tasks": "1ᶠ",
+        "observations": "H/W RGB, prop.",
+        "generation": "Scripted controller",
+        "labels": "Task goal",
+        "trajectories": "150K",
+        "hours": "∼650"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "BiGym 2.0",
+      "citeId": "sec5zhang2026bigym2",
+      "year": "2026",
+      "fields": {
+        "tasks": "20",
+        "observations": "Images, joint state",
+        "generation": "VR teleop.",
+        "labels": "Reward/progress",
+        "trajectories": "1,200",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "G1 Factory",
+      "citeId": "tblsimg1factory2026",
+      "year": "2026",
+      "fields": {
+        "tasks": "9",
+        "observations": "Ego RGB, state",
+        "generation": "Human teleop.",
+        "labels": "Task text",
+        "trajectories": "900",
+        "hours": "∼2.22"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "LocoManiLab (sim.)",
+      "citeId": "sec5wang2026locomanilab",
+      "year": "2026",
+      "fields": {
+        "tasks": "234",
+        "observations": "Ego RGB, prop.",
+        "generation": "VR teleop.",
+        "labels": "Task text",
+        "trajectories": "14,160",
+        "hours": "51.5"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "Zero-HLM",
+      "citeId": "sec5yang2026zerohlm",
+      "year": "2026",
+      "fields": {
+        "tasks": "3",
+        "observations": "Ego RGB, state",
+        "generation": "VR motion synth.",
+        "labels": "Task stages",
+        "trajectories": "4,800",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "HuScale",
+      "citeId": "tblsim261136260",
+      "year": "2026",
+      "fields": {
+        "tasks": "6",
+        "observations": "Images, state",
+        "generation": "Skill plans and tracking",
+        "labels": "Task text",
+        "trajectories": "12,000",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "HUMANO",
+      "citeId": "sec5fu2026humano",
+      "year": "2026",
+      "fields": {
+        "tasks": "100",
+        "observations": "Ego RGB, prop., sim. state",
+        "generation": "VR teleop.+aug.",
+        "labels": "Task text",
+        "trajectories": "35K",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "LocoMan",
+      "citeId": "sec5zhu2026locoman",
+      "year": "2026",
+      "fields": {
+        "tasks": "121",
+        "observations": "Ego RGB, sim. state",
+        "generation": "Whole-body VR teleop.",
+        "labels": "Demo annotations",
+        "trajectories": "14,510",
+        "hours": "42.37"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "Humanoid World",
+      "citeId": "sec5zuo2026humanoidworld",
+      "year": "2026",
+      "fields": {
+        "tasks": "10",
+        "observations": "Img., prop.",
+        "generation": "Generated prog.",
+        "labels": "Task IDs",
+        "trajectories": "1,000†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Bipedal humanoids",
+      "name": "HumanoidDojo",
+      "citeId": "sec5guo2026humanoiddojo",
+      "year": "2026",
+      "fields": {
+        "tasks": "44",
+        "observations": "Ego RGB, state",
+        "generation": "VR teleop.",
+        "labels": "Task IDs/stages",
+        "trajectories": "∼2,200†",
+        "hours": "—"
+      }
+    },
+    {
+      "source": "Simulation Data",
+      "group": "Mixed (wheeled and bipedal)",
+      "name": "RoboHome",
+      "citeId": "tblsim261137700",
+      "year": "2026",
+      "fields": {
+        "tasks": "6",
+        "observations": "MV render, obj. state",
+        "generation": "Video-guided prog.",
+        "labels": "Task predicates",
+        "trajectories": "60K+",
+        "hours": "∼750"
+      }
     }
   ],
   "benchmarks": [
     {
       "embodiment": "Wheeled",
+      "name": "TDW Transport Challenge",
+      "citeId": "sec6gan2021tdw",
+      "year": "2021",
+      "setting": "S",
+      "tasks": "1",
+      "scenes": "15",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "none"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "ManipulaTHOR",
+      "citeId": "sec6ehsani2021manipulathor",
+      "year": "2021",
+      "setting": "S",
+      "tasks": "1",
+      "scenes": "30",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "full",
+      "accuracy": "none",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "Habitat 2.0",
+      "citeId": "sec6szot2021habitat2",
+      "year": "2021",
+      "setting": "S",
+      "tasks": "3",
+      "scenes": "105",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Wheeled",
       "name": "BEHAVIOR-1K",
       "citeId": "sec4li2023behavior1k",
+      "year": "2023",
+      "setting": "S+R",
       "tasks": "1,000",
       "scenes": "50",
       "completion": "full",
       "efficiency": "full",
       "safety": "none",
-      "planning": "none",
-      "policy": "part",
-      "control": "none",
-      "metrics": "SR, D_nav, T_sim"
+      "accuracy": "none",
+      "robustness": "none"
     },
     {
       "embodiment": "Wheeled",
       "name": "OVMM",
       "citeId": "yenamandra2023homerobot",
+      "year": "2023",
+      "setting": "S+R",
       "tasks": "1",
-      "scenes": "60",
+      "scenes": "61",
       "completion": "full",
-      "efficiency": "part",
-      "safety": "part",
-      "planning": "part",
-      "policy": "part",
-      "control": "none",
-      "metrics": "SR, pSR"
-    },
-    {
-      "embodiment": "Wheeled",
-      "name": "ManiSkill-HAB",
-      "citeId": "sec5shukla2025maniskillhab",
-      "tasks": "3",
-      "scenes": "84",
-      "completion": "full",
-      "efficiency": "part",
-      "safety": "full",
-      "planning": "none",
-      "policy": "part",
-      "control": "full",
-      "metrics": "SoR, SaeR, FR"
+      "efficiency": "full",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "none"
     },
     {
       "embodiment": "Wheeled",
       "name": "M³Bench",
       "citeId": "sec5zhang2025m3bench",
-      "tasks": "30,000",
+      "year": "2024",
+      "setting": "S",
+      "tasks": "2ᶠ",
       "scenes": "119",
-      "completion": "part",
-      "efficiency": "part",
+      "completion": "full",
+      "efficiency": "full",
       "safety": "full",
-      "planning": "part",
-      "policy": "full",
-      "control": "part",
-      "metrics": "Succ, J.Vio, E.Coll"
+      "accuracy": "full",
+      "robustness": "full"
     },
     {
       "embodiment": "Wheeled",
-      "name": "RoboCasa365",
-      "citeId": "sec5nasiriany2026robocasa365",
-      "tasks": "365",
-      "scenes": "2,500",
+      "name": "ManiSkill-HAB",
+      "citeId": "sec5shukla2025maniskillhab",
+      "year": "2024",
+      "setting": "S",
+      "tasks": "3",
+      "scenes": "84",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "full",
+      "accuracy": "none",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "MoMa-Kitchen",
+      "citeId": "sec6zhang2025momakitchen",
+      "year": "2025",
+      "setting": "S",
+      "tasks": "1",
+      "scenes": "569",
       "completion": "full",
       "efficiency": "none",
       "safety": "none",
-      "planning": "none",
-      "policy": "part",
-      "control": "none",
-      "metrics": "SR"
+      "accuracy": "full",
+      "robustness": "none"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "Kitchen-R",
+      "citeId": "sec6kachaev2025kitchenr",
+      "year": "2025",
+      "setting": "S",
+      "tasks": "—",
+      "scenes": "1",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "none",
+      "accuracy": "full",
+      "robustness": "none"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "Genie Sim Benchmark",
+      "citeId": "sec6yin2026geniesim",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "—",
+      "scenes": "—",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "full"
     },
     {
       "embodiment": "Wheeled",
       "name": "MobileManiBench",
       "citeId": "sec5wang2026mobilemanibench",
-      "tasks": "—",
+      "year": "2026",
+      "setting": "S",
+      "tasks": ">100",
       "scenes": "100",
       "completion": "full",
       "efficiency": "none",
       "safety": "none",
-      "planning": "part",
-      "policy": "full",
-      "control": "part",
-      "metrics": "SR"
+      "accuracy": "none",
+      "robustness": "full"
     },
     {
       "embodiment": "Wheeled",
-      "name": "EBench",
-      "citeId": "sec5gao2026ebench",
-      "tasks": "26",
-      "scenes": "26",
+      "name": "RoboCasa365",
+      "citeId": "sec5nasiriany2026robocasa365",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "365",
+      "scenes": "2,511",
       "completion": "full",
       "efficiency": "none",
       "safety": "none",
-      "planning": "part",
-      "policy": "full",
-      "control": "part",
-      "metrics": "SR, Score"
+      "accuracy": "none",
+      "robustness": "full"
     },
     {
       "embodiment": "Wheeled",
       "name": "ManipArena",
       "citeId": "sec5sun2026maniparena",
-      "tasks": "5",
-      "scenes": "1",
+      "year": "2026",
+      "setting": "R",
+      "tasks": "20",
+      "scenes": "—",
       "completion": "full",
       "efficiency": "none",
-      "safety": "part",
-      "planning": "part",
-      "policy": "part",
-      "control": "part",
-      "metrics": "SR, Score"
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "none"
     },
     {
-      "embodiment": "Bipedal",
-      "name": "HumanoidBench*",
-      "citeId": "sec5sferrazza2024humanoidbench",
+      "embodiment": "Wheeled",
+      "name": "EBench",
+      "citeId": "sec5gao2026ebench",
+      "year": "2026",
+      "setting": "S",
+      "tasks": "26",
+      "scenes": "26",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "RMMBench",
+      "citeId": "sec5li2026rmmbench",
+      "year": "2026",
+      "setting": "S",
+      "tasks": "90",
+      "scenes": "—",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "none",
+      "accuracy": "full",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "RobotAgentBench",
+      "citeId": "sec6mao2026robotagentbench",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "116",
+      "scenes": "50",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "none",
+      "accuracy": "full",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "RoboCasa-Mem",
+      "citeId": "sec5chen2026robocasamem",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "9",
+      "scenes": "—",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "accuracy": "full",
+      "robustness": "none"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "RoboColiseum",
+      "citeId": "sec5yin2026robocoliseum",
+      "year": "2026",
+      "setting": "S+R",
       "tasks": "—",
       "scenes": "—",
       "completion": "full",
-      "efficiency": "none",
-      "safety": "part",
-      "planning": "part",
-      "policy": "part",
-      "control": "part",
-      "metrics": "R_ep"
+      "efficiency": "full",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "full"
     },
     {
-      "embodiment": "Bipedal",
-      "name": "BiGym 2.0",
-      "citeId": "sec5zhang2026bigym2",
-      "tasks": "20",
-      "scenes": "4",
+      "embodiment": "Wheeled",
+      "name": "MIKASA-Robo-MMM",
+      "citeId": "sec5volovikov2026mikasarobommm",
+      "year": "2026",
+      "setting": "S",
+      "tasks": "6",
+      "scenes": "1",
       "completion": "full",
       "efficiency": "none",
-      "safety": "part",
-      "planning": "none",
-      "policy": "full",
-      "control": "part",
-      "metrics": "SR"
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "none"
+    },
+    {
+      "embodiment": "Wheeled",
+      "name": "PAMM",
+      "citeId": "sec5song2026pamm",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "—",
+      "scenes": "29",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "full",
+      "accuracy": "full",
+      "robustness": "none"
     },
     {
       "embodiment": "Bipedal",
-      "name": "HumanoidArena",
-      "citeId": "sec5wang2026humanoidarena",
-      "tasks": "7",
+      "name": "HumanoidBench",
+      "citeId": "sec5sferrazza2024humanoidbench",
+      "year": "2024",
+      "setting": "S",
+      "tasks": "27",
       "scenes": "—",
       "completion": "full",
       "efficiency": "none",
-      "safety": "part",
-      "planning": "part",
-      "policy": "full",
-      "control": "full",
-      "metrics": "SR, AFR"
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "none"
     },
     {
       "embodiment": "Bipedal",
       "name": "SIMPLE",
       "citeId": "sec5wei2026simple",
-      "tasks": "60",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "16",
       "scenes": "50",
       "completion": "full",
       "efficiency": "none",
-      "safety": "part",
-      "planning": "part",
-      "policy": "full",
-      "control": "part",
-      "metrics": "SR"
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "full"
     },
     {
-      "embodiment": "Quadrupedal",
-      "name": "LAMBDA",
-      "citeId": "sec5jaafar2024lambda",
-      "tasks": "571",
-      "scenes": "8",
+      "embodiment": "Bipedal",
+      "name": "HumanoidArena",
+      "citeId": "sec5wang2026humanoidarena",
+      "year": "2026",
+      "setting": "S",
+      "tasks": "7",
+      "scenes": "—",
       "completion": "full",
       "efficiency": "none",
-      "safety": "none",
-      "planning": "part",
-      "policy": "part",
-      "control": "none",
-      "metrics": "SR_sub"
+      "safety": "full",
+      "accuracy": "none",
+      "robustness": "full"
     },
     {
-      "embodiment": "Quadrupedal",
-      "name": "MoDeSuite",
-      "citeId": "sec5zhang2026modesuite",
-      "tasks": "8",
+      "embodiment": "Bipedal",
+      "name": "HumanoidToolBench",
+      "citeId": "sec6jang2026humanoidtoolbench",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "18",
       "scenes": "—",
       "completion": "full",
       "efficiency": "none",
       "safety": "none",
-      "planning": "none",
-      "policy": "full",
-      "control": "part",
-      "metrics": "SR, Steps"
+      "accuracy": "full",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Bipedal",
+      "name": "BiGym 2.0",
+      "citeId": "sec5zhang2026bigym2",
+      "year": "2026",
+      "setting": "S",
+      "tasks": "20",
+      "scenes": "4ᶠ",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "full",
+      "accuracy": "none",
+      "robustness": "none"
+    },
+    {
+      "embodiment": "Bipedal",
+      "name": "HuMeGo",
+      "citeId": "sec5chen2026humego",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "12",
+      "scenes": "—",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "accuracy": "full",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Bipedal",
+      "name": "LocoManiLab",
+      "citeId": "sec5wang2026locomanilab",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "234",
+      "scenes": "13",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "full",
+      "accuracy": "full",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Bipedal",
+      "name": "Zero-HLM-Bench",
+      "citeId": "sec5yang2026zerohlm",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "3",
+      "scenes": "3",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Bipedal",
+      "name": "HUMANO",
+      "citeId": "sec5fu2026humano",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "100",
+      "scenes": "90",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Bipedal",
+      "name": "LocoMan",
+      "citeId": "sec5zhu2026locoman",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "121",
+      "scenes": "384",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "accuracy": "full",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Bipedal",
+      "name": "HumanoidDojo",
+      "citeId": "sec5guo2026humanoiddojo",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "48",
+      "scenes": "6",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "none"
+    },
+    {
+      "embodiment": "Bipedal",
+      "name": "Humanoid World",
+      "citeId": "sec5zuo2026humanoidworld",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "100",
+      "scenes": "50",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Quadrupedal",
+      "name": "Habitat 3.0",
+      "citeId": "sec6puig2024habitat3",
+      "year": "2023",
+      "setting": "S",
+      "tasks": "2",
+      "scenes": "59",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "full",
+      "accuracy": "none",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Quadrupedal",
+      "name": "PARTNR",
+      "citeId": "sec6chang2025partnr",
+      "year": "2024",
+      "setting": "S",
+      "tasks": "4ᶠ",
+      "scenes": "60",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "none"
     },
     {
       "embodiment": "Quadrupedal",
       "name": "ODYSSEY",
       "citeId": "sec5wang2026odyssey",
+      "year": "2025",
+      "setting": "S+R",
       "tasks": "12",
       "scenes": "10",
       "completion": "full",
-      "efficiency": "part",
-      "safety": "part",
-      "planning": "full",
-      "policy": "part",
-      "control": "part",
-      "metrics": "SR, D_pos, D_ori"
+      "efficiency": "none",
+      "safety": "none",
+      "accuracy": "full",
+      "robustness": "none"
+    },
+    {
+      "embodiment": "Quadrupedal",
+      "name": "QLM-Bench",
+      "citeId": "sec5long2026qlmbench",
+      "year": "2026",
+      "setting": "S+R",
+      "tasks": "10",
+      "scenes": "—",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "none"
+    },
+    {
+      "embodiment": "Mixed",
+      "name": "GRBench",
+      "citeId": "sec6wang2024grutopia",
+      "year": "2024",
+      "setting": "S",
+      "tasks": "3ᶠ",
+      "scenes": "100",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "full",
+      "accuracy": "none",
+      "robustness": "none"
+    },
+    {
+      "embodiment": "Mixed",
+      "name": "LAMBDA",
+      "citeId": "sec5jaafar2024lambda",
+      "year": "2024",
+      "setting": "S+R",
+      "tasks": "1ᶠ",
+      "scenes": "8",
+      "completion": "full",
+      "efficiency": "none",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "full"
+    },
+    {
+      "embodiment": "Mixed",
+      "name": "MoDeSuite",
+      "citeId": "sec5zhang2026modesuite",
+      "year": "2025",
+      "setting": "S+R",
+      "tasks": "8",
+      "scenes": "—",
+      "completion": "full",
+      "efficiency": "full",
+      "safety": "none",
+      "accuracy": "none",
+      "robustness": "none"
     }
   ],
   "industry": [
@@ -728,8 +3248,8 @@
       "evidence": "Demo"
     },
     {
-      "sector": "Public and Recreational Applications",
-      "application": "Sports and dynamic interaction",
+      "sector": "Dynamic Interaction",
+      "application": "Sports",
       "system": "AGIBOT A3",
       "citeId": "agibot2026a3tabletennis",
       "embodiment": "Bipedal humanoid",
@@ -737,8 +3257,8 @@
       "evidence": "Demo"
     },
     {
-      "sector": "Public and Recreational Applications",
-      "application": "Sports and dynamic interaction",
+      "sector": "Dynamic Interaction",
+      "application": "Sports",
       "system": "SMASH",
       "citeId": "kinetix2026smash",
       "embodiment": "Bipedal humanoid",
@@ -746,8 +3266,8 @@
       "evidence": "Demo"
     },
     {
-      "sector": "Public and Recreational Applications",
-      "application": "Sports and dynamic interaction",
+      "sector": "Dynamic Interaction",
+      "application": "Sports",
       "system": "AstraTennis",
       "citeId": "galbot2026astratennis",
       "embodiment": "Humanoid",
@@ -755,7 +3275,7 @@
       "evidence": "Demo"
     },
     {
-      "sector": "Public and Recreational Applications",
+      "sector": "Dynamic Interaction",
       "application": "Public-space services",
       "system": "Reflect v1.0",
       "citeId": "flexion2026reflect",
@@ -764,7 +3284,7 @@
       "evidence": "Demo"
     },
     {
-      "sector": "Public and Recreational Applications",
+      "sector": "Dynamic Interaction",
       "application": "Public-space services",
       "system": "FlashBot Arm",
       "citeId": "pudu2025flashbotarm",
